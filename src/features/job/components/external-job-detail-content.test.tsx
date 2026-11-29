@@ -24,6 +24,10 @@ jest.mock("@/i18n/navigation", () => ({
   ),
 }));
 
+jest.mock("sonner", () => ({
+  toast: { success: jest.fn(), error: jest.fn() },
+}));
+
 const job: ExternalJobDetail = {
   id: "ext-1",
   sourceKey: "greenhouse-axon",
@@ -49,23 +53,31 @@ const renderContent = (overrides: Partial<ExternalJobDetail> = {}) =>
     <ExternalJobDetailContent
       job={{ ...job, ...overrides }}
       description={description}
+      shareUrl="https://devlink.test/jobs/external/ext-1"
+      similarJobs={<p>similar jobs slot</p>}
     />
   );
 
-const applyLink = () =>
-  screen.queryByRole("link", { name: "externalJobPage.applyAtSource" });
+// Sidebar button (lg+) and the fixed mobile bar.
+const applyLinks = () =>
+  screen.queryAllByRole("link", { name: "externalJobPage.applyAtSource" });
 
 describe("ExternalJobDetailContent", () => {
-  it("links to the original application page in a new tab", () => {
+  it("links to the original application page in a new tab, nofollow", () => {
     renderContent();
 
-    const link = applyLink();
-    expect(link).toHaveAttribute("href", job.applyUrl);
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link?.getAttribute("rel")).toContain("noopener");
+    const links = applyLinks();
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", job.applyUrl);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.getAttribute("rel")).toContain("noopener");
+      expect(link.getAttribute("rel")).toContain("nofollow");
+    }
     expect(
       screen.getByText("externalJobPage.sourceNotice")
     ).toBeInTheDocument();
+    expect(screen.getByText("similar jobs slot")).toBeInTheDocument();
   });
 
   it("renders the description it is given", () => {
@@ -107,7 +119,8 @@ describe("ExternalJobDetailContent", () => {
   it("hides the apply link and shows a notice for closed jobs", () => {
     renderContent({ status: "CLOSED" });
 
-    expect(applyLink()).not.toBeInTheDocument();
+    expect(applyLinks()).toHaveLength(0);
+    expect(screen.getByText("externalJobPage.closedBadge")).toBeInTheDocument();
     expect(
       screen.getByText("externalJobPage.closedNotice")
     ).toBeInTheDocument();
@@ -122,7 +135,7 @@ describe("ExternalJobDetailContent", () => {
       sourceUrl: "data:text/html,x",
     });
 
-    expect(applyLink()).not.toBeInTheDocument();
+    expect(applyLinks()).toHaveLength(0);
     expect(
       screen.queryByRole("link", { name: "externalJobPage.viewOriginal" })
     ).not.toBeInTheDocument();
@@ -132,7 +145,7 @@ describe("ExternalJobDetailContent", () => {
     renderContent({ salaryText: "20.000.000 – 30.000.000 VND" });
 
     expect(screen.getByText("externalJobPage.salary")).toBeInTheDocument();
-    expect(screen.getByText("20.000.000 – 30.000.000 VND")).toBeInTheDocument();
+    expect(screen.getAllByText("20.000.000 – 30.000.000 VND")).toHaveLength(2);
   });
 
   it("hides the salary row when there is no salary text", () => {
@@ -165,6 +178,7 @@ describe("ExternalJobDetailContent", () => {
       <ExternalJobDetailContent
         job={{ ...job, descriptionHtml: "", displayPolicy: "LINK_ONLY" }}
         description={null}
+        shareUrl="https://devlink.test/x"
       />
     );
 

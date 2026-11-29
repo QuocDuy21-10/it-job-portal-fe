@@ -10,8 +10,15 @@ import { sanitizeRichText } from "@/lib/security/sanitize-html";
 import { fetchPublicExternalJobById } from "@/lib/utils/public-content";
 import {
   buildLocalizedPageMetadata,
+  getLocalizedUrl,
   toMetadataDescription,
 } from "@/shared/constants/seo";
+import { Suspense } from "react";
+import {
+  SIMILAR_JOBS_ID,
+  SimilarJobs,
+} from "@/features/job/components/job-detail/similar-jobs";
+import { SimilarJobsSkeleton } from "@/features/job/components/job-detail/similar-jobs-skeleton";
 
 type ExternalJobPageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -60,8 +67,11 @@ export async function generateMetadata({
 export default async function ExternalJobPage({
   params,
 }: ExternalJobPageProps) {
-  const { id } = await resolveExternalJobParams(params);
-  const job = await fetchPublicExternalJobById(id);
+  const { id, locale } = await resolveExternalJobParams(params);
+  const [job, t] = await Promise.all([
+    fetchPublicExternalJobById(id),
+    getTranslations({ locale }),
+  ]);
 
   if (!job) {
     notFound();
@@ -73,6 +83,26 @@ export default async function ExternalJobPage({
     job.descriptionHtml.trim().length > 0
       ? parse(sanitizeRichText(job.descriptionHtml))
       : null;
+  const firstSkill = job.skills[0];
 
-  return <ExternalJobDetailContent job={job} description={description} />;
+  return (
+    <ExternalJobDetailContent
+      job={job}
+      description={description}
+      shareUrl={getLocalizedUrl(externalJobHref(id), locale)}
+      similarJobs={
+        firstSkill ? (
+          <div id={SIMILAR_JOBS_ID} className="mt-12 scroll-mt-20 empty:hidden">
+            <Suspense fallback={<SimilarJobsSkeleton />}>
+              <SimilarJobs
+                skill={firstSkill}
+                excludeId={job.id}
+                title={t("jobDetailPage.similarTitle")}
+              />
+            </Suspense>
+          </div>
+        ) : null
+      }
+    />
+  );
 }

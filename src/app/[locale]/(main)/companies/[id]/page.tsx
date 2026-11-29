@@ -10,8 +10,8 @@ import Link from "next/link";
 import { Building2, ChevronRight, Globe, MapPin, Users } from "lucide-react";
 import CompanyFollowButton from "@/features/company/components/company-follow-button";
 import CompanyDetailPageClient from "./company-detail-page-client";
+import { ShareLinks } from "@/components/shared/share-links";
 import CompanyContact from "@/features/company/components/section/company-contact";
-import ShareCompany from "@/features/company/components/section/share-company";
 import {
   CompanyBenefits,
   CompanyTechStack,
@@ -360,7 +360,7 @@ export default async function CompanyDetailPage({
               </Card>
 
               <CompanyContact company={company} />
-              <ShareCompany companyUrl={companyUrl} />
+              <ShareLinks url={companyUrl} title={company.name} />
             </div>
           </div>
         </div>

@@ -569,6 +569,17 @@ export const vi = {
       resend: "Gửi lại",
     },
   },
+  share: {
+    title: "Chia sẻ",
+    copyLink: "Sao chép link",
+    copied: "Đã sao chép",
+    copySuccess: "Đã sao chép link",
+    copyError: "Không sao chép được link. Hãy sao chép từ thanh địa chỉ.",
+    facebook: "Facebook",
+    linkedIn: "LinkedIn",
+    x: "X",
+    newTab: "(mở tab mới)",
+  },
   jobDetailPage: {
     actions: {
       applyNow: "Ứng tuyển ngay",
@@ -576,25 +587,21 @@ export const vi = {
       saved: "Đã lưu",
     },
     summary: {
+      salary: "Mức lương",
       location: "Địa điểm",
       level: "Cấp bậc",
       workType: "Loại hình",
-      salary: "Mức lương",
-    },
-    deadline: {
-      label: "Hạn nộp hồ sơ:",
-      value: "Còn {days} ngày",
-    },
-    skillsTitle: "Kỹ năng yêu cầu",
-    descriptionTitle: "Mô tả công việc",
-    requirementsTitle: "Yêu cầu công việc",
-    requirements: {
-      quantityLabel: "Số lượng tuyển",
+      deadline: "Hạn nộp",
+      quantity: "Số lượng",
       quantityValue: "{quantity} vị trí",
     },
+    deadlineValue: "{date} · còn {days} ngày",
+    nav: { label: "Mục trong trang" },
+    skillsTitle: "Kỹ năng yêu cầu",
+    descriptionTitle: "Mô tả công việc",
+    similarTitle: "Việc làm tương tự",
     sidebar: {
       hiringCompany: "Công ty tuyển dụng",
-      hiringArea: "Khu vực tuyển dụng",
       viewCompanyProfile: "Xem hồ sơ công ty",
     },
   },
@@ -914,24 +921,6 @@ export const vi = {
       websiteLabel: "Website",
       addressTooltip: "Vị trí văn phòng công ty",
       websiteTooltip: "Trang web chính thức của công ty",
-    },
-    share: {
-      title: "Chia sẻ công ty",
-      description: "Chia sẻ công ty này với bạn bè của bạn",
-      copySuccess: "Sao chép thành công",
-      copiedTooltip: "Đã sao chép!",
-      copyTooltip: "Sao chép liên kết",
-      copyButton: "Sao chép đường dẫn",
-      platforms: {
-        facebook: "Facebook",
-        twitter: "Twitter",
-        linkedIn: "LinkedIn",
-      },
-      platformTooltips: {
-        facebook: "Chia sẻ lên Facebook",
-        twitter: "Chia sẻ lên Twitter",
-        linkedIn: "Chia sẻ lên LinkedIn",
-      },
     },
     jobListing: {
       loading: "Đang tải danh sách công việc...",
@@ -2237,6 +2226,7 @@ export const vi = {
     },
   },
   externalJobPage: {
+    closedBadge: "Đã đóng",
     sourceBadge: "Nguồn ngoài",
     sourceNotice:
       "Tin này được tổng hợp từ trang tuyển dụng của {companyName}. DevLink không nhận hồ sơ cho vị trí này — bạn sẽ ứng tuyển trực tiếp trên trang gốc.",

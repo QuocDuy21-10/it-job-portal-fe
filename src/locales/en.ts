@@ -563,6 +563,17 @@ export const en = {
       resend: "Resend",
     },
   },
+  share: {
+    title: "Share",
+    copyLink: "Copy link",
+    copied: "Copied",
+    copySuccess: "Link copied",
+    copyError: "Couldn't copy the link. Copy it from the address bar.",
+    facebook: "Facebook",
+    linkedIn: "LinkedIn",
+    x: "X",
+    newTab: "(opens in a new tab)",
+  },
   jobDetailPage: {
     actions: {
       applyNow: "Apply now",
@@ -570,25 +581,21 @@ export const en = {
       saved: "Saved",
     },
     summary: {
+      salary: "Salary",
       location: "Location",
       level: "Level",
       workType: "Work type",
-      salary: "Salary",
-    },
-    deadline: {
-      label: "Application deadline:",
-      value: "{days} day(s) remaining",
-    },
-    skillsTitle: "Required skills",
-    descriptionTitle: "Job description",
-    requirementsTitle: "Job requirements",
-    requirements: {
-      quantityLabel: "Open positions",
+      deadline: "Deadline",
+      quantity: "Openings",
       quantityValue: "{quantity} position(s)",
     },
+    deadlineValue: "{date} · {days} day(s) left",
+    nav: { label: "On this page" },
+    skillsTitle: "Required skills",
+    descriptionTitle: "Job description",
+    similarTitle: "Similar jobs",
     sidebar: {
       hiringCompany: "Hiring company",
-      hiringArea: "Hiring area",
       viewCompanyProfile: "View company profile",
     },
   },
@@ -906,24 +913,6 @@ export const en = {
       websiteLabel: "Website",
       addressTooltip: "Company office location",
       websiteTooltip: "Official company website",
-    },
-    share: {
-      title: "Share company",
-      description: "Share this company with your friends",
-      copySuccess: "Link copied successfully",
-      copiedTooltip: "Copied!",
-      copyTooltip: "Copy link",
-      copyButton: "Copy link",
-      platforms: {
-        facebook: "Facebook",
-        twitter: "Twitter",
-        linkedIn: "LinkedIn",
-      },
-      platformTooltips: {
-        facebook: "Share on Facebook",
-        twitter: "Share on Twitter",
-        linkedIn: "Share on LinkedIn",
-      },
     },
     jobListing: {
       loading: "Loading jobs...",
@@ -2226,6 +2215,7 @@ export const en = {
     },
   },
   externalJobPage: {
+    closedBadge: "Closed",
     sourceBadge: "External source",
     sourceNotice:
       "This listing comes from {companyName}''s careers site. DevLink does not accept applications for it — you apply on the original site.",

@@ -1,7 +1,12 @@
 import { externalJobHref, jobHref } from "@/i18n/hrefs";
 import type { Job } from "@/features/job/schemas/job.schema";
 import type { JobSearchItem } from "@/features/job/schemas/job-search.schema";
-import { jobToCardData, searchItemToCardData } from "./job-card-data";
+import type { ExternalJobDetail } from "@/features/job/schemas/job-search.schema";
+import {
+  externalJobToCardData,
+  jobToCardData,
+  searchItemToCardData,
+} from "./job-card-data";
 
 const job = {
   _id: "job-1",
@@ -80,5 +85,59 @@ describe("searchItemToCardData", () => {
     expect(data.href).toEqual(jobHref("x1", "Go Developer"));
     expect(data.salary).toBe(30000000);
     expect(data.workType).toBe("Hybrid");
+  });
+});
+
+describe("externalJobToCardData", () => {
+  const external: ExternalJobDetail = {
+    id: "ext-1",
+    sourceKey: "topdev",
+    title: "Go Developer",
+    companyName: "Axon",
+    location: "TP. Hồ Chí Minh",
+    isRemote: true,
+    skills: ["Go"],
+    level: "Senior",
+    salaryText: "Up to $3,000",
+    descriptionHtml: "",
+    postedAt: "2026-11-20T00:00:00.000Z",
+    sourceUrl: "https://example.com/1",
+    applyUrl: "https://example.com/1#apply",
+    status: "ACTIVE",
+  };
+
+  it("maps a crawled job to the card shape", () => {
+    expect(externalJobToCardData(external)).toEqual({
+      id: "ext-1",
+      href: externalJobHref("ext-1"),
+      title: "Go Developer",
+      companyName: "Axon",
+      companyLogo: null,
+      location: "TP. Hồ Chí Minh",
+      salary: null,
+      salaryText: "Up to $3,000",
+      level: "Senior",
+      workType: "Remote",
+      skills: ["Go"],
+      postedAt: "2026-11-20T00:00:00.000Z",
+      endDate: null,
+      isActive: true,
+      isExternal: true,
+    });
+  });
+
+  it("treats a closed job as inactive and leaves unknown fields empty", () => {
+    const card = externalJobToCardData({
+      ...external,
+      status: "CLOSED",
+      isRemote: false,
+      level: undefined,
+      salaryText: "",
+    });
+
+    expect(card.isActive).toBe(false);
+    expect(card.workType).toBeNull();
+    expect(card.level).toBeNull();
+    expect(card.salaryText).toBeNull();
   });
 });
