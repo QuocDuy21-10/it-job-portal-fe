@@ -563,6 +563,17 @@ export const en = {
       resend: "Resend",
     },
   },
+  share: {
+    title: "Share",
+    copyLink: "Copy link",
+    copied: "Copied",
+    copySuccess: "Link copied",
+    copyError: "Couldn't copy the link. Copy it from the address bar.",
+    facebook: "Facebook",
+    linkedIn: "LinkedIn",
+    x: "X",
+    newTab: "(opens in a new tab)",
+  },
   jobDetailPage: {
     actions: {
       applyNow: "Apply now",
@@ -906,24 +917,6 @@ export const en = {
       websiteLabel: "Website",
       addressTooltip: "Company office location",
       websiteTooltip: "Official company website",
-    },
-    share: {
-      title: "Share company",
-      description: "Share this company with your friends",
-      copySuccess: "Link copied successfully",
-      copiedTooltip: "Copied!",
-      copyTooltip: "Copy link",
-      copyButton: "Copy link",
-      platforms: {
-        facebook: "Facebook",
-        twitter: "Twitter",
-        linkedIn: "LinkedIn",
-      },
-      platformTooltips: {
-        facebook: "Share on Facebook",
-        twitter: "Share on Twitter",
-        linkedIn: "Share on LinkedIn",
-      },
     },
     jobListing: {
       loading: "Loading jobs...",

@@ -569,6 +569,17 @@ export const vi = {
       resend: "Gửi lại",
     },
   },
+  share: {
+    title: "Chia sẻ",
+    copyLink: "Sao chép link",
+    copied: "Đã sao chép",
+    copySuccess: "Đã sao chép link",
+    copyError: "Không sao chép được link. Hãy sao chép từ thanh địa chỉ.",
+    facebook: "Facebook",
+    linkedIn: "LinkedIn",
+    x: "X",
+    newTab: "(mở tab mới)",
+  },
   jobDetailPage: {
     actions: {
       applyNow: "Ứng tuyển ngay",
@@ -914,24 +925,6 @@ export const vi = {
       websiteLabel: "Website",
       addressTooltip: "Vị trí văn phòng công ty",
       websiteTooltip: "Trang web chính thức của công ty",
-    },
-    share: {
-      title: "Chia sẻ công ty",
-      description: "Chia sẻ công ty này với bạn bè của bạn",
-      copySuccess: "Sao chép thành công",
-      copiedTooltip: "Đã sao chép!",
-      copyTooltip: "Sao chép liên kết",
-      copyButton: "Sao chép đường dẫn",
-      platforms: {
-        facebook: "Facebook",
-        twitter: "Twitter",
-        linkedIn: "LinkedIn",
-      },
-      platformTooltips: {
-        facebook: "Chia sẻ lên Facebook",
-        twitter: "Chia sẻ lên Twitter",
-        linkedIn: "Chia sẻ lên LinkedIn",
-      },
     },
     jobListing: {
       loading: "Đang tải danh sách công việc...",
