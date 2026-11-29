@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { useI18n } from "@/hooks/use-i18n";
 import { normalizeSearchText } from "@/lib/utils/search-text";
 
 interface Option {
@@ -36,6 +37,7 @@ export function SingleSelect({
   noBorder = false,
   onOpenChange,
 }: SingleSelectProps) {
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -131,7 +133,7 @@ export function SingleSelect({
                 type="button"
                 onClick={clearValue}
                 className={`rounded-full p-1 transition ${isSearchSurface ? "hover:bg-slate-200 dark:hover:bg-white/10" : "hover:bg-slate-200 dark:hover:bg-secondary"}`}
-                aria-label="Clear selection"
+                aria-label={t("common.clearSelection")}
               >
                 <X
                   className={`h-4 w-4 ${isSearchSurface ? "text-slate-500 dark:text-white/70" : "text-slate-500 dark:text-slate-400"}`}
@@ -203,7 +205,7 @@ export function SingleSelect({
                 <li
                   className={`px-4 py-6 text-center text-sm ${isSearchSurface ? "text-slate-500 dark:text-white/70" : "text-slate-500 dark:text-slate-400"}`}
                 >
-                  Không tìm thấy kết quả
+                  {t("common.noResults")}
                 </li>
               )}
             </ul>

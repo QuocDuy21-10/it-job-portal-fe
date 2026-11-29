@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { SparklesIcon } from "@heroicons/react/24/outline";
+import { useI18n } from "@/hooks/use-i18n";
 
 const TOOLTIP_DELAY_MS = 3000;
 const TOOLTIP_AUTO_DISMISS_MS = 8000;
@@ -26,6 +27,7 @@ const ChatTooltip = ({
   userName,
   onOpenChat,
 }: ChatTooltipProps) => {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
 
   const dismiss = useCallback(() => {
@@ -79,8 +81,8 @@ const ChatTooltip = ({
 
   const tooltipMessage =
     isAuthenticated && userName
-      ? `Xin chào ${userName}! Tôi có thể gợi ý việc làm phù hợp với bạn 💼`
-      : "Muốn biết kỹ năng nào đang hot nhất? Hỏi tôi nhé! 🚀";
+      ? t("chatWidget.tooltip.user", { name: userName })
+      : t("chatWidget.tooltip.guest");
 
   // Position tooltip above and to the right of the button, clamped to viewport
   const btnCenterX = position.x + BUTTON_SIZE / 2;
@@ -111,7 +113,7 @@ const ChatTooltip = ({
             dismiss();
           }}
           className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
-          aria-label="Đóng"
+          aria-label={t("common.close")}
         >
           <XMarkIcon className="w-4 h-4" />
         </button>
@@ -123,7 +125,7 @@ const ChatTooltip = ({
           </div>
           <div>
             <p className="text-xs font-semibold text-gray-700 dark:text-gray-200 mb-0.5">
-              AI Career Advisor
+              {t("chatWidget.title")}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
               {tooltipMessage}
@@ -135,7 +137,7 @@ const ChatTooltip = ({
               }}
               className="mt-2 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Bắt đầu ngay →
+              {t("chatWidget.tooltip.cta")}
             </button>
           </div>
         </div>

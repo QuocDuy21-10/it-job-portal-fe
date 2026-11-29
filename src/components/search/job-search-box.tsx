@@ -78,7 +78,7 @@ export function JobSearchBox({
             onChange={onLocationCodeChange}
             onOpenChange={setIsLocationOpen}
             placeholder={mounted ? t("home.location") : "Location"}
-            searchPlaceholder="Tìm kiếm tỉnh/thành..."
+            searchPlaceholder={t("home.locationSearchPlaceholder")}
             noBorder
             className="z-[100] h-12 w-full bg-transparent text-foreground"
             leftIcon={<MapPin className="mr-1 h-5 w-5 text-muted-foreground" />}

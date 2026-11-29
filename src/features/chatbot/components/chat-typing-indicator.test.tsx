@@ -6,6 +6,7 @@ jest.mock("@/hooks/use-i18n", () => ({
     t: (key: string) => {
       const translations: Record<string, string> = {
         "chatWidget.messages.streamingPlaceholder": "Thinking...",
+        "chatWidget.messages.responding": "AI is responding",
       };
       return translations[key] ?? key;
     },

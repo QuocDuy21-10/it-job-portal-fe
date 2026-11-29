@@ -80,7 +80,7 @@ export function Header() {
             <button
               onClick={() => setLeftDrawerOpen(true)}
               className="p-2 rounded-full hover:bg-secondary/80 transition-colors duration-200"
-              aria-label="Open menu"
+              aria-label={label("nav.openMenu", "Open menu")}
             >
               <Menu className="h-6 w-6 text-foreground" />
             </button>
@@ -162,7 +162,7 @@ export function Header() {
                 <button
                   onClick={() => setRightDrawerOpen(true)}
                   className="w-10 h-10 rounded-full border-2 border-primary/20 overflow-hidden flex-shrink-0 focus:outline-none hover:shadow-md transition-all duration-300 hover:scale-105"
-                  aria-label="User account"
+                  aria-label={label("nav.openAccountMenu", "Open account menu")}
                 >
                   <Image
                     src={user?.avatar || "/images/avatar-default.jpg"}

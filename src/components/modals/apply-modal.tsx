@@ -119,7 +119,8 @@ export default function ApplyModal({
         setShowCVError(false);
         onClose();
       } else {
-        throw new Error(response.message || "Có lỗi khi nộp đơn");
+        // An empty message falls back to the translated one below.
+        throw new Error(response.message ?? "");
       }
     } catch (error: any) {
       const errorMessage =

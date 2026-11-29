@@ -2,6 +2,9 @@ import { standaloneMessages } from "./standalone";
 
 export const vi = {
   common: {
+    noResults: "Không tìm thấy kết quả",
+    clearSelection: "Xóa lựa chọn",
+    sessionExpired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     cancel: "Huỷ",
     close: "Đóng",
     view: "Xem",
@@ -10,6 +13,9 @@ export const vi = {
     retry: "Thử lại",
   },
   pagination: {
+    navLabel: "Phân trang",
+    previousPage: "Trang trước",
+    nextPage: "Trang sau",
     showing: "Hiển thị",
     to: "đến",
     of: "trong tổng số",
@@ -171,6 +177,7 @@ export const vi = {
       "Liên hệ để được tạo tài khoản HR, hoặc đăng nhập nếu bạn đã có tài khoản.",
   },
   home: {
+    locationSearchPlaceholder: "Tìm kiếm tỉnh/thành...",
     ctaCandidateTitle: "Tìm công việc IT tiếp theo",
     ctaCandidateDescription:
       "Lọc theo kỹ năng, địa điểm, mức lương và ứng tuyển bằng hồ sơ đã lưu.",
@@ -235,6 +242,12 @@ export const vi = {
       "Kết nối với nhà tuyển dụng hàng đầu và nhanh chóng có được công việc IT mơ ước",
   },
   nav: {
+    openMenu: "Mở menu",
+    closeMenu: "Đóng menu",
+    openAccountMenu: "Mở menu tài khoản",
+    closeAccountMenu: "Đóng menu tài khoản",
+    userMenu: "Menu người dùng",
+    toggleTheme: "Đổi giao diện sáng/tối",
     myAccount: "Tài Khoản Của Tôi",
     preferences: "Tùy Chọn",
     theme: "Chế Độ Sáng/Tối",
@@ -470,6 +483,11 @@ export const vi = {
     errorFallback: "Đã xảy ra lỗi.",
   },
   chatWidget: {
+    tooltip: {
+      user: "Xin chào {name}! Tôi có thể gợi ý việc làm phù hợp với bạn 💼",
+      guest: "Muốn biết kỹ năng nào đang hot nhất? Hỏi tôi nhé! 🚀",
+      cta: "Bắt đầu ngay →",
+    },
     title: "AI Career Advisor",
     header: {
       clearHistory: "Xóa lịch sử",
@@ -479,6 +497,7 @@ export const vi = {
       loginCta: "Đăng nhập ngay",
     },
     messages: {
+      responding: "Trợ lý đang trả lời",
       greeting:
         "Xin chào! Tôi là **AI Career Advisor** — trợ lý nghề nghiệp thông minh của bạn. Tôi có thể giúp bạn tìm việc phù hợp, đánh giá CV và cung cấp thống kê thị trường lao động. Bạn muốn bắt đầu từ đâu?",
       greetingWithName:
@@ -611,6 +630,7 @@ export const vi = {
       signup: "Tạo tài khoản mới",
     },
     description: {
+      signupContinue: "Đăng ký để tiếp tục",
       signin: "Đăng nhập để tiếp tục",
       signup: "Đăng ký để bắt đầu",
     },
@@ -915,6 +935,7 @@ export const vi = {
     addressLabel: "Địa chỉ",
     sizeLabel: "Quy mô",
     filters: {
+      locationLabel: "Lọc theo địa điểm",
       searchPlaceholder: "Tìm kiếm theo tên công việc...",
       allLocations: "Tất cả vị trí",
       searchButton: "Tìm kiếm",

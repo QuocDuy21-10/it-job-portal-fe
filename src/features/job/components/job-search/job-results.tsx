@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { JobCard } from "@/features/job/components/job-card";
 import { searchItemToCardData } from "@/features/job/components/job-card/job-card-data";
 import {
@@ -47,6 +47,61 @@ export function JobResults({ list, summary }: JobResultsProps) {
     resetAllFilters: clearAllFilters,
   } = list;
   const { hasAppliedFilters, showExternalFilterHint } = summary;
+
+  const results = isLoading ? (
+    <div className="space-y-4" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, index) => (
+        <div
+          key={index}
+          className="flex animate-pulse flex-col gap-4 rounded-lg border bg-card p-5 sm:flex-row sm:p-6"
+        >
+          <div className="h-16 w-16 shrink-0 rounded-lg bg-muted" />
+          <div className="flex-1 space-y-2">
+            <div className="h-5 w-2/5 rounded bg-muted" />
+            <div className="h-4 w-1/5 rounded bg-muted" />
+            <div className="h-4 w-1/4 rounded bg-muted" />
+            <div className="flex gap-1.5">
+              <div className="h-5 w-16 rounded-md bg-muted" />
+              <div className="h-5 w-16 rounded-md bg-muted" />
+            </div>
+          </div>
+          <div className="space-y-2 sm:w-44 sm:border-l sm:pl-6">
+            <div className="h-4 w-24 rounded bg-muted sm:ml-auto" />
+            <div className="h-4 w-16 rounded bg-muted sm:ml-auto" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : jobs.length === 0 ? (
+    <Card className="p-16 text-center">
+      <div className="max-w-md mx-auto">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-muted">
+          <Briefcase className="h-8 w-8 text-muted-foreground" />
+        </div>
+        <h3 className="mb-2 text-xl font-semibold text-foreground">
+          {t("jobsPage.emptyTitle")}
+        </h3>
+        <p className="mb-6 text-muted-foreground">
+          {t("jobsPage.emptyDescription")}
+        </p>
+        {hasAppliedFilters && (
+          <Button onClick={clearAllFilters} variant="outline">
+            {t("jobsPage.clearAllFilters")}
+          </Button>
+        )}
+      </div>
+    </Card>
+  ) : (
+    <div className="space-y-4">
+      {jobs.map((item: JobSearchItem) => (
+        <JobCard
+          key={item.id}
+          data={searchItemToCardData(item)}
+          variant="list"
+        />
+      ))}
+    </div>
+  );
 
   return (
     <>
@@ -105,67 +160,22 @@ export function JobResults({ list, summary }: JobResultsProps) {
             </TabsTrigger>
           ))}
         </TabsList>
-      </Tabs>
-      {showExternalFilterHint && (
-        <p className="text-sm text-muted-foreground">
-          {t("jobsPage.externalFilterHint")}
-        </p>
-      )}
-
-      {isLoading ? (
-        <div className="space-y-4" aria-hidden="true">
-          {Array.from({ length: 5 }, (_, index) => (
-            <div
-              key={index}
-              className="flex animate-pulse flex-col gap-4 rounded-lg border bg-card p-5 sm:flex-row sm:p-6"
-            >
-              <div className="h-16 w-16 shrink-0 rounded-lg bg-muted" />
-              <div className="flex-1 space-y-2">
-                <div className="h-5 w-2/5 rounded bg-muted" />
-                <div className="h-4 w-1/5 rounded bg-muted" />
-                <div className="h-4 w-1/4 rounded bg-muted" />
-                <div className="flex gap-1.5">
-                  <div className="h-5 w-16 rounded-md bg-muted" />
-                  <div className="h-5 w-16 rounded-md bg-muted" />
-                </div>
-              </div>
-              <div className="space-y-2 sm:w-44 sm:border-l sm:pl-6">
-                <div className="h-4 w-24 rounded bg-muted sm:ml-auto" />
-                <div className="h-4 w-16 rounded bg-muted sm:ml-auto" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : jobs.length === 0 ? (
-        <Card className="p-16 text-center">
-          <div className="max-w-md mx-auto">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-muted">
-              <Briefcase className="h-8 w-8 text-muted-foreground" />
-            </div>
-            <h3 className="mb-2 text-xl font-semibold text-foreground">
-              {t("jobsPage.emptyTitle")}
-            </h3>
-            <p className="mb-6 text-muted-foreground">
-              {t("jobsPage.emptyDescription")}
-            </p>
-            {hasAppliedFilters && (
-              <Button onClick={clearAllFilters} variant="outline">
-                {t("jobsPage.clearAllFilters")}
-              </Button>
+        {/* A panel per tab, so each trigger's aria-controls points at one. */}
+        {SOURCE_TABS.map((tab) => (
+          <TabsContent
+            key={tab.value}
+            value={tab.value}
+            className="mt-6 space-y-6"
+          >
+            {showExternalFilterHint && (
+              <p className="text-sm text-muted-foreground">
+                {t("jobsPage.externalFilterHint")}
+              </p>
             )}
-          </div>
-        </Card>
-      ) : (
-        <div className="space-y-4">
-          {jobs.map((item: JobSearchItem) => (
-            <JobCard
-              key={item.id}
-              data={searchItemToCardData(item)}
-              variant="list"
-            />
-          ))}
-        </div>
-      )}
+            {results}
+          </TabsContent>
+        ))}
+      </Tabs>
       {/* Pagination */}
       {totalItems > 0 && (
         <div className="mt-10 flex justify-center">

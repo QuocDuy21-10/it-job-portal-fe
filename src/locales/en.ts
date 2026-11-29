@@ -2,6 +2,9 @@ import { standaloneMessages } from "./standalone";
 
 export const en = {
   common: {
+    noResults: "No results found",
+    clearSelection: "Clear selection",
+    sessionExpired: "Your session has expired. Please sign in again.",
     cancel: "Cancel",
     close: "Close",
     view: "View",
@@ -10,6 +13,9 @@ export const en = {
     retry: "Try again",
   },
   pagination: {
+    navLabel: "Pagination",
+    previousPage: "Previous page",
+    nextPage: "Next page",
     showing: "Showing",
     to: "to",
     of: "of",
@@ -172,6 +178,7 @@ export const en = {
       "Contact us for an HR account, or sign in if you already have one.",
   },
   home: {
+    locationSearchPlaceholder: "Search province or city...",
     ctaCandidateTitle: "Find your next IT job",
     ctaCandidateDescription:
       "Filter by skill, location and salary, and apply with your saved profile.",
@@ -233,6 +240,12 @@ export const en = {
       "Connect with top employers and land your dream IT job faster than ever",
   },
   nav: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    openAccountMenu: "Open account menu",
+    closeAccountMenu: "Close account menu",
+    userMenu: "User menu",
+    toggleTheme: "Toggle theme",
     findJobs: "Find Jobs",
     companies: "Companies",
     salaries: "Salaries",
@@ -465,6 +478,11 @@ export const en = {
     errorFallback: "Something went wrong.",
   },
   chatWidget: {
+    tooltip: {
+      user: "Hi {name}! I can suggest jobs that fit you 💼",
+      guest: "Curious which skills are hottest? Ask me! 🚀",
+      cta: "Start now →",
+    },
     title: "AI Career Advisor",
     header: {
       clearHistory: "Clear history",
@@ -474,6 +492,7 @@ export const en = {
       loginCta: "Sign in now",
     },
     messages: {
+      responding: "AI is responding",
       greeting:
         "Hello! I am **AI Career Advisor** — your smart career assistant. I can help you find matching jobs, review your CV, and share job market insights. Where would you like to start?",
       greetingWithName:
@@ -605,6 +624,7 @@ export const en = {
       signup: "Create a new account",
     },
     description: {
+      signupContinue: "Sign up to continue",
       signin: "Sign in to continue",
       signup: "Sign up to get started",
     },
@@ -907,6 +927,7 @@ export const en = {
     addressLabel: "Address",
     sizeLabel: "Company size",
     filters: {
+      locationLabel: "Filter by location",
       searchPlaceholder: "Search by job title...",
       allLocations: "All locations",
       searchButton: "Search",

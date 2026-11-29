@@ -54,7 +54,7 @@ export function UserMenu({ user, isAdmin, onSignOut }: UserMenuProps) {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary/20 bg-secondary overflow-hidden focus:outline-none focus-visible:outline-none hover:shadow-md transition-all duration-300 hover:scale-105 data-[state=open]:ring-2 data-[state=open]:ring-primary/20"
-          aria-label="User menu"
+          aria-label={label("nav.userMenu", "User menu")}
         >
           <Image
             src={user?.avatar || "/images/avatar-default.jpg"}

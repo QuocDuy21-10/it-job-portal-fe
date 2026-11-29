@@ -10,6 +10,7 @@ import {
   setRefreshTokenAction,
 } from "@/features/auth/redux/auth.slice";
 import { toast } from "sonner";
+import { useI18n } from "@/hooks/use-i18n";
 import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -17,6 +18,7 @@ export function ClientLayout() {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale() as AppLocale;
+  const { t } = useI18n();
   const dispatch = useAppDispatch();
 
   const isRefreshToken = useAppSelector(selectIsRefreshToken);
@@ -25,10 +27,7 @@ export function ClientLayout() {
   useEffect(() => {
     // Khi refresh token thất bại
     if (isRefreshToken && errorRefreshToken) {
-      toast.error(
-        errorRefreshToken ||
-          "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."
-      );
+      toast.error(errorRefreshToken || t("common.sessionExpired"));
 
       // Reset trạng thái refresh token trong Redux
       dispatch(
@@ -53,7 +52,15 @@ export function ClientLayout() {
         );
       }
     }
-  }, [dispatch, errorRefreshToken, isRefreshToken, locale, pathname, router]);
+  }, [
+    dispatch,
+    errorRefreshToken,
+    isRefreshToken,
+    locale,
+    pathname,
+    router,
+    t,
+  ]);
 
   // Component này không render gì (chỉ xử lý side effect)
   return null;
