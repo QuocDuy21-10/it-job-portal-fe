@@ -7,6 +7,7 @@ import {
   KeyboardEvent,
   ClipboardEvent,
 } from "react";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface OTPInputProps {
@@ -133,7 +134,7 @@ export function OTPInput({
         const isFilled = !!digit;
 
         return (
-          <input
+          <Input
             key={index}
             ref={(el) => {
               inputRefs.current[index] = el;
@@ -147,11 +148,12 @@ export function OTPInput({
             onFocus={() => handleFocus(index)}
             onPaste={handlePaste}
             disabled={disabled}
+            aria-invalid={error}
             className={cn(
               // Base styles
-              "w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-bold rounded-xl",
+              "w-12 h-14 sm:w-14 sm:h-16 px-0 text-center text-2xl font-bold rounded-xl",
               "transition-all duration-200 ease-out",
-              "border-2 outline-none",
+              "border-2",
 
               // Background
               "bg-background dark:bg-gray-900",
@@ -164,11 +166,7 @@ export function OTPInput({
                 "hover:border-primary/40 dark:hover:border-primary/40",
 
               // Focus state
-              isActive && [
-                "border-primary dark:border-primary",
-                "ring-4 ring-primary/20 dark:ring-primary/30",
-                "scale-105",
-              ],
+              isActive && ["border-primary dark:border-primary", "scale-105"],
 
               // Filled state
               isFilled &&
@@ -181,7 +179,6 @@ export function OTPInput({
               error && [
                 "border-destructive dark:border-red-500",
                 "bg-destructive/5 dark:bg-red-500/10",
-                isActive && "ring-destructive/20 dark:ring-red-500/30",
               ],
 
               // Disabled state

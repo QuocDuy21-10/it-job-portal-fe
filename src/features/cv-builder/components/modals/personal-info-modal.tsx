@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,6 +14,13 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { X, Upload, AlertCircle } from "lucide-react";
 import {
   PersonalInfoSchema,
@@ -173,14 +182,12 @@ export default function PersonalInfoModal({
                     <label className="flex items-center gap-2 text-sm font-medium mb-1.5 text-foreground">
                       {t("cv.personalInfo.titleLabel")}
                     </label>
-                    <input
+                    <Input
                       {...field}
                       value={field.value || ""}
                       type="text"
                       placeholder={t("cv.personalInfo.titlePlaceholder")}
-                      className={`w-full px-3 py-2 rounded-lg border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm ${
-                        errors.title ? "border-destructive" : "border-border"
-                      }`}
+                      aria-invalid={!!errors.title}
                     />
                     {errors.title && (
                       <p className="mt-1 text-xs text-destructive flex items-center gap-1">
@@ -202,13 +209,11 @@ export default function PersonalInfoModal({
                       {t("cv.personalInfo.fullName")}
                       <span className="text-destructive">*</span>
                     </label>
-                    <input
+                    <Input
                       {...field}
                       type="text"
                       placeholder={t("cv.personalInfo.fullNamePlaceholder")}
-                      className={`w-full px-3 py-2 rounded-lg border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm ${
-                        errors.fullName ? "border-destructive" : "border-border"
-                      }`}
+                      aria-invalid={!!errors.fullName}
                     />
                     {errors.fullName && (
                       <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -230,19 +235,13 @@ export default function PersonalInfoModal({
                       {t("cv.personalInfo.email")}
                       <span className="text-destructive">*</span>
                     </label>
-                    <input
+                    <Input
                       {...field}
                       type="email"
                       placeholder={t("cv.personalInfo.emailPlaceholder")}
                       readOnly={isEmailReadOnly}
                       disabled={isEmailReadOnly}
-                      className={`w-full px-3 py-2 rounded-lg border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm ${
-                        isEmailReadOnly
-                          ? "bg-muted/50 cursor-not-allowed opacity-70 focus:ring-0 focus:border-border"
-                          : ""
-                      } ${
-                        errors.email ? "border-destructive" : "border-border"
-                      }`}
+                      aria-invalid={!!errors.email}
                     />
 
                     {errors.email && (
@@ -265,13 +264,11 @@ export default function PersonalInfoModal({
                       {t("cv.personalInfo.phone")}
                       <span className="text-destructive">*</span>
                     </label>
-                    <input
+                    <Input
                       {...field}
                       type="tel"
                       placeholder={t("cv.personalInfo.phonePlaceholder")}
-                      className={`w-full px-3 py-2 rounded-lg border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm ${
-                        errors.phone ? "border-destructive" : "border-border"
-                      }`}
+                      aria-invalid={!!errors.phone}
                     />
                     {errors.phone && (
                       <p className="text-xs text-destructive flex items-center gap-1 mt-1">
@@ -292,7 +289,7 @@ export default function PersonalInfoModal({
                     <label className="text-sm font-semibold text-foreground mb-1.5 block">
                       {t("cv.personalInfo.birthday")}
                     </label>
-                    <input
+                    <Input
                       type="date"
                       value={
                         field.value
@@ -304,7 +301,6 @@ export default function PersonalInfoModal({
                           e.target.value ? new Date(e.target.value) : undefined
                         )
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm"
                     />
                   </div>
                 )}
@@ -319,18 +315,26 @@ export default function PersonalInfoModal({
                     <label className="text-sm font-semibold text-foreground mb-1.5 block">
                       {t("cv.personalInfo.gender")}
                     </label>
-                    <select
-                      {...field}
-                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm"
-                    >
-                      <option value="male">{t("cv.personalInfo.male")}</option>
-                      <option value="female">
-                        {t("cv.personalInfo.female")}
-                      </option>
-                      <option value="other">
-                        {t("cv.personalInfo.other")}
-                      </option>
-                    </select>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <SelectTrigger
+                        ref={field.ref}
+                        onBlur={field.onBlur}
+                        aria-label={t("cv.personalInfo.gender")}
+                      >
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="male">
+                          {t("cv.personalInfo.male")}
+                        </SelectItem>
+                        <SelectItem value="female">
+                          {t("cv.personalInfo.female")}
+                        </SelectItem>
+                        <SelectItem value="other">
+                          {t("cv.personalInfo.other")}
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 )}
               />
@@ -344,11 +348,10 @@ export default function PersonalInfoModal({
                     <label className="text-sm font-semibold text-foreground mb-1.5 block">
                       {t("cv.personalInfo.address")}
                     </label>
-                    <input
+                    <Input
                       {...field}
                       type="text"
                       placeholder={t("cv.personalInfo.addressPlaceholder")}
-                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm"
                     />
                   </div>
                 )}
@@ -363,11 +366,10 @@ export default function PersonalInfoModal({
                     <label className="text-sm font-semibold text-foreground mb-1.5 block">
                       {t("cv.personalInfo.personalLink")}
                     </label>
-                    <input
+                    <Input
                       {...field}
                       type="url"
                       placeholder={t("cv.personalInfo.personalLinkPlaceholder")}
-                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm"
                     />
                   </div>
                 )}
@@ -382,11 +384,11 @@ export default function PersonalInfoModal({
                     <label className="text-sm font-semibold text-foreground mb-1.5 block">
                       {t("cv.personalInfo.bio")}
                     </label>
-                    <textarea
+                    <Textarea
                       {...field}
                       rows={2}
                       placeholder={t("cv.personalInfo.bioPlaceholder")}
-                      className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm resize-none"
+                      className="resize-none"
                     />
                   </div>
                 )}

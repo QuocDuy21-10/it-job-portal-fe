@@ -3,6 +3,13 @@
 import Image from "next/image";
 import { LogOut, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useI18n } from "@/hooks/use-i18n";
 import { Link } from "@/i18n/navigation";
@@ -137,20 +144,26 @@ export function MobileNavDrawer({
                 {label("nav.language", "Language")}
               </span>
               {authView !== "unmounted" ? (
-                <select
-                  aria-label={label("nav.language", "Language")}
+                <Select
                   value={language}
-                  onChange={(e) => setLanguage(e.target.value as "en" | "vi")}
-                  className="px-3 py-1.5 border border-border rounded-lg bg-card text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                  onValueChange={(value) => setLanguage(value as "en" | "vi")}
                 >
-                  {LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.label}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger
+                    aria-label={label("nav.language", "Language")}
+                    className="h-9 w-32 bg-card font-medium"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {LANGUAGES.map((lang) => (
+                      <SelectItem key={lang.code} value={lang.code}>
+                        {lang.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               ) : (
-                <div className="h-[38px] w-[112px] bg-muted/20 animate-pulse rounded-lg" />
+                <div className="h-9 w-32 bg-muted/20 animate-pulse rounded-lg" />
               )}
             </div>
           </div>

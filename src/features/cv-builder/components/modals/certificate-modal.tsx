@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -111,15 +112,11 @@ export default function CertificateModal({
                   {t("cv.certificates.nameLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.certificates.namePlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.name
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.name}
                 />
                 {errors.name && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -140,15 +137,11 @@ export default function CertificateModal({
                   {t("cv.certificates.issuerLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.certificates.issuerPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.issuer
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.issuer}
                 />
                 {errors.issuer && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -170,7 +163,7 @@ export default function CertificateModal({
                   {t("cv.certificates.dateLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="month"
                   value={
                     field.value
@@ -183,11 +176,7 @@ export default function CertificateModal({
                       : "";
                     field.onChange(dateValue);
                   }}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.date
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.date}
                 />
                 {errors.date && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">

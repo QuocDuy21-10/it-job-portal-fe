@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -115,15 +117,11 @@ export default function EducationModal({
                   {t("cv.education.schoolLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.education.schoolPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.school
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.school}
                 />
                 {errors.school && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -146,15 +144,11 @@ export default function EducationModal({
                     {t("cv.education.degreeLabel")}{" "}
                     <span className="text-destructive">*</span>
                   </label>
-                  <input
+                  <Input
                     type="text"
                     {...field}
                     placeholder={t("cv.education.degreePlaceholder")}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.degree
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.degree}
                   />
                   {errors.degree && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -175,15 +169,11 @@ export default function EducationModal({
                     {t("cv.education.fieldLabel")}{" "}
                     <span className="text-destructive">*</span>
                   </label>
-                  <input
+                  <Input
                     type="text"
                     {...field}
                     placeholder={t("cv.education.fieldPlaceholder")}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.field
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.field}
                   />
                   {errors.field && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -207,7 +197,7 @@ export default function EducationModal({
                     {t("cv.education.startDateLabel")}{" "}
                     <span className="text-destructive">*</span>
                   </label>
-                  <input
+                  <Input
                     type="month"
                     value={
                       field.value
@@ -220,11 +210,7 @@ export default function EducationModal({
                         : "";
                       field.onChange(dateValue);
                     }}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.startDate
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.startDate}
                   />
                   {errors.startDate && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -247,7 +233,7 @@ export default function EducationModal({
                       (Optional)
                     </span>
                   </label>
-                  <input
+                  <Input
                     type="month"
                     value={
                       field.value
@@ -261,11 +247,7 @@ export default function EducationModal({
                       field.onChange(dateValue);
                     }}
                     placeholder={t("cv.education.endDatePlaceholder")}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.endDate
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.endDate}
                   />
                   {errors.endDate && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -290,16 +272,13 @@ export default function EducationModal({
                     (Optional)
                   </span>
                 </label>
-                <textarea
+                <Textarea
                   {...field}
                   value={field.value || ""}
                   placeholder={t("cv.education.descriptionPlaceholder")}
                   rows={4}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none transition-all ${
-                    errors.description
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.description}
+                  className="resize-none"
                 />
                 {errors.description && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">

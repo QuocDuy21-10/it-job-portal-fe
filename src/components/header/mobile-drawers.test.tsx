@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { ImgHTMLAttributes, ReactNode } from "react";
 import type { UserInfo } from "@/features/auth/schemas/auth.schema";
 import { MobileNavDrawer } from "./mobile-nav-drawer";
@@ -60,11 +60,10 @@ describe("mobile drawers", () => {
   });
 
   it("labels the language select", () => {
-    const { container } = render(drawers(true)[0]);
+    render(drawers(true)[0]);
 
-    expect(container.querySelector("select")).toHaveAttribute(
-      "aria-label",
-      "nav.language"
-    );
+    expect(
+      screen.getByRole("combobox", { name: "nav.language" })
+    ).toHaveTextContent("Tiếng Việt");
   });
 });

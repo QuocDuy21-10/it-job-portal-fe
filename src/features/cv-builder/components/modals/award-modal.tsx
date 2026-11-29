@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -107,15 +109,11 @@ export default function AwardModal({
                   {t("cv.awards.nameLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.awards.namePlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.name
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.name}
                 />
                 {errors.name && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -136,7 +134,7 @@ export default function AwardModal({
                   {t("cv.awards.dateLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="month"
                   value={
                     field.value
@@ -149,11 +147,7 @@ export default function AwardModal({
                       : "";
                     field.onChange(dateValue);
                   }}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.date
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.date}
                 />
                 {errors.date && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -176,16 +170,13 @@ export default function AwardModal({
                     (Optional)
                   </span>
                 </label>
-                <textarea
+                <Textarea
                   {...field}
                   value={field.value || ""}
                   placeholder={t("cv.awards.descriptionPlaceholder")}
                   rows={4}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none transition-all ${
-                    errors.description
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.description}
+                  className="resize-none"
                 />
                 {errors.description && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">

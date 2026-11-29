@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Input } from "@/components/ui/input";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X } from "lucide-react";
 import {
@@ -12,6 +13,13 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   SkillRequestSchema,
   type SkillRequest,
@@ -38,6 +46,7 @@ export default function SkillModal({
 }: SkillModalProps) {
   const { t } = useI18n();
   const {
+    control,
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
@@ -102,13 +111,11 @@ export default function SkillModal({
               {t("cv.skills.nameLabel")}
               <span className="text-destructive">*</span>
             </label>
-            <input
+            <Input
               {...register("name")}
               type="text"
               placeholder={t("cv.skills.namePlaceholder")}
-              className={`w-full px-4 py-3 rounded-lg border bg-background text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                errors.name ? "border-destructive" : "border-border"
-              }`}
+              aria-invalid={!!errors.name}
             />
             {errors.name && (
               <p className="text-sm text-destructive flex items-center gap-1">
@@ -124,18 +131,29 @@ export default function SkillModal({
               {t("cv.skills.levelLabel")}
               <span className="text-destructive">*</span>
             </label>
-            <select
-              {...register("level")}
-              className={`w-full px-4 py-3 rounded-lg border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all ${
-                errors.level ? "border-destructive" : "border-border"
-              }`}
-            >
-              {SKILL_LEVELS.map((level) => (
-                <option key={level} value={level}>
-                  {level}
-                </option>
-              ))}
-            </select>
+            <Controller
+              name="level"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger
+                    ref={field.ref}
+                    onBlur={field.onBlur}
+                    aria-label={t("cv.skills.levelLabel")}
+                    aria-invalid={!!errors.level}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SKILL_LEVELS.map((level) => (
+                      <SelectItem key={level} value={level}>
+                        {level}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
             {errors.level && (
               <p className="text-sm text-destructive flex items-center gap-1">
                 <span className="text-lg">⚠</span>
