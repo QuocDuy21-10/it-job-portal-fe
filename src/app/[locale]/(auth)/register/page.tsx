@@ -119,7 +119,7 @@ export default function RegisterPage() {
                 autoComplete="name"
                 type="text"
                 placeholder={t("authModal.register.fields.name.placeholder")}
-                className="pl-10 auth-input"
+                className="pl-10"
                 {...register("name")}
                 disabled={isLoading}
               />
@@ -146,7 +146,7 @@ export default function RegisterPage() {
                 autoComplete="email"
                 type="email"
                 placeholder={t("authModal.register.fields.email.placeholder")}
-                className="pl-10 auth-input"
+                className="pl-10"
                 {...register("email")}
                 disabled={isLoading}
               />

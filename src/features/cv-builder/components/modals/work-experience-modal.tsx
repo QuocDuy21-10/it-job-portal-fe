@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -115,15 +117,11 @@ export default function WorkExperienceModal({
                   {t("cv.workExperience.companyLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.workExperience.companyPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.company
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.company}
                 />
                 {errors.company && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -145,15 +143,11 @@ export default function WorkExperienceModal({
                   {t("cv.workExperience.positionLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.workExperience.positionPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.position
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.position}
                 />
                 {errors.position && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -176,7 +170,7 @@ export default function WorkExperienceModal({
                     {t("cv.workExperience.startDateLabel")}{" "}
                     <span className="text-destructive">*</span>
                   </label>
-                  <input
+                  <Input
                     type="month"
                     value={
                       field.value
@@ -189,11 +183,7 @@ export default function WorkExperienceModal({
                         : "";
                       field.onChange(dateValue);
                     }}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.startDate
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.startDate}
                   />
                   {errors.startDate && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -216,7 +206,7 @@ export default function WorkExperienceModal({
                       (Optional)
                     </span>
                   </label>
-                  <input
+                  <Input
                     type="month"
                     value={
                       field.value
@@ -230,11 +220,7 @@ export default function WorkExperienceModal({
                       field.onChange(dateValue);
                     }}
                     placeholder={t("cv.workExperience.endDatePlaceholder")}
-                    className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                      errors.endDate
-                        ? "border-destructive focus:ring-destructive/50"
-                        : "border-border"
-                    }`}
+                    aria-invalid={!!errors.endDate}
                   />
                   {errors.endDate && (
                     <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -259,16 +245,13 @@ export default function WorkExperienceModal({
                     (Optional)
                   </span>
                 </label>
-                <textarea
+                <Textarea
                   {...field}
                   value={field.value || ""}
                   placeholder={t("cv.workExperience.descriptionPlaceholder")}
                   rows={4}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none transition-all ${
-                    errors.description
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.description}
+                  className="resize-none"
                 />
                 {errors.description && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">

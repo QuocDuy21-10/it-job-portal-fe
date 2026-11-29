@@ -118,7 +118,7 @@ export function JobResults({ list, summary }: JobResultsProps) {
         </h2>
 
         <div className="flex w-full sm:w-auto sm:justify-end">
-          <div className="inline-flex h-11 w-full items-center gap-2 rounded-md border bg-background px-2 sm:w-auto">
+          <div className="inline-flex h-11 w-full items-center gap-2 rounded-md border bg-background px-2 focus-within:border-primary sm:w-auto">
             <div className="flex items-center gap-2 pl-2">
               <ArrowUpDown className="h-4 w-4 text-primary" />
               <span className="whitespace-nowrap text-sm font-medium text-muted-foreground">
@@ -129,7 +129,7 @@ export function JobResults({ list, summary }: JobResultsProps) {
             <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger
                 aria-label={t("jobsPage.sortLabel")}
-                className="h-9 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm font-semibold text-foreground shadow-none focus:ring-0 focus:ring-offset-0 sm:min-w-[180px]"
+                className="h-9 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm font-semibold text-foreground shadow-none sm:min-w-[180px]"
               >
                 <SelectValue />
               </SelectTrigger>

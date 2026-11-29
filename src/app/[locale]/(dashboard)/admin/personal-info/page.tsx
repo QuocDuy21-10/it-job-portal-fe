@@ -191,7 +191,7 @@ export default function PersonalInfoPage() {
                         "Nguyễn Văn A"
                       }
                       disabled={isUpdating}
-                      className="bg-gray-50/50 dark:bg-secondary/30 focus-ring-primary"
+                      className="bg-gray-50/50 dark:bg-secondary/30"
                     />
                   </FormControl>
                   <FormMessage />
@@ -217,7 +217,7 @@ export default function PersonalInfoPage() {
                         "example@email.com"
                       }
                       disabled={true}
-                      className="bg-gray-50/50 dark:bg-secondary/30 focus-ring-primary"
+                      className="bg-gray-50/50 dark:bg-secondary/30"
                     />
                   </FormControl>
                   <FormMessage />

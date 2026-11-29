@@ -2,8 +2,10 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { useI18n } from "@/hooks/use-i18n";
 import { normalizeSearchText } from "@/lib/utils/search-text";
+import { cn } from "@/lib/utils";
 
 interface Option {
   label: string;
@@ -95,11 +97,13 @@ export function SingleSelect({
               ? `flex items-center gap-2 p-3 transition-all min-h-[44px] ${
                   disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
                 }`
-              : `flex min-h-[44px] items-center gap-2 rounded-lg border bg-card p-3 transition-all ${
+              : cn(
+                  "flex min-h-[44px] items-center gap-2 rounded-lg border bg-card p-3 transition-all",
                   disabled
                     ? "cursor-not-allowed opacity-50"
-                    : "cursor-pointer border-input hover:border-primary/60"
-                } ${isOpen ? "border-ring ring-2 ring-ring" : ""}`
+                    : "cursor-pointer border-input hover:border-primary/60",
+                  isOpen && "border-primary hover:border-primary"
+                )
           }
         >
           {leftIcon && (
@@ -141,13 +145,12 @@ export function SingleSelect({
           <div className="absolute left-0 right-0 top-full z-[100] mt-2 max-w-full rounded-lg border bg-popover text-popover-foreground shadow-xl">
             {/* Search input */}
             <div className="border-b p-3">
-              <input
+              <Input
                 ref={inputRef}
                 type="text"
                 placeholder={searchPlaceholder}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-lg border border-input bg-card px-3 py-2 text-foreground transition-all placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
 
@@ -159,11 +162,10 @@ export function SingleSelect({
                     <button
                       type="button"
                       onClick={() => selectOption(option.value)}
-                      // foreground/5: dark --popover, --muted and --accent are the same colour.
                       className={`w-full text-left px-4 py-2.5 flex items-center gap-3 transition ${
                         value === option.value
-                          ? "bg-primary-subtle font-medium text-primary"
-                          : "hover:bg-foreground/5 dark:hover:bg-foreground/10"
+                          ? "bg-primary-subtle font-medium text-link"
+                          : "hover:bg-primary-subtle hover:text-link"
                       }`}
                     >
                       <div

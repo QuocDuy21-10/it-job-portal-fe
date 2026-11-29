@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { useI18n } from "@/hooks/use-i18n";
@@ -31,10 +32,10 @@ export function PasswordField({
         {label}
       </label>
       <div className="relative">
-        <input
+        <Input
           type={visible ? "text" : "password"}
           {...registration}
-          className="w-full px-3 py-2.5 pr-10 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+          className="pr-10"
           autoComplete={autoComplete}
           disabled={disabled}
           placeholder={placeholder}

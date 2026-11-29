@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDispatch } from "react-redux";
@@ -151,10 +152,9 @@ export function AccountDeletionDialog({
                 </code>{" "}
                 {t("settings.deleteAccount.confirmTextSuffix")}
               </label>
-              <input
+              <Input
                 type="text"
                 {...oauthForm.register("confirmText")}
-                className="w-full px-3 py-2.5 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-destructive/50 focus:border-destructive transition-all"
                 placeholder="DELETE"
                 disabled={isLoading}
                 autoComplete="off"
@@ -197,10 +197,10 @@ export function AccountDeletionDialog({
                 {t("settings.deleteAccount.confirmPassword")}
               </label>
               <div className="relative">
-                <input
+                <Input
                   type={showPassword ? "text" : "password"}
                   {...localForm.register("password")}
-                  className="w-full px-3 py-2.5 pr-10 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-destructive/50 focus:border-destructive transition-all"
+                  className="pr-10"
                   placeholder={t("settings.deleteAccount.passwordPlaceholder")}
                   disabled={isLoading}
                   autoComplete="current-password"

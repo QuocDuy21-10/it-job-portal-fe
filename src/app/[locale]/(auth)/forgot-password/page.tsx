@@ -158,7 +158,7 @@ export default function ForgotPasswordPage() {
                     autoComplete="email"
                     type="email"
                     placeholder={t("authModal.login.fields.email.placeholder")}
-                    className="pl-10 auth-input"
+                    className="pl-10"
                     {...register("email")}
                     disabled={isLoading}
                   />

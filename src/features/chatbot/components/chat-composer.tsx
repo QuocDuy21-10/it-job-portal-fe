@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { Textarea } from "@/components/ui/textarea";
 import { Loader2, SendHorizontal, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +82,7 @@ const ChatComposer = ({
   return (
     <div>
       <div className="flex items-end gap-2">
-        <textarea
+        <Textarea
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
@@ -91,7 +92,7 @@ const ChatComposer = ({
           maxLength={maxLength}
           rows={visibleRows}
           disabled={isInputDisabled}
-          className="min-h-10 flex-1 resize-none rounded-2xl border border-input bg-card px-4 py-2.5 text-sm leading-5 text-foreground transition-colors focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-70"
+          className="min-h-10 flex-1 resize-none rounded-2xl border border-input bg-card px-4 py-2.5 leading-5 text-foreground transition-colors disabled:opacity-70"
         />
 
         {isStreaming ? (

@@ -5,6 +5,7 @@ import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { normalizeSearchText } from "@/lib/utils/search-text";
 import { Button } from "@/components/ui/button";
+import { fieldFocus } from "@/components/ui/field";
 import {
   Command,
   CommandEmpty,
@@ -79,7 +80,8 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
             role="combobox"
             aria-expanded={open}
             className={cn(
-              "w-full justify-between font-normal aria-[invalid=true]:border-error",
+              "w-full justify-between font-normal focus-visible:ring-0 focus-visible:ring-offset-0",
+              fieldFocus,
               !selectedLabel && "text-muted-foreground",
               className
             )}
@@ -122,6 +124,10 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
                       onSearchChange?.("");
                       setOpen(false);
                     }}
+                    className={cn(
+                      value === option.value &&
+                        "bg-primary-subtle font-medium text-link"
+                    )}
                   >
                     <Check
                       className={cn(

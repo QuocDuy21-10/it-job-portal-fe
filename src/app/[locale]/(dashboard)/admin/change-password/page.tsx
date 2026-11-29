@@ -134,7 +134,7 @@ export default function ChangePasswordPage() {
                           ) || "Nhập mật khẩu hiện tại"
                         }
                         disabled={isChanging}
-                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10 focus-ring-primary"
+                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10"
                       />
                     </FormControl>
                     <button
@@ -178,7 +178,7 @@ export default function ChangePasswordPage() {
                           ) || "Nhập mật khẩu mới"
                         }
                         disabled={isChanging}
-                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10 focus-ring-primary"
+                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10"
                       />
                     </FormControl>
                     <button
@@ -220,7 +220,7 @@ export default function ChangePasswordPage() {
                           ) || "Nhập lại mật khẩu mới"
                         }
                         disabled={isChanging}
-                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10 focus-ring-primary"
+                        className="bg-gray-50/50 dark:bg-secondary/30 pr-10"
                       />
                     </FormControl>
                     <button

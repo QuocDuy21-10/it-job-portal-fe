@@ -5,6 +5,7 @@ import { vi } from "date-fns/locale/vi";
 import { useLocale } from "next-intl";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
+import { fieldFocus } from "@/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -65,7 +66,8 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             type="button"
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-normal aria-[invalid=true]:border-error",
+              "w-full justify-start text-left font-normal focus-visible:ring-0 focus-visible:ring-offset-0",
+              fieldFocus,
               !date && "text-muted-foreground",
               className
             )}

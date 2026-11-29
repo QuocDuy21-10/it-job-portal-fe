@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -111,15 +113,11 @@ export default function ProjectModal({
                   {t("cv.projects.nameLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.projects.namePlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.name
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.name}
                 />
                 {errors.name && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -140,15 +138,11 @@ export default function ProjectModal({
                   {t("cv.projects.positionLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   {...field}
                   placeholder={t("cv.projects.positionPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.position
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.position}
                 />
                 {errors.position && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -172,16 +166,12 @@ export default function ProjectModal({
                     (Optional)
                   </span>
                 </label>
-                <input
+                <Input
                   type="url"
                   {...field}
                   value={field.value || ""}
                   placeholder={t("cv.projects.linkPlaceholder")}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all ${
-                    errors.link
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.link}
                 />
                 {errors.link && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -202,15 +192,12 @@ export default function ProjectModal({
                   {t("cv.projects.descriptionLabel")}{" "}
                   <span className="text-destructive">*</span>
                 </label>
-                <textarea
+                <Textarea
                   {...field}
                   placeholder={t("cv.projects.descriptionPlaceholder")}
                   rows={4}
-                  className={`w-full px-4 py-2.5 text-sm border rounded-lg bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none transition-all ${
-                    errors.description
-                      ? "border-destructive focus:ring-destructive/50"
-                      : "border-border"
-                  }`}
+                  aria-invalid={!!errors.description}
+                  className="resize-none"
                 />
                 {errors.description && (
                   <p className="mt-1.5 text-xs text-destructive flex items-center gap-1">

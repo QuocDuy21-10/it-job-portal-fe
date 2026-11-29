@@ -195,11 +195,6 @@
     @apply bg-gradient-to-br from-card via-card to-secondary/20;
   }
 
-  /* Focus ring with primary color */
-  .focus-ring-primary {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
-  }
-
   /* Animated gradient background */
   .bg-gradient-animate {
     background: linear-gradient(
@@ -230,11 +225,6 @@
   }
 
   /* Auth page specific utilities */
-  .auth-input {
-    @apply transition-all duration-200 border-gray-300 dark:border-slate-600 
-           focus:border-primary focus:ring-2 focus:ring-primary/20;
-  }
-
   .auth-button-primary {
     @apply bg-primary text-primary-foreground hover:bg-primary/90 
            font-medium shadow-md hover:shadow-lg 
@@ -341,10 +331,6 @@
   /* Admin Form Utilities */
   .admin-form-label {
     @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
-  }
-
-  .admin-form-input {
-    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-border dark:bg-secondary dark:text-gray-100;
   }
 
   .admin-form-error {
