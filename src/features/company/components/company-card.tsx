@@ -1,3 +1,5 @@
+"use client";
+
 import { Briefcase, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useLocale } from "next-intl";

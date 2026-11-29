@@ -50,12 +50,12 @@ export function CompanyProfileHero({
         )}
       </div>
 
-      <div className="flex flex-col gap-4 px-2 sm:flex-row sm:items-end sm:justify-between sm:px-6">
-        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end">
-          <div className="relative -mt-12 w-fit rounded-xl bg-card ring-4 ring-background">
+      <div className="flex flex-col gap-4 px-2 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="relative -mt-12 w-fit shrink-0 rounded-xl bg-card ring-4 ring-background">
             <CompanyLogo logo={company.logo} name={company.name} size="2xl" />
           </div>
-          <div className="min-w-0 space-y-2 sm:pb-1">
+          <div className="min-w-0 space-y-2 sm:pt-3">
             <h1 className="text-balance text-3xl font-bold leading-tight text-foreground md:text-4xl">
               {company.name}
             </h1>
@@ -82,7 +82,7 @@ export function CompanyProfileHero({
             )}
           </div>
         </div>
-        <div className="sm:pb-1">
+        <div className="shrink-0 sm:pt-3">
           <CompanyFollowButton
             companyId={company._id}
             className="w-full sm:w-auto"

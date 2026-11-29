@@ -1,4 +1,6 @@
 import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Company } from "@/features/company/schemas/company.schema";
 import { fetchPublicCompanies } from "@/lib/utils/public-content";
 import { SimilarCompanies } from "./similar-companies";
@@ -34,6 +36,13 @@ const page = (ids: string[]) => ({
 });
 
 describe("SimilarCompanies", () => {
+  // CompanyCard is mocked above, so this guards what only a real server render would catch.
+  it("renders CompanyCard, which uses hooks, as a client component", () => {
+    const source = readFileSync(join(__dirname, "../company-card.tsx"), "utf8");
+
+    expect(source.startsWith('"use client";')).toBe(true);
+  });
+
   it("filters by industry and drops the current company", async () => {
     jest
       .mocked(fetchPublicCompanies)
