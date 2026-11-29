@@ -537,3 +537,10 @@
     background-size: 200% 200%;
   }
 }
+
+/* Keeps a focused element clear of the fixed mobile apply bar on job pages. */
+@media (max-width: 1023px) {
+  html:has(.job-apply-bar) {
+    scroll-padding-bottom: 6rem;
+  }
+}
