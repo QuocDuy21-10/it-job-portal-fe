@@ -31,6 +31,10 @@ const config: Config = {
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 8px)",
       },
+      // text-primary only; bg-, border- and ring-primary keep the fill colour.
+      textColor: {
+        primary: { DEFAULT: "hsl(var(--primary-text))" },
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
