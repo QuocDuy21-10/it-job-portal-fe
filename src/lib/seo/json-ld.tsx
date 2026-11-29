@@ -164,6 +164,8 @@ export const buildCompanyJsonLd = ({
         },
       }
     : {}),
+  // schema.org Organization has no "industry"; the tech stack is what the company knows about.
+  ...(company.techStack?.length ? { knowsAbout: company.techStack } : {}),
 });
 
 export const buildBreadcrumbJsonLd = (

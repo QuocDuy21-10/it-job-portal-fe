@@ -161,6 +161,25 @@ describe("buildCompanyJsonLd", () => {
       value: 500,
     });
   });
+
+  it("lists the tech stack as knowsAbout only when there is one", () => {
+    expect(
+      buildCompanyJsonLd({
+        company: { ...company, techStack: ["Go", "React"] },
+        locale: "en",
+        logoUrl: null,
+        description: "d",
+      })
+    ).toHaveProperty("knowsAbout", ["Go", "React"]);
+    expect(
+      buildCompanyJsonLd({
+        company,
+        locale: "en",
+        logoUrl: null,
+        description: "d",
+      })
+    ).not.toHaveProperty("knowsAbout");
+  });
 });
 
 describe("buildBreadcrumbJsonLd", () => {
