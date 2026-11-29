@@ -1,4 +1,7 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 
 interface SimplePaginationProps {
@@ -22,8 +25,9 @@ export function SimplePagination({
   isLoading = false,
   className,
   showLabel = true,
-  labelText = "trang",
+  labelText,
 }: SimplePaginationProps) {
+  const { t } = useI18n();
   // Determine if prev/next should be disabled
   const isPrevDisabled = page <= 1 || isLoading;
   const isNextDisabled = page >= totalPages || isLoading;
@@ -70,14 +74,14 @@ export function SimplePagination({
         className
       )}
       role="navigation"
-      aria-label="Pagination Navigation"
+      aria-label={t("pagination.navLabel")}
     >
       {/* Previous Button */}
       <button
         onClick={handlePrevious}
         onKeyDown={(e) => handleKeyDown(e, "prev")}
         disabled={isPrevDisabled}
-        aria-label="Go to previous page"
+        aria-label={t("pagination.previousPage")}
         aria-disabled={isPrevDisabled}
         className={cn(
           // Base styles
@@ -148,7 +152,7 @@ export function SimplePagination({
         onClick={handleNext}
         onKeyDown={(e) => handleKeyDown(e, "next")}
         disabled={isNextDisabled}
-        aria-label="Go to next page"
+        aria-label={t("pagination.nextPage")}
         aria-disabled={isNextDisabled}
         className={cn(
           // Base styles

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -35,7 +34,6 @@ export function AuthModal() {
   const { isOpen, activeTab, successCallback, closeModal, setActiveTab } =
     useAuthModal();
   const router = useRouter();
-  const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 640px)");
 
   const handleLoginSuccess = (redirectUrl?: string) => {
@@ -62,9 +60,7 @@ export function AuthModal() {
   const descriptionText =
     activeTab === "signin"
       ? t("authModal.description.signin")
-      : locale === "vi"
-        ? "Đăng ký để tiếp tục"
-        : "Sign up to continue";
+      : t("authModal.description.signupContinue");
 
   const tabsContent = (
     <Tabs

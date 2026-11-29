@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { X, ChevronDown } from "lucide-react";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 
 interface Option {
@@ -33,7 +34,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
       onChange,
       placeholder = "Select options...",
       searchPlaceholder = "Search...",
-      emptyText = "Không tìm thấy kết quả",
+      emptyText,
       className = "",
       disabled = false,
       leftIcon,
@@ -44,6 +45,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
     },
     ref
   ) => {
+    const { t } = useI18n();
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const containerRef = useRef<HTMLDivElement>(null);
@@ -242,7 +244,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                   ))
                 ) : (
                   <li className="px-4 py-6 text-center text-sm text-muted-foreground">
-                    {emptyText}
+                    {emptyText ?? t("common.noResults")}
                   </li>
                 )}
               </ul>

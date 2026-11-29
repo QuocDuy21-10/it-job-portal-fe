@@ -43,8 +43,9 @@ export function MobileUserDrawer({
       {/* Right Drawer (Account & Profile Options) */}
       {user && (
         <aside
-          className={`fixed inset-y-0 right-0 z-50 flex flex-col bg-white dark:bg-[#101528] h-full w-[312px] shadow-2xl transition-transform duration-300 ease-in-out md:hidden border-l dark:border-white/10 ${
-            open ? "translate-x-0" : "translate-x-full"
+          className={`fixed inset-y-0 right-0 z-50 flex flex-col bg-white dark:bg-[#101528] h-full w-[312px] shadow-2xl transition-[transform,visibility] duration-300 ease-in-out md:hidden border-l dark:border-white/10 ${
+            // invisible: a closed drawer must not take keyboard focus.
+            open ? "translate-x-0" : "invisible translate-x-full"
           }`}
         >
           <div className="flex items-center justify-between p-4 border-b dark:border-white/10">
@@ -54,7 +55,7 @@ export function MobileUserDrawer({
             <button
               className="p-2 rounded-full hover:bg-secondary transition-colors"
               onClick={onClose}
-              aria-label="Close account menu"
+              aria-label={label("nav.closeAccountMenu", "Close account menu")}
             >
               <X className="h-5 w-5 text-foreground" />
             </button>

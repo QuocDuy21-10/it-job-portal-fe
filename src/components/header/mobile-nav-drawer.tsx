@@ -63,8 +63,9 @@ export function MobileNavDrawer({
 
       {/* Left Drawer (Navigation & Settings) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-white dark:bg-[#101528] h-full w-[312px] shadow-2xl transition-transform duration-300 ease-in-out md:hidden border-r dark:border-white/10 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-white dark:bg-[#101528] h-full w-[312px] shadow-2xl transition-[transform,visibility] duration-300 ease-in-out md:hidden border-r dark:border-white/10 ${
+          // invisible: a closed drawer must not take keyboard focus.
+          open ? "translate-x-0" : "invisible -translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between p-4 border-b dark:border-white/10">
@@ -81,7 +82,7 @@ export function MobileNavDrawer({
           <button
             className="p-2 rounded-full hover:bg-secondary transition-colors"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={label("nav.closeMenu", "Close menu")}
           >
             <X className="h-5 w-5 text-foreground" />
           </button>
@@ -137,6 +138,7 @@ export function MobileNavDrawer({
               </span>
               {authView !== "unmounted" ? (
                 <select
+                  aria-label={label("nav.language", "Language")}
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as "en" | "vi")}
                   className="px-3 py-1.5 border border-border dark:border-white/10 rounded-lg bg-card text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"

@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MultiSelect } from "./multi-select";
 
+jest.mock("@/hooks/use-i18n", () => ({
+  useI18n: () => ({ t: (key: string) => key }),
+}));
+
 const setup = () =>
   render(
     <MultiSelect

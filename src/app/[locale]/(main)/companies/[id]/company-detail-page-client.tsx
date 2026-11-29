@@ -74,7 +74,10 @@ export default function CompanyDetailPageClient({
               setSelectedLocationCode(value === "all" ? "" : value)
             }
           >
-            <SelectTrigger className="h-11 w-full sm:w-[200px]">
+            <SelectTrigger
+              aria-label={t("companyDetailPage.filters.locationLabel")}
+              className="h-11 w-full sm:w-[200px]"
+            >
               <SelectValue
                 placeholder={t("companyDetailPage.filters.allLocations")}
               />
