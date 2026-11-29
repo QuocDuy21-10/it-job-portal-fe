@@ -66,7 +66,8 @@ export function JobDetailHero({
           <div className="flex flex-wrap items-center gap-1.5">
             <JobBadges
               data={data}
-              status={labels.status}
+              // A closed job is not "new" or "closing soon".
+              status={data.isActive ? labels.status : null}
               statusLabel={labels.statusLabel}
               workTypeLabel={labels.workTypeLabel}
               levelLabel={labels.levelLabel}

@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { externalJobToCardData } from "@/features/job/components/job-card/job-card-data";
+import { APPLY_BAR_CLASS } from "@/features/job/components/job-detail/apply-bar";
 import { SkillTags } from "@/features/job/components/job-card/skill-tags";
 import { JobDetailHero } from "@/features/job/components/job-detail/job-detail-hero";
 import {
@@ -243,7 +244,7 @@ export function ExternalJobDetailContent({
 
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
             {(canApply || canViewOriginal) && (
-              <div className="space-y-3 rounded-lg border bg-card p-5">
+              <div className="flex flex-col gap-3 rounded-lg border bg-card p-5">
                 {canApply && applyLink("hidden w-full lg:inline-flex")}
                 {canViewOriginal && (
                   <div className="text-center">{viewOriginalLink}</div>
@@ -258,9 +259,7 @@ export function ExternalJobDetailContent({
       </div>
 
       {canApply && (
-        <div className="job-apply-bar fixed inset-x-0 bottom-0 z-30 flex border-t bg-background/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
-          {applyLink("h-11 flex-1")}
-        </div>
+        <div className={APPLY_BAR_CLASS}>{applyLink("h-11 flex-1")}</div>
       )}
     </div>
   );

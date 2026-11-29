@@ -10,6 +10,7 @@ import { selectIsAuthenticated } from "@/features/auth/redux/auth.slice";
 import { useJobFavorite } from "@/features/job/hooks/use-job-favorite";
 import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
+import { APPLY_BAR_CLASS } from "./apply-bar";
 
 type JobApplyActionsProps = {
   jobId: string;
@@ -82,7 +83,7 @@ export function JobApplyActions({
         )}
       </div>
 
-      <div className="job-apply-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t bg-background/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
+      <div className={APPLY_BAR_CLASS}>
         <Button className="h-11 flex-1" onClick={openApply}>
           {applyLabel}
         </Button>

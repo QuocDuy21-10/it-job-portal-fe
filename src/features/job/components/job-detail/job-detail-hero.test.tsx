@@ -53,4 +53,13 @@ describe("JobDetailHero", () => {
     expect(screen.getByText("jobsPage.externalBadge")).toBeInTheDocument();
     expect(screen.getByText("Closed")).toBeInTheDocument();
   });
+
+  it("hides the new and closing badges of a closed job", () => {
+    const postedNow = { ...data, postedAt: new Date().toISOString() };
+    const { rerender } = render(<JobDetailHero data={postedNow} />);
+
+    expect(screen.getByText("jobsPage.jobCard.statusNew")).toBeInTheDocument();
+    rerender(<JobDetailHero data={{ ...postedNow, isActive: false }} />);
+    expect(screen.queryByText("jobsPage.jobCard.statusNew")).toBeNull();
+  });
 });
