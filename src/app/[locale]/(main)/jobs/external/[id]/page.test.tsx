@@ -6,7 +6,9 @@ import ExternalJobPage from "./page";
 
 jest.mock("next-intl", () => ({ hasLocale: () => true }));
 
-jest.mock("next-intl/server", () => ({ getTranslations: jest.fn() }));
+jest.mock("next-intl/server", () => ({
+  getTranslations: jest.fn(async () => (key: string) => key),
+}));
 
 jest.mock("next/navigation", () => ({
   notFound: () => {
@@ -17,7 +19,14 @@ jest.mock("next/navigation", () => ({
 // The real modules import next-intl routing (ESM), which Jest cannot load here.
 jest.mock("@/i18n/routing", () => ({ routing: { locales: ["en", "vi"] } }));
 
-jest.mock("@/shared/constants/seo", () => ({}));
+jest.mock("@/shared/constants/seo", () => ({
+  getLocalizedUrl: (path: string) => `https://devlink.test${path}`,
+}));
+
+jest.mock("@/features/job/components/job-detail/similar-jobs", () => ({
+  SIMILAR_JOBS_ID: "viec-lam-tuong-tu",
+  SimilarJobs: () => null,
+}));
 
 jest.mock("@/lib/utils/public-content", () => ({
   fetchPublicExternalJobById: jest.fn(),
@@ -29,7 +38,10 @@ jest.mock("@/features/job/components/external-job-detail-content", () => ({
   ),
 }));
 
-const job = { descriptionHtml: "" } as ExternalJobDetail;
+const job = {
+  descriptionHtml: "",
+  skills: [],
+} as unknown as ExternalJobDetail;
 
 const renderPage = async (descriptionHtml: string) => {
   jest

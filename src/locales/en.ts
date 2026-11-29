@@ -2215,6 +2215,7 @@ export const en = {
     },
   },
   externalJobPage: {
+    closedBadge: "Closed",
     sourceBadge: "External source",
     sourceNotice:
       "This listing comes from {companyName}''s careers site. DevLink does not accept applications for it — you apply on the original site.",

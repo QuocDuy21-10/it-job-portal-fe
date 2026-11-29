@@ -2226,6 +2226,7 @@ export const vi = {
     },
   },
   externalJobPage: {
+    closedBadge: "Đã đóng",
     sourceBadge: "Nguồn ngoài",
     sourceNotice:
       "Tin này được tổng hợp từ trang tuyển dụng của {companyName}. DevLink không nhận hồ sơ cho vị trí này — bạn sẽ ứng tuyển trực tiếp trên trang gốc.",
