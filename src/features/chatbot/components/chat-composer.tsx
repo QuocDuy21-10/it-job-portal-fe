@@ -91,7 +91,7 @@ const ChatComposer = ({
           maxLength={maxLength}
           rows={visibleRows}
           disabled={isInputDisabled}
-          className="min-h-10 flex-1 resize-none rounded-2xl border border-gray-300 px-4 py-2.5 text-sm leading-5 transition-colors focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-70 dark:border-border dark:bg-secondary dark:text-white"
+          className="min-h-10 flex-1 resize-none rounded-2xl border border-input bg-card px-4 py-2.5 text-sm leading-5 text-foreground transition-colors focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-70"
         />
 
         {isStreaming ? (
@@ -121,7 +121,7 @@ const ChatComposer = ({
             disabled={!canSend}
             aria-label={sendLabel}
             title={sendLabel}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-not-allowed disabled:bg-gray-300 dark:disabled:bg-gray-700"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
           >
             <SendHorizontal className="h-5 w-5" />
           </button>
@@ -133,7 +133,7 @@ const ChatComposer = ({
           "mt-2 min-h-4 text-xs transition-colors",
           disabledReason
             ? "text-left text-destructive"
-            : "text-right text-gray-400",
+            : "text-right text-muted-foreground",
           !disabledReason && (shouldShowCount ? "opacity-100" : "opacity-0"),
           !disabledReason && isNearLimit && "text-destructive"
         )}

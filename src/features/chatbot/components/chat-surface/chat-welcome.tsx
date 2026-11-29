@@ -23,10 +23,10 @@ const ChatWelcome = ({ greetingMessage, featureCards }: ChatWelcomeProps) => {
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-2">
-        <div className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700">
-          <span className="text-xs font-bold text-white">AI</span>
+        <div className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-primary">
+          <span className="text-xs font-bold text-primary-foreground">AI</span>
         </div>
-        <div className="max-w-[85%] rounded-lg rounded-tl-none border border-gray-200 bg-white p-3 text-sm text-gray-800 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100">
+        <div className="max-w-[85%] rounded-lg rounded-tl-none border border-border bg-card p-3 text-sm text-foreground shadow-sm">
           <div className="prose prose-sm max-w-none dark:prose-invert prose-p:my-1">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {greetingMessage}
@@ -39,16 +39,14 @@ const ChatWelcome = ({ greetingMessage, featureCards }: ChatWelcomeProps) => {
         {featureCards.map((feature) => (
           <div
             key={feature.id}
-            className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5 dark:border-gray-600 dark:bg-gray-700/50"
+            className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5"
           >
             <span className="text-lg leading-none">{feature.emoji}</span>
             <div>
-              <p className="text-xs font-medium text-gray-700 dark:text-gray-200">
+              <p className="text-xs font-medium text-foreground">
                 {feature.title}
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                {feature.desc}
-              </p>
+              <p className="text-xs text-muted-foreground">{feature.desc}</p>
             </div>
           </div>
         ))}
