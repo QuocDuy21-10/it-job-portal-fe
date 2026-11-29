@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { X, ChevronDown } from "lucide-react";
+import { fieldFocus } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 
@@ -133,7 +135,8 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
               }
             }}
             className={cn(
-              "flex min-h-[44px] flex-wrap items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm md:min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-[invalid=true]:border-error",
+              "flex min-h-[44px] flex-wrap items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm md:min-h-[40px]",
+              fieldFocus,
               disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
               isOpen && "border-primary"
             )}
@@ -187,7 +190,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
           {isOpen && !disabled && (
             <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-lg border border-border bg-popover shadow-elevation-2">
               <div className="border-b border-border p-3">
-                <input
+                <Input
                   ref={inputRef}
                   type="text"
                   placeholder={searchPlaceholder}
@@ -196,7 +199,6 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                   onKeyDown={(event) =>
                     event.key === "Enter" && event.preventDefault()
                   }
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-foreground transition-all placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
 
@@ -211,7 +213,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                           "flex w-full items-center gap-3 px-4 py-2.5 text-left transition",
                           value.includes(option.value)
                             ? "bg-primary-subtle font-medium text-link"
-                            : "text-foreground hover:bg-muted"
+                            : "text-foreground hover:bg-primary-subtle hover:text-link"
                         )}
                       >
                         <div

@@ -92,7 +92,7 @@ export function DesktopFilterSidebar({
               value={draftJobType}
               onValueChange={handleDesktopJobTypeChange}
             >
-              <SelectTrigger className="h-10 w-full bg-card text-foreground transition-colors duration-[120ms] hover:border-primary/50 hover:bg-primary/5 focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <SelectTrigger className="h-10 w-full bg-card text-foreground transition-colors duration-[120ms] hover:border-primary/50 hover:bg-primary/5">
                 <SelectValue placeholder={t("jobsPage.jobTypePlaceholder")} />
               </SelectTrigger>
               <SelectContent>
@@ -100,7 +100,7 @@ export function DesktopFilterSidebar({
                   <SelectItem
                     key={type.value}
                     value={type.value}
-                    className="transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus:bg-primary/5 focus:text-primary cursor-pointer"
+                    className="cursor-pointer"
                   >
                     {getTranslatedLabel(type.value, JOB_TYPE_LABEL_KEYS, t)}
                   </SelectItem>
@@ -150,7 +150,7 @@ export function DesktopFilterSidebar({
               value={draftSalaryRange}
               onValueChange={handleDesktopSalaryRangeChange}
             >
-              <SelectTrigger className="h-10 w-full bg-card text-foreground transition-colors duration-[120ms] hover:border-primary/50 hover:bg-primary/5 focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <SelectTrigger className="h-10 w-full bg-card text-foreground transition-colors duration-[120ms] hover:border-primary/50 hover:bg-primary/5">
                 <SelectValue placeholder={t("jobsPage.salaryPlaceholder")} />
               </SelectTrigger>
               <SelectContent>
@@ -158,7 +158,7 @@ export function DesktopFilterSidebar({
                   <SelectItem
                     key={option.value}
                     value={option.value}
-                    className="transition-colors duration-200 hover:bg-primary/5 hover:text-primary focus:bg-primary/5 focus:text-primary cursor-pointer"
+                    className="cursor-pointer"
                   >
                     {t(option.labelKey)}
                   </SelectItem>

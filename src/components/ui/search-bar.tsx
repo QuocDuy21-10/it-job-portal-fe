@@ -69,7 +69,7 @@ export function SearchBar({
           if (event.key === "Enter") submit(text);
         }}
         className={cn(
-          "h-11 pl-9 text-base focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:h-9 md:text-sm [&::-webkit-search-cancel-button]:hidden",
+          "h-11 pl-9 text-base md:h-9 md:text-sm [&::-webkit-search-cancel-button]:hidden",
           text && "pr-11 md:pr-9"
         )}
       />
