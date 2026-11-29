@@ -42,14 +42,15 @@ export function AdminHeader({
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-30 transition-[left] duration-300 ease-in-out",
+        // h-16 includes the border, so it lines up with the sidebar header's.
+        "fixed top-0 left-0 right-0 z-30 h-16 transition-[left] duration-300 ease-in-out",
         isSidebarExpanded ? "lg:left-64" : "lg:left-16",
         "border-b border-gray-200 bg-white dark:border-border dark:bg-background",
         "shadow-sm",
         className
       )}
     >
-      <div className="flex items-center justify-between h-16 px-4 lg:px-6">
+      <div className="flex items-center justify-between h-full px-4 lg:px-6">
         <div className="flex items-center gap-2 lg:gap-0 flex-1">
           {/* Mobile Menu Toggle */}
           <Button

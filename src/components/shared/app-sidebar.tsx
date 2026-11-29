@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { PanelLeftClose, PanelLeftOpen, type LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toAppHref, type StaticHref } from "@/i18n/hrefs";
@@ -85,10 +85,8 @@ export function AppSidebar({
       {/* Sidebar Header: BrandLogo + Toggle Button */}
       <div
         className={cn(
-          "shrink-0 border-b border-border transition-all duration-300",
-          isExpanded
-            ? "flex h-16 items-center justify-between px-4"
-            : "flex flex-col items-center justify-center gap-2 px-2 py-3"
+          "relative flex h-16 shrink-0 items-center border-b border-border",
+          isExpanded ? "px-4" : "justify-center px-2"
         )}
       >
         <BrandLogo
@@ -108,17 +106,18 @@ export function AppSidebar({
             aria-label={toggleAria}
             aria-expanded={isExpanded}
             className={cn(
-              "inline-flex items-center justify-center rounded-lg p-1.5",
-              "text-muted-foreground transition-colors",
-              "hover:bg-accent hover:text-accent-foreground",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              !isExpanded && "h-9 w-9"
+              // Straddles the sidebar's right border, centred on the header.
+              "absolute -right-3.5 top-1/2 -translate-y-1/2",
+              "inline-flex h-7 w-7 items-center justify-center rounded-full",
+              "border border-border bg-card text-muted-foreground shadow-sm transition-colors",
+              "hover:border-primary/40 hover:text-primary",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             )}
           >
             {isExpanded ? (
-              <PanelLeftClose className="h-5 w-5" aria-hidden="true" />
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <PanelLeftOpen className="h-5 w-5" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </AppTooltip>
