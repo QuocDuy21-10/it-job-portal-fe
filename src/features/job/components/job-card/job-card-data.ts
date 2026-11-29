@@ -1,5 +1,8 @@
 import type { Job } from "@/features/job/schemas/job.schema";
-import type { JobSearchItem } from "@/features/job/schemas/job-search.schema";
+import type {
+  ExternalJobDetail,
+  JobSearchItem,
+} from "@/features/job/schemas/job-search.schema";
 import { externalJobHref, jobHref } from "@/i18n/hrefs";
 import type { AppHref } from "@/i18n/navigation";
 
@@ -67,3 +70,22 @@ export const searchItemToCardData = (item: JobSearchItem): JobCardData => {
     isExternal,
   };
 };
+
+// Crawled jobs carry no logo, no end date and no numeric salary.
+export const externalJobToCardData = (job: ExternalJobDetail): JobCardData => ({
+  id: job.id,
+  href: externalJobHref(job.id),
+  title: job.title,
+  companyName: job.companyName,
+  companyLogo: null,
+  location: job.location,
+  salary: null,
+  salaryText: job.salaryText || null,
+  level: job.level ?? null,
+  workType: job.isRemote ? "Remote" : null,
+  skills: job.skills,
+  postedAt: job.postedAt,
+  endDate: null,
+  isActive: job.status === "ACTIVE",
+  isExternal: true,
+});
