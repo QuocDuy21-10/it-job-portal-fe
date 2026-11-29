@@ -21,9 +21,12 @@ const COVER = "relative h-24 shrink-0";
 export function CompanyCard({
   company,
   className,
+  priority = false,
 }: {
   company: CompanyCardData;
   className?: string;
+  // Only for the card whose cover is above the fold on first load (the page's LCP image).
+  priority?: boolean;
 }) {
   const { t } = useI18n();
   const locale = useLocale();
@@ -45,6 +48,8 @@ export function CompanyCard({
             src={`${API_BASE_URL_IMAGE}/images/company/${company.coverImage}`}
             alt=""
             fill
+            priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />

@@ -21,9 +21,12 @@ export function FeaturedCompanies({
         {t("companyList.featured")}
       </h2>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {companies.map((company) => (
+        {companies.map((company, index) => (
           <li key={company._id}>
-            <CompanyCard company={topHiringToCardData(company)} />
+            <CompanyCard
+              company={topHiringToCardData(company)}
+              priority={index === 0}
+            />
           </li>
         ))}
       </ul>
