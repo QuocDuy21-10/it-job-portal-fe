@@ -37,7 +37,8 @@ export function BrandLogo({
         viewBox="0 0 36 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-7 w-9 shrink-0"
+        // Smaller when collapsed so it clears the sidebar's edge toggle.
+        className={cn("shrink-0", collapsed ? "h-5 w-7" : "h-7 w-9")}
         aria-hidden="true"
       >
         <circle
