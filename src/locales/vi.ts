@@ -912,20 +912,12 @@ export const vi = {
     openJobsTitle: "Các việc làm đang tuyển dụng",
     openJobsDescription:
       "Khám phá các cơ hội nghề nghiệp hiện có từ công ty này.",
-    profileTitle: "Hồ sơ doanh nghiệp",
     addressLabel: "Địa chỉ",
     sizeLabel: "Quy mô",
-    companyLink: "Liên kết công ty",
     filters: {
       searchPlaceholder: "Tìm kiếm theo tên công việc...",
       allLocations: "Tất cả vị trí",
       searchButton: "Tìm kiếm",
-    },
-    contact: {
-      title: "Thông tin liên hệ",
-      websiteLabel: "Website",
-      addressTooltip: "Vị trí văn phòng công ty",
-      websiteTooltip: "Trang web chính thức của công ty",
     },
     jobListing: {
       loading: "Đang tải danh sách công việc...",
@@ -934,14 +926,6 @@ export const vi = {
         "Không tìm thấy công việc phù hợp với tiêu chí tìm kiếm của bạn",
       emptyDescription:
         "Hãy thử điều chỉnh bộ lọc hoặc tìm kiếm với từ khóa khác",
-      deadlineDays: "Còn {days} ngày",
-      tooltips: {
-        location: "Địa điểm làm việc",
-        salary: "Mức lương",
-        workType: "Hình thức làm việc",
-        deadline: "Hạn nộp hồ sơ",
-        apply: "Xem chi tiết và ứng tuyển",
-      },
     },
   },
   adminPages: {

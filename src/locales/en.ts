@@ -904,20 +904,12 @@ export const en = {
     openJobsTitle: "Open positions",
     openJobsDescription:
       "Explore the current career opportunities available from this company.",
-    profileTitle: "Company profile",
     addressLabel: "Address",
     sizeLabel: "Company size",
-    companyLink: "Company link",
     filters: {
       searchPlaceholder: "Search by job title...",
       allLocations: "All locations",
       searchButton: "Search",
-    },
-    contact: {
-      title: "Contact information",
-      websiteLabel: "Website",
-      addressTooltip: "Company office location",
-      websiteTooltip: "Official company website",
     },
     jobListing: {
       loading: "Loading jobs...",
@@ -925,14 +917,6 @@ export const en = {
       emptyTitle: "No jobs match your current criteria",
       emptyDescription:
         "Try adjusting the filters or searching with a different keyword.",
-      deadlineDays: "{days} day(s) remaining",
-      tooltips: {
-        location: "Work location",
-        salary: "Salary",
-        workType: "Work type",
-        deadline: "Application deadline",
-        apply: "View details and apply",
-      },
     },
   },
   adminPages: {

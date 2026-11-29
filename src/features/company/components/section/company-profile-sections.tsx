@@ -14,10 +14,7 @@ const CHIP =
 
 function SectionTitle({ children }: { children: string }) {
   return (
-    <div className="mb-4 flex items-center gap-3">
-      <div className="h-8 w-1 rounded-full bg-primary" />
-      <h2 className="text-2xl font-bold text-foreground">{children}</h2>
-    </div>
+    <h2 className="mb-4 text-xl font-semibold text-foreground">{children}</h2>
   );
 }
 
