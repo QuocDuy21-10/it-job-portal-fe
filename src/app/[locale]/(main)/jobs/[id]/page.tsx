@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import parse from "html-react-parser";
-import { sanitizeRichText } from "@/lib/security/sanitize-html";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import {
   Briefcase,
-  Building2,
-  Calendar,
+  CalendarClock,
   ChevronRight,
-  Clock,
-  DollarSign,
   MapPin,
+  TrendingUp,
   Users,
+  Wallet,
 } from "lucide-react";
-import JobDetailPageClient from "./job-detail-page-client";
+import { ShareLinks } from "@/components/shared/share-links";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,19 +23,41 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
+import { jobToCardData } from "@/features/job/components/job-card/job-card-data";
+import { JobApplyActions } from "@/features/job/components/job-detail/job-apply-actions";
+import { JobCompanyCard } from "@/features/job/components/job-detail/job-company-card";
+import { JobDetailHero } from "@/features/job/components/job-detail/job-detail-hero";
+import { JobDetailNav } from "@/features/job/components/job-detail/job-detail-nav";
+import {
+  JOB_SECTION_TITLE,
+  JobFacts,
+  type JobFact,
+} from "@/features/job/components/job-detail/job-facts";
+import {
+  SIMILAR_JOBS_ID,
+  SimilarJobs,
+} from "@/features/job/components/job-detail/similar-jobs";
+import { SimilarJobsSkeleton } from "@/features/job/components/job-detail/similar-jobs-skeleton";
+import {
+  JOB_LEVEL_LABEL_KEYS,
+  JOB_TYPE_LABEL_KEYS,
+  getTranslatedLabel,
+} from "@/features/job/config/job-labels";
 import {
   findCityLanding,
   findLevelLanding,
   findSkillLanding,
   landingHref,
 } from "@/features/job/config/landing-pages";
-import { Card } from "@/components/ui/card";
 import { companyHref, jobHref } from "@/i18n/hrefs";
 import { permanentRedirect } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { sanitizeRichText } from "@/lib/security/sanitize-html";
 import { isCanonicalSlugId, parseSlugId } from "@/lib/seo/slug";
-import { formatVndCurrency } from "@/lib/utils/locale-formatters";
+import {
+  formatLocaleDate,
+  formatVndCurrency,
+} from "@/lib/utils/locale-formatters";
 import { fetchPublicJobById } from "@/lib/utils/public-content";
 import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
 import {
@@ -51,6 +71,11 @@ import {
   getLocalizedPath,
   getLocalizedUrl,
 } from "@/shared/constants/seo";
+
+const CRUMB = "text-muted-foreground transition-colors hover:text-foreground";
+const SKILL_CHIP =
+  "rounded-full border bg-muted px-3 py-1 text-sm font-medium text-foreground";
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 type JobDetailPageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -126,8 +151,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     permanentRedirect({ href: jobHref(job._id, job.name), locale });
   }
 
-  const homePath = getLocalizedPath("/", locale);
-  const jobsPath = getLocalizedPath("/jobs", locale);
+  const jobHrefValue = jobHref(job._id, job.name);
   const companyPath = getLocalizedPath(
     companyHref(job.company._id, job.company.name),
     locale
@@ -136,8 +160,75 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
   const levelLanding = findLevelLanding(job.level);
   const companyLogoUrl = getCompanyLogoUrl(job.company.logo);
   const daysRemaining = Math.ceil(
-    (new Date(job.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
+    (new Date(job.endDate).getTime() - Date.now()) / DAY_MS
   );
+  const deadlineDate = formatLocaleDate(job.endDate, locale, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  const deadlineValue =
+    daysRemaining > 0
+      ? t("jobDetailPage.deadlineValue", {
+          date: deadlineDate,
+          days: daysRemaining,
+        })
+      : deadlineDate;
+  const firstSkill = job.skills[0];
+
+  const facts: JobFact[] = [
+    {
+      label: t("jobDetailPage.summary.salary"),
+      value:
+        job.salary > 0
+          ? formatVndCurrency(job.salary, locale)
+          : t("jobsPage.salaryNotDisclosed"),
+      icon: Wallet,
+    },
+    {
+      label: t("jobDetailPage.summary.location"),
+      value: job.location,
+      icon: MapPin,
+      href: cityLanding
+        ? getLocalizedPath(landingHref(cityLanding), locale)
+        : undefined,
+    },
+    {
+      label: t("jobDetailPage.summary.level"),
+      value: getTranslatedLabel(job.level, JOB_LEVEL_LABEL_KEYS, t),
+      icon: TrendingUp,
+      href: levelLanding
+        ? getLocalizedPath(landingHref(levelLanding), locale)
+        : undefined,
+    },
+    {
+      label: t("jobDetailPage.summary.workType"),
+      value: getTranslatedLabel(job.formOfWork, JOB_TYPE_LABEL_KEYS, t),
+      icon: Briefcase,
+    },
+    {
+      label: t("jobDetailPage.summary.deadline"),
+      value: deadlineValue,
+      icon: CalendarClock,
+    },
+    {
+      label: t("jobDetailPage.summary.quantity"),
+      value: t("jobDetailPage.summary.quantityValue", {
+        quantity: job.quantity,
+      }),
+      icon: Users,
+    },
+  ];
+
+  const navItems = [
+    { id: "mo-ta", label: t("jobDetailPage.descriptionTitle") },
+    ...(firstSkill
+      ? [
+          { id: "ky-nang", label: t("jobDetailPage.skillsTitle") },
+          { id: SIMILAR_JOBS_ID, label: t("jobDetailPage.similarTitle") },
+        ]
+      : []),
+  ];
 
   return (
     <>
@@ -153,22 +244,20 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
         data={buildBreadcrumbJsonLd([
           { name: t("breadcrumb.home"), url: getLocalizedUrl("/", locale) },
           { name: t("nav.findJobs"), url: getLocalizedUrl("/jobs", locale) },
-          {
-            name: job.name,
-            url: getLocalizedUrl(jobHref(job._id, job.name), locale),
-          },
+          { name: job.name, url: getLocalizedUrl(jobHrefValue, locale) },
         ])}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-background dark:to-background">
-        <div className="border-b border-slate-200 bg-white dark:border-border dark:bg-card">
-          <div className="mx-auto max-w-7xl px-4 py-4">
+      {/* pb-24: room for the fixed mobile apply bar. */}
+      <div className="min-h-screen bg-background pb-24 lg:pb-0">
+        <div className="border-b bg-card">
+          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={homePath}
-                    className="text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                    href={getLocalizedPath("/", locale)}
+                    className={CRUMB}
                   >
                     {t("breadcrumb.home")}
                   </BreadcrumbLink>
@@ -178,8 +267,8 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                 </BreadcrumbSeparator>
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={jobsPath}
-                    className="text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                    href={getLocalizedPath("/jobs", locale)}
+                    className={CRUMB}
                   >
                     {t("nav.findJobs")}
                   </BreadcrumbLink>
@@ -188,7 +277,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                   <ChevronRight className="h-4 w-4" />
                 </BreadcrumbSeparator>
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="line-clamp-1 font-medium text-slate-900 dark:text-slate-100">
+                  <BreadcrumbPage className="line-clamp-1 font-medium text-foreground">
                     {job.name}
                   </BreadcrumbPage>
                 </BreadcrumbItem>
@@ -197,290 +286,94 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
           </div>
         </div>
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 text-white">
-          <div className="absolute inset-0 bg-[size:20px_20px] bg-grid-white/[0.05]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+        <JobDetailHero data={jobToCardData(job)} companyHref={companyPath} />
 
-          <div className="relative mx-auto max-w-7xl px-4 py-12">
-            <div className="space-y-4">
-              <h1 className="text-balance text-4xl font-bold leading-tight drop-shadow-lg md:text-5xl">
-                {job.name}
-              </h1>
-              <div className="flex items-center gap-3 text-blue-100">
-                <Briefcase className="h-5 w-5" />
-                <Link
-                  href={companyPath}
-                  className="text-xl font-medium transition-colors hover:text-white"
-                >
-                  {job.company.name}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 py-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
-              <Card className="border-slate-200 bg-white p-6 transition-shadow duration-300 hover:shadow-lg dark:border-border dark:bg-card">
-                <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-                  <div className="group flex items-start gap-3">
-                    <div className="rounded-lg bg-blue-50 p-2 transition-colors group-hover:bg-blue-100 dark:bg-blue-950 dark:group-hover:bg-blue-900">
-                      <MapPin className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
-                        {t("jobDetailPage.summary.location")}
-                      </p>
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
-                        {cityLanding ? (
-                          <Link
-                            href={getLocalizedPath(
-                              landingHref(cityLanding),
-                              locale
-                            )}
-                            className="hover:text-primary hover:underline"
-                          >
-                            {job.location}
-                          </Link>
-                        ) : (
-                          job.location
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="group flex items-start gap-3">
-                    <div className="rounded-lg bg-purple-50 p-2 transition-colors group-hover:bg-purple-100 dark:bg-purple-950 dark:group-hover:bg-purple-900">
-                      <Briefcase className="h-5 w-5 text-purple-600 dark:text-purple-400" />
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
-                        {t("jobDetailPage.summary.level")}
-                      </p>
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
-                        {levelLanding ? (
-                          <Link
-                            href={getLocalizedPath(
-                              landingHref(levelLanding),
-                              locale
-                            )}
-                            className="hover:text-primary hover:underline"
-                          >
-                            {job.level}
-                          </Link>
-                        ) : (
-                          job.level
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="group flex items-start gap-3">
-                    <div className="rounded-lg bg-emerald-50 p-2 transition-colors group-hover:bg-emerald-100 dark:bg-emerald-950 dark:group-hover:bg-emerald-900">
-                      <Calendar className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
-                        {t("jobDetailPage.summary.workType")}
-                      </p>
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
-                        {job.formOfWork}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="group flex items-start gap-3">
-                    <div className="rounded-lg bg-amber-50 p-2 transition-colors group-hover:bg-amber-100 dark:bg-amber-950 dark:group-hover:bg-amber-900">
-                      <DollarSign className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-                    </div>
-                    <div>
-                      <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
-                        {t("jobDetailPage.summary.salary")}
-                      </p>
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
-                        {formatVndCurrency(job.salary, locale)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-
-              <JobDetailPageClient
-                companyId={job.company._id}
-                jobId={job._id}
-                jobTitle={job.name}
+            <div className="space-y-8 lg:col-span-2">
+              <JobFacts items={facts} />
+              <JobDetailNav
+                label={t("jobDetailPage.nav.label")}
+                items={navItems}
               />
 
-              {daysRemaining > 0 && (
-                <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 transition-shadow hover:shadow-md dark:border-amber-800 dark:from-amber-950 dark:to-orange-950">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-full bg-white p-2 dark:bg-card">
-                      <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-amber-900 dark:text-amber-100">
-                        <span className="font-semibold">
-                          {t("jobDetailPage.deadline.label")}
-                        </span>{" "}
-                        {t("jobDetailPage.deadline.value", {
-                          days: daysRemaining,
-                        })}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              )}
-
-              <Card className="border-slate-200 bg-white p-8 transition-shadow duration-300 hover:shadow-lg dark:border-border dark:bg-card">
+              <section id="mo-ta" className="scroll-mt-20">
+                <h2 className={JOB_SECTION_TITLE}>
+                  {t("jobDetailPage.descriptionTitle")}
+                </h2>
                 <div className="prose max-w-none dark:prose-invert">
-                  {job.skills.length > 0 && (
-                    <div className="mb-8 border-b border-slate-200 pb-8 dark:border-border">
-                      <div className="mb-4 flex items-center gap-2">
-                        <div className="rounded-lg bg-blue-50 p-2 dark:bg-blue-950">
-                          <Users className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                        </div>
-                        <h2 className="m-0 text-xl font-bold text-slate-900 dark:text-slate-100">
-                          {t("jobDetailPage.skillsTitle")}
-                        </h2>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {job.skills.map((skill) => {
-                          const skillLanding = findSkillLanding(skill);
-                          const className =
-                            "rounded-full border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-2 text-sm font-medium text-blue-700 transition-all duration-200 dark:border-blue-800 dark:from-blue-950 dark:to-indigo-950 dark:text-blue-300";
+                  {parse(sanitizeRichText(job.description || ""))}
+                </div>
+              </section>
 
-                          return skillLanding ? (
+              {firstSkill && (
+                <section id="ky-nang" className="scroll-mt-20">
+                  <h2 className={JOB_SECTION_TITLE}>
+                    {t("jobDetailPage.skillsTitle")}
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {job.skills.map((skill) => {
+                      const skillLanding = findSkillLanding(skill);
+
+                      return (
+                        <li key={skill}>
+                          {skillLanding ? (
                             <Link
-                              key={skill}
                               href={getLocalizedPath(
                                 landingHref(skillLanding),
                                 locale
                               )}
-                              className={`${className} hover:border-blue-400`}
+                              className={`${SKILL_CHIP} hover:border-primary`}
                             >
                               {skill}
                             </Link>
                           ) : (
-                            <span key={skill} className={className}>
-                              {skill}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="mb-8 space-y-6">
-                    <div>
-                      <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
-                        <div className="h-6 w-1 rounded-full bg-gradient-to-b from-blue-600 to-indigo-600" />
-                        {t("jobDetailPage.descriptionTitle")}
-                      </h2>
-                      <div className="space-y-2 leading-relaxed text-slate-700 dark:text-slate-300">
-                        {parse(sanitizeRichText(job.description || ""))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-blue-50 p-6 dark:border-border dark:from-card dark:to-blue-950">
-                    <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
-                      <div className="h-6 w-1 rounded-full bg-gradient-to-b from-blue-600 to-indigo-600" />
-                      {t("jobDetailPage.requirementsTitle")}
-                    </h2>
-                    <ul className="space-y-3 text-slate-700 dark:text-slate-300">
-                      <li className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600 dark:bg-blue-900 dark:text-blue-400">
-                          ✓
-                        </span>
-                        <span>
-                          <strong>{t("jobDetailPage.summary.level")}:</strong>{" "}
-                          {job.level}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600 dark:bg-blue-900 dark:text-blue-400">
-                          ✓
-                        </span>
-                        <span>
-                          <strong>
-                            {t("jobDetailPage.summary.workType")}:
-                          </strong>{" "}
-                          {job.formOfWork}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600 dark:bg-blue-900 dark:text-blue-400">
-                          ✓
-                        </span>
-                        <span>
-                          <strong>
-                            {t("jobDetailPage.summary.location")}:
-                          </strong>{" "}
-                          {job.location}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600 dark:bg-blue-900 dark:text-blue-400">
-                          ✓
-                        </span>
-                        <span>
-                          <strong>
-                            {t("jobDetailPage.requirements.quantityLabel")}:
-                          </strong>{" "}
-                          {t("jobDetailPage.requirements.quantityValue", {
-                            quantity: job.quantity,
-                          })}
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </Card>
+                            <span className={SKILL_CHIP}>{skill}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
             </div>
 
-            <div>
-              <div className="sticky top-20 space-y-4">
-                <Card className="overflow-hidden border-border/60 shadow-sm transition-shadow duration-300 hover:shadow-md">
-                  <div className="relative flex min-h-44 items-center justify-center bg-gradient-to-br from-primary/5 to-accent/5">
-                    {companyLogoUrl ? (
-                      <Image
-                        src={companyLogoUrl}
-                        alt={`${job.company.name} logo`}
-                        fill
-                        className="object-contain p-6"
-                      />
-                    ) : (
-                      <Building2 className="h-12 w-12 text-muted-foreground/50" />
-                    )}
-                  </div>
-                  <div className="space-y-4 p-6">
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                        {t("jobDetailPage.sidebar.hiringCompany")}
-                      </p>
-                      <h2 className="mt-1 text-xl font-bold text-foreground">
-                        {job.company.name}
-                      </h2>
-                    </div>
-                    <div className="flex items-start gap-3 rounded-lg bg-primary/5 p-4">
-                      <MapPin className="mt-0.5 h-4 w-4 text-primary" />
-                      <div>
-                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                          {t("jobDetailPage.sidebar.hiringArea")}
-                        </p>
-                        <p className="text-sm font-semibold text-foreground">
-                          {job.location}
-                        </p>
-                      </div>
-                    </div>
-                    <Button asChild className="w-full" size="lg">
-                      <Link href={companyPath}>
-                        {t("jobDetailPage.sidebar.viewCompanyProfile")}
-                      </Link>
-                    </Button>
-                  </div>
-                </Card>
-              </div>
-            </div>
+            <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+              <JobApplyActions
+                companyId={job.company._id}
+                jobId={job._id}
+                jobTitle={job.name}
+                deadlineLabel={`${t("jobDetailPage.summary.deadline")}: ${deadlineValue}`}
+              />
+              <JobCompanyCard
+                name={job.company.name}
+                logo={job.company.logo}
+                href={companyPath}
+                heading={t("jobDetailPage.sidebar.hiringCompany")}
+                cta={t("jobDetailPage.sidebar.viewCompanyProfile")}
+              />
+              <ShareLinks
+                url={getLocalizedUrl(jobHrefValue, locale)}
+                title={job.name}
+              />
+            </aside>
           </div>
+
+          {firstSkill && (
+            // empty:hidden: the block disappears when the search finds nothing.
+            <div
+              id={SIMILAR_JOBS_ID}
+              className="mt-12 scroll-mt-20 empty:hidden"
+            >
+              <Suspense fallback={<SimilarJobsSkeleton />}>
+                <SimilarJobs
+                  skill={firstSkill}
+                  excludeId={job._id}
+                  title={t("jobDetailPage.similarTitle")}
+                />
+              </Suspense>
+            </div>
+          )}
         </div>
       </div>
     </>
