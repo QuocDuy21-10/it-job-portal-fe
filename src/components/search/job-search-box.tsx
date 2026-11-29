@@ -41,9 +41,10 @@ export function JobSearchBox({
         className
       )}
     >
-      <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-0">
+      {/* Wraps by the frame's own width: the button drops to a second row before the fields get too narrow. */}
+      <div className="flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-0">
         {/* Job Title Search with Suggestions */}
-        <div className="relative flex-1 w-full sm:pl-4 z-[70]">
+        <div className="relative z-[70] w-full sm:flex-[100_1_14.75rem] sm:pl-4">
           <label htmlFor="job-search-box" className="sr-only">
             {mounted ? t("home.jobTitleOrKeyword") : "Job title or keyword"}
           </label>
@@ -61,14 +62,18 @@ export function JobSearchBox({
             }
             noBorder
             forceClose={isLocationOpen}
-            inputClassName="h-12 w-full bg-transparent pl-12 pr-14 text-foreground placeholder:text-muted-foreground"
+            // pr-14 only while the clear button is there, so the placeholder fits.
+            inputClassName={cn(
+              "h-12 w-full bg-transparent pl-12 text-foreground placeholder:text-muted-foreground",
+              searchQuery ? "pr-14" : "pr-2"
+            )}
           />
         </div>
 
         <div className="mx-2 hidden h-8 w-px bg-border sm:block" />
 
         {/* Location Select */}
-        <div className="flex-1 w-full relative z-[60] sm:pr-2">
+        <div className="relative z-[60] w-full sm:flex-[100_1_14rem] sm:pr-2">
           <label htmlFor="location-search-box" className="sr-only">
             {mounted ? t("home.location") : "Location"}
           </label>
@@ -87,7 +92,7 @@ export function JobSearchBox({
 
         {/* Search Button */}
         <Button
-          className="h-12 w-full flex-shrink-0 px-8 font-semibold sm:w-auto"
+          className="h-12 w-full flex-shrink-0 px-8 font-semibold sm:w-auto sm:grow"
           onClick={() => onSearch()}
           disabled={searchDisabled}
         >
