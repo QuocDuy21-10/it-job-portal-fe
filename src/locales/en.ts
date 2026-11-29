@@ -893,6 +893,11 @@ export const en = {
     benefitsTitle: "Benefits",
   },
   companyDetailPage: {
+    openJobsCount: "{count} open job(s)",
+    overviewTitle: "Overview",
+    industryLabel: "Industry",
+    websiteLabel: "Website",
+    similarTitle: "Similar companies",
     notUpdated: "Not updated yet",
     employeesCount: "{count} employees",
     aboutTitle: "About the company",

@@ -13,7 +13,7 @@ export const CompanyLogo = ({
 }: {
   logo: string | null | undefined;
   name: string | undefined;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl" | "2xl";
 }) => {
   const { t } = useI18n();
   const sizeMap = {
@@ -21,18 +21,21 @@ export const CompanyLogo = ({
     md: "h-12 w-12 rounded-lg",
     lg: "h-14 w-14 rounded-lg",
     xl: "h-16 w-16 rounded-lg",
+    "2xl": "h-24 w-24 rounded-xl",
   };
   const imageSize = {
     sm: 40,
     md: 48,
     lg: 56,
     xl: 64,
+    "2xl": 96,
   };
   const iconSize = {
     sm: "h-5 w-5",
     md: "h-6 w-6",
     lg: "h-7 w-7",
     xl: "h-8 w-8",
+    "2xl": "h-10 w-10",
   };
 
   return (

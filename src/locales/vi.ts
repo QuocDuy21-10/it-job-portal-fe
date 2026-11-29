@@ -901,6 +901,11 @@ export const vi = {
     benefitsTitle: "Phúc lợi",
   },
   companyDetailPage: {
+    openJobsCount: "{count} việc đang tuyển",
+    overviewTitle: "Tổng quan",
+    industryLabel: "Lĩnh vực",
+    websiteLabel: "Website",
+    similarTitle: "Công ty tương tự",
     notUpdated: "Chưa cập nhật",
     employeesCount: "{count} nhân viên",
     aboutTitle: "Thông tin về công ty",
