@@ -27,7 +27,7 @@ export function LanguageMenu() {
     <div className="relative language-toggle-container">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 h-10 px-3 bg-white dark:bg-transparent hover:bg-secondary/80 dark:hover:bg-secondary/20 rounded-lg transition-all duration-200 text-sm font-semibold text-foreground/80 focus:outline-none"
+        className="flex items-center gap-2 h-10 px-3 bg-transparent hover:bg-secondary/80 dark:hover:bg-secondary/20 rounded-lg transition-all duration-200 text-sm font-semibold text-foreground/80 focus:outline-none"
       >
         <Globe className="h-[18px] w-[18px] text-foreground/70" />
         <span className="uppercase text-[13px] tracking-wide">{language}</span>

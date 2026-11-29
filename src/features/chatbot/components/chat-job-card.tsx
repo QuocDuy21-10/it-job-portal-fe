@@ -88,7 +88,7 @@ const JobCard = ({
   return (
     <div
       onClick={handleClick}
-      className="group min-w-[82vw] max-w-[320px] flex-shrink-0 cursor-pointer rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition-all hover:border-blue-400 hover:shadow-md dark:border-border dark:bg-card dark:hover:border-blue-500 md:min-w-[250px] md:max-w-[250px]"
+      className="group min-w-[82vw] max-w-[320px] flex-shrink-0 cursor-pointer rounded-xl border border-border bg-card p-3 shadow-sm transition-all hover:border-primary/40 hover:shadow-md md:min-w-[250px] md:max-w-[250px]"
     >
       {/* Header: Logo + Job Title */}
       <div className="flex gap-3 items-start mb-2">
@@ -98,22 +98,22 @@ const JobCard = ({
             alt={job.company.name || "Company logo"}
             width={40}
             height={40}
-            className="rounded-md object-cover border border-gray-200 dark:border-gray-600 flex-shrink-0"
+            className="rounded-md object-cover border border-border flex-shrink-0"
             style={{ width: "auto", height: "auto" }}
           />
         ) : (
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-gray-100 dark:bg-secondary">
-            <BriefcaseIcon className="w-6 h-6 text-gray-400" />
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-muted">
+            <BriefcaseIcon className="w-6 h-6 text-muted-foreground" />
           </div>
         )}
         <div className="overflow-hidden flex-1">
           <h4
-            className="font-bold text-sm truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
+            className="font-bold text-sm truncate group-hover:text-primary transition-colors"
             title={job.name}
           >
             {job.name}
           </h4>
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+          <p className="text-xs text-muted-foreground truncate">
             {job.company?.name ||
               t("chatWidget.recommendedJobs.companyFallback")}
           </p>
@@ -127,7 +127,7 @@ const JobCard = ({
             <span
               key={idx}
               className={cn(
-                "text-[10px] bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded border border-blue-100 dark:border-blue-800",
+                "text-[10px] bg-primary-subtle text-primary px-2 py-0.5 rounded border border-primary/20",
                 idx === 2 && "hidden md:inline-flex"
               )}
             >
@@ -135,12 +135,12 @@ const JobCard = ({
             </span>
           ))}
           {mobileHiddenSkillCount > 0 && (
-            <span className="text-[10px] text-gray-400 md:hidden">
+            <span className="text-[10px] text-muted-foreground md:hidden">
               +{mobileHiddenSkillCount}
             </span>
           )}
           {desktopHiddenSkillCount > 0 && (
-            <span className="hidden text-[10px] text-gray-400 md:inline">
+            <span className="hidden text-[10px] text-muted-foreground md:inline">
               +{desktopHiddenSkillCount}
             </span>
           )}
@@ -150,16 +150,16 @@ const JobCard = ({
       {/* Location */}
       {job.location && (
         <div className="flex items-center gap-1 mb-2">
-          <MapPinIcon className="w-3 h-3 text-gray-400" />
-          <span className="text-xs text-gray-600 dark:text-gray-400 truncate">
+          <MapPinIcon className="w-3 h-3 text-muted-foreground" />
+          <span className="text-xs text-muted-foreground truncate">
             {job.location}
           </span>
         </div>
       )}
 
       {/* Footer: Salary + Action */}
-      <div className="mt-2 flex items-center justify-between border-t border-gray-100 pt-2 dark:border-border">
-        <span className="text-[10px] text-blue-600 dark:text-blue-400 font-medium group-hover:translate-x-0.5 transition-transform">
+      <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
+        <span className="text-[10px] text-primary font-medium group-hover:translate-x-0.5 transition-transform">
           {t("chatWidget.recommendedJobs.viewJob")}
         </span>
       </div>
@@ -167,7 +167,7 @@ const JobCard = ({
       {pendingToolAction &&
         onConfirmPendingToolAction &&
         onCancelPendingToolAction && (
-          <div className="mt-3 flex gap-2 border-t border-gray-100 pt-3 dark:border-border">
+          <div className="mt-3 flex gap-2 border-t border-border pt-3">
             <Button
               type="button"
               size="sm"

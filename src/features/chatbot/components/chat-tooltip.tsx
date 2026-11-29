@@ -105,14 +105,14 @@ const ChatTooltip = ({
         transform: "translateY(-100%)",
       }}
     >
-      <div className="relative rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-xl dark:border-border dark:bg-card">
+      <div className="relative rounded-xl border border-border bg-popover px-4 py-3 shadow-xl">
         {/* Dismiss button */}
         <button
           onClick={(e) => {
             e.stopPropagation();
             dismiss();
           }}
-          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+          className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
           aria-label={t("common.close")}
         >
           <XMarkIcon className="w-4 h-4" />
@@ -120,14 +120,14 @@ const ChatTooltip = ({
 
         {/* Content */}
         <div className="flex items-start gap-2.5 pr-4">
-          <div className="mt-0.5 flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
-            <SparklesIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <div className="mt-0.5 flex-shrink-0 w-7 h-7 rounded-full bg-primary-subtle flex items-center justify-center">
+            <SparklesIcon className="w-4 h-4 text-primary" />
           </div>
           <div>
-            <p className="text-xs font-semibold text-gray-700 dark:text-gray-200 mb-0.5">
+            <p className="text-xs font-semibold text-foreground mb-0.5">
               {t("chatWidget.title")}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               {tooltipMessage}
             </p>
             <button
@@ -135,7 +135,7 @@ const ChatTooltip = ({
                 dismiss();
                 onOpenChat();
               }}
-              className="mt-2 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              className="mt-2 text-xs font-medium text-primary hover:underline"
             >
               {t("chatWidget.tooltip.cta")}
             </button>
@@ -144,7 +144,7 @@ const ChatTooltip = ({
 
         {/* Caret pointing down toward the button */}
         <div
-          className="absolute left-1/2 bottom-[-6px] h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-gray-200 bg-white dark:border-border dark:bg-card"
+          className="absolute left-1/2 bottom-[-6px] h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-border bg-popover"
           aria-hidden="true"
         />
       </div>

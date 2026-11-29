@@ -23,11 +23,11 @@ const ChatSurfaceHeader = ({
   const { language, t } = useI18n();
 
   return (
-    <div className="flex-shrink-0 bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white">
+    <div className="flex-shrink-0 bg-primary p-4 text-primary-foreground">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+            <div className="h-2 w-2 rounded-full bg-primary-foreground animate-pulse" />
             <h3 className="truncate font-bold">{t("chatWidget.title")}</h3>
           </div>
           <ChatBatteryMeter
@@ -54,7 +54,7 @@ const ChatSurfaceHeader = ({
             <button
               onClick={clearChat}
               title={t("chatWidget.header.clearHistory")}
-              className="rounded-full p-1.5 transition-colors hover:bg-white/10"
+              className="rounded-full p-1.5 transition-colors hover:bg-primary-foreground/10"
             >
               <TrashIcon className="h-5 w-5" />
             </button>
@@ -62,7 +62,7 @@ const ChatSurfaceHeader = ({
           {showCloseButton && (
             <button
               onClick={onClose}
-              className="rounded-full p-1.5 transition-colors hover:bg-white/10"
+              className="rounded-full p-1.5 transition-colors hover:bg-primary-foreground/10"
             >
               <XMarkIcon className="h-6 w-6" />
             </button>

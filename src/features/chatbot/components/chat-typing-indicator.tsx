@@ -17,7 +17,7 @@ const ChatTypingIndicator = ({ className }: ChatTypingIndicatorProps) => {
       <div
         aria-label={label}
         role="status"
-        className="w-full max-w-[85%] rounded-lg rounded-tl-none border border-gray-200 bg-white px-4 py-3.5 shadow-sm dark:border-gray-600 dark:bg-gray-700"
+        className="w-full max-w-[85%] rounded-lg rounded-tl-none border border-border bg-card px-4 py-3.5 shadow-sm"
       >
         <span className="sr-only">{label}</span>
         <ChatThinkingIndicator />

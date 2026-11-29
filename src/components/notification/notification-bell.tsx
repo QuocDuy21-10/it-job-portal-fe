@@ -49,7 +49,7 @@ export function NotificationBell() {
           {unreadCount > 0 && (
             <Badge
               variant="destructive"
-              className="absolute -top-1 w-6 h-6 -right-1 rounded-full p-0 flex items-center justify-center animate-in zoom-in-50 shadow-md border-2 dark:border-slate-900"
+              className="absolute -top-1 w-6 h-6 -right-1 rounded-full p-0 flex items-center justify-center animate-in zoom-in-50 shadow-md border-2 border-card"
             >
               {unreadCount > 99 ? "99+" : unreadCount}
             </Badge>

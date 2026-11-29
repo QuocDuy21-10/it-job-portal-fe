@@ -224,7 +224,7 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
                         >
                           {value.includes(option.value) && (
                             <svg
-                              className="h-3 w-3 text-white"
+                              className="h-3 w-3 text-primary-foreground"
                               fill="none"
                               viewBox="0 0 24 24"
                               stroke="currentColor"

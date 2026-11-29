@@ -34,7 +34,7 @@ const ChatSurfaceFooter = ({
   const { language, t } = useI18n();
 
   return (
-    <div className="flex-shrink-0 border-t border-gray-200 bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-border dark:bg-card md:pb-4">
+    <div className="flex-shrink-0 border-t border-border bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-4">
       {isAuthenticated ? (
         <>
           <ChatQuotaWarning
@@ -82,7 +82,7 @@ const ChatSurfaceFooter = ({
         <div className="py-1 text-center">
           <button
             onClick={handleLoginClick}
-            className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+            className="text-sm font-medium text-primary hover:underline"
           >
             {t("chatWidget.input.loginCta")}
           </button>

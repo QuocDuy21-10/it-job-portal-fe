@@ -49,8 +49,8 @@ const ChatMessageItem = ({
         className={cn(
           "max-w-[85%] rounded-lg p-3 text-sm shadow-sm",
           message.role === "user"
-            ? "rounded-tr-none bg-blue-600 text-white"
-            : "rounded-tl-none border border-gray-200 bg-white text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
+            ? "rounded-tr-none bg-primary text-primary-foreground"
+            : "rounded-tl-none border border-border bg-card text-foreground"
         )}
       >
         {message.role === "assistant" ? (
@@ -84,10 +84,10 @@ const ChatMessageItem = ({
         message.recommendedJobs &&
         message.recommendedJobs.length > 0 && (
           <div className="w-full max-w-[85%]">
-            <p className="mb-2 px-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mb-2 px-1 text-xs text-muted-foreground">
               {t("chatWidget.recommendedJobs.title")}
             </p>
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600">
+            <div className="flex gap-2 overflow-x-auto pb-2">
               {message.recommendedJobs.map((job, index) => {
                 const recommendedJobId = job._id;
                 const pendingToolAction = recommendedJobId
@@ -135,7 +135,7 @@ const ChatMessageItem = ({
       )}
 
       {message.id !== streamingMessageId && (
-        <span className="px-1 text-xs text-gray-400">
+        <span className="px-1 text-xs text-muted-foreground">
           {formatChatTimestamp(message.timestamp)}
         </span>
       )}

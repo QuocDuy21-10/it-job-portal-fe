@@ -211,7 +211,7 @@ const ChatSurface = ({
   return (
     <div
       className={cn(
-        "z-50 flex h-[600px] w-[400px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl animate-in slide-in-from-bottom-5 duration-300 dark:border-border dark:bg-card",
+        "z-50 flex h-[600px] w-[400px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in slide-in-from-bottom-5 duration-300",
         className
       )}
       style={style}
@@ -226,7 +226,7 @@ const ChatSurface = ({
 
       <div
         ref={messagesContainerRef}
-        className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-gray-50 p-4 pb-6 dark:bg-secondary"
+        className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-background p-4 pb-6"
       >
         {!isAuthenticated ? (
           <ChatGuestPrompt onLoginClick={handleLoginClick} />
@@ -266,7 +266,7 @@ const ChatSurface = ({
           <ChatChipRow
             items={initialChips}
             onSelect={handleSuggestedAction}
-            className="flex flex-shrink-0 gap-2 overflow-x-auto border-t border-gray-100 px-4 py-2 scrollbar-thin scrollbar-thumb-gray-300 dark:border-gray-700"
+            className="flex flex-shrink-0 gap-2 overflow-x-auto border-t border-border px-4 py-2"
           />
         )}
 
@@ -278,7 +278,7 @@ const ChatSurface = ({
           <ChatChipRow
             items={suggestedActions}
             onSelect={handleSuggestedAction}
-            className="flex flex-shrink-0 gap-2 overflow-x-auto px-4 py-2 scrollbar-thin scrollbar-thumb-gray-300"
+            className="flex flex-shrink-0 gap-2 overflow-x-auto px-4 py-2"
           />
         )}
 

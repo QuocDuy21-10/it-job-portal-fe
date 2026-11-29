@@ -18,7 +18,7 @@ export const markdownComponents = {
     ...props
   }: React.ComponentPropsWithoutRef<"a"> & { node?: unknown }) => (
     <a
-      className="text-blue-600 hover:underline dark:text-blue-400"
+      className="text-primary hover:underline"
       target="_blank"
       rel="noopener noreferrer"
       {...props}
@@ -33,7 +33,7 @@ export const markdownComponents = {
     typeof src === "string" && src ? (
       <a
         href={src}
-        className="text-blue-600 hover:underline dark:text-blue-400"
+        className="text-primary hover:underline"
         target="_blank"
         rel="noopener noreferrer"
       >

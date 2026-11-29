@@ -32,7 +32,7 @@ export function MobileUserDrawer({
     <>
       {/* Right Drawer Overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-black bg-opacity-40 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 bg-scrim backdrop-blur-sm transition-opacity duration-300 md:hidden ${
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -43,12 +43,12 @@ export function MobileUserDrawer({
       {/* Right Drawer (Account & Profile Options) */}
       {user && (
         <aside
-          className={`fixed inset-y-0 right-0 z-50 flex flex-col bg-white dark:bg-[#101528] h-full w-[312px] shadow-2xl transition-[transform,visibility] duration-300 ease-in-out md:hidden border-l dark:border-white/10 ${
+          className={`fixed inset-y-0 right-0 z-50 flex flex-col bg-card h-full w-[312px] shadow-2xl transition-[transform,visibility] duration-300 ease-in-out md:hidden border-l ${
             // invisible: a closed drawer must not take keyboard focus.
             open ? "translate-x-0" : "invisible translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between p-4 border-b dark:border-white/10">
+          <div className="flex items-center justify-between p-4 border-b">
             <h2 className="font-bold text-lg text-foreground">
               {label("nav.myAccount", "My Account")}
             </h2>
@@ -62,7 +62,7 @@ export function MobileUserDrawer({
           </div>
 
           {/* Profile Info Summary */}
-          <div className="p-6 border-b dark:border-white/10 bg-muted/10">
+          <div className="p-6 border-b bg-muted/10">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-full border-2 border-primary/20 overflow-hidden flex-shrink-0">
                 <Image
@@ -104,7 +104,7 @@ export function MobileUserDrawer({
             )}
           </nav>
 
-          <div className="p-4 border-t dark:border-white/10 bg-muted/30">
+          <div className="p-4 border-t bg-muted/30">
             <Button
               variant="outline"
               className="w-full text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/30 hover:border-destructive transition-all"
