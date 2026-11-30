@@ -9,7 +9,7 @@ import { useI18n } from "@/hooks/use-i18n";
 import { companyHref } from "@/i18n/hrefs";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 import { PUBLIC_CARD_HOVER } from "@/shared/constants/design";
 
 const MAX_TECH = 4;
@@ -45,7 +45,7 @@ export function CompanyCard({
       <div className={COVER}>
         {company.coverImage ? (
           <Image
-            src={`${API_BASE_URL_IMAGE}/images/company/${company.coverImage}`}
+            src={mediaUrl("company", company.coverImage)}
             alt=""
             fill
             priority={priority}

@@ -8,10 +8,20 @@ interface Options {
 
 interface CspOptions extends Options {
   nonce: string;
+  mediaUrl: string;
+  uploadOrigin?: string;
 }
 
-export function buildCsp({ apiUrl, isProduction, nonce }: CspOptions): string {
+export function buildCsp({
+  apiUrl,
+  mediaUrl,
+  uploadOrigin,
+  isProduction,
+  nonce,
+}: CspOptions): string {
   const api = new URL(apiUrl);
+  // The API origin stays for legacy /images URLs; a Set avoids listing it twice.
+  const imageOrigins = [...new Set([api.origin, new URL(mediaUrl).origin])];
   const apiWs = `${api.protocol === "https:" ? "wss" : "ws"}://${api.host}`;
 
   const directives: Record<string, string[]> = {
@@ -29,10 +39,16 @@ export function buildCsp({ apiUrl, isProduction, nonce }: CspOptions): string {
       "'self'",
       "data:",
       "blob:",
-      api.origin,
+      ...imageOrigins,
       "https://lh3.googleusercontent.com",
     ],
-    "connect-src": ["'self'", api.origin, apiWs, "https://accounts.google.com"],
+    "connect-src": [
+      "'self'",
+      ...imageOrigins, // @react-pdf/renderer fetch()es the CV avatar
+      apiWs,
+      ...(uploadOrigin ? [uploadOrigin] : []),
+      "https://accounts.google.com",
+    ],
     "frame-src": ["https://accounts.google.com", "blob:"], // blob: = CV PDF preview iframe
     "font-src": ["'self'", "data:"],
     "object-src": ["'none'"],

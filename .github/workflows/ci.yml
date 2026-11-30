@@ -17,6 +17,7 @@ env:
   # Fake values: production builds require these (see src/shared/config/env.ts).
   NEXT_PUBLIC_API_URL: https://api.example.com
   NEXT_PUBLIC_SITE_URL: https://devlink.example.com
+  NEXT_PUBLIC_UPLOAD_ORIGIN: https://uploads.account.r2.cloudflarestorage.com
 
 jobs:
   quality:

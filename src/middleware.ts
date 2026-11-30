@@ -22,9 +22,12 @@ function permanent(response: NextResponse): NextResponse {
 
 export default function middleware(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
+  // next.config.ts already validated these through env.ts; importing env.ts here would bundle zod.
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim() || DEV_API_URL;
   const csp = buildCsp({
-    // next.config.ts already validated this through env.ts; importing env.ts here would bundle zod.
-    apiUrl: process.env.NEXT_PUBLIC_API_URL?.trim() || DEV_API_URL,
+    apiUrl,
+    mediaUrl: process.env.NEXT_PUBLIC_MEDIA_URL?.trim() || apiUrl,
+    uploadOrigin: process.env.NEXT_PUBLIC_UPLOAD_ORIGIN?.trim() || undefined,
     isProduction: process.env.NODE_ENV === "production",
     nonce,
   });

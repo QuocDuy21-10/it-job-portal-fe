@@ -35,7 +35,7 @@ import {
   fetchPublicCompanyById,
   fetchPublicJobs,
 } from "@/lib/utils/public-content";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 import {
   JsonLd,
   buildBreadcrumbJsonLd,
@@ -77,7 +77,7 @@ const getCompanyLogoUrl = (logo?: string) => {
     return null;
   }
 
-  return `${API_BASE_URL_IMAGE}/images/company/${logo}`;
+  return mediaUrl("company", logo);
 };
 
 export async function generateMetadata({

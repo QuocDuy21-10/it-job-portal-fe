@@ -1,10 +1,10 @@
-import { API_BASE_URL, API_BASE_URL_IMAGE } from "./constant";
+import { API_BASE_URL, API_ORIGIN } from "./constant";
 import { buildLocalizedPageMetadata, getSiteUrl } from "./seo";
 
 describe("env-derived constants", () => {
   it("builds API urls from the configured origin", () => {
     expect(API_BASE_URL).toBe("http://localhost:8081/api/v1");
-    expect(API_BASE_URL_IMAGE).toBe("http://localhost:8081");
+    expect(API_ORIGIN).toBe("http://localhost:8081");
   });
 
   it("builds the site URL with a trailing slash", () => {

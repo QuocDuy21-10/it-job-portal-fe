@@ -4,7 +4,7 @@ import CompanyFollowButton from "@/features/company/components/company-follow-bu
 import type { Company } from "@/features/company/schemas/company.schema";
 import { CompanyLogo } from "@/features/job/components/job-card/company-logo";
 import { isSafeHttpUrl } from "@/lib/utils/is-safe-http-url";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 import type { Translate } from "@/shared/types/i18n";
 import { companySizeLabel, websiteHost } from "./company-overview";
 
@@ -38,7 +38,7 @@ export function CompanyProfileHero({
       <div className="relative h-40 overflow-hidden rounded-lg border md:h-56">
         {company.coverImage ? (
           <Image
-            src={`${API_BASE_URL_IMAGE}/images/company/${company.coverImage}`}
+            src={mediaUrl("company", company.coverImage)}
             alt=""
             fill
             priority

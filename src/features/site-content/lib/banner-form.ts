@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 import type {
   Banner,
   BannerInput,
@@ -98,7 +98,7 @@ export const toPickerDay = (iso: string, addDays = 0): Date => {
 };
 
 export const bannerImageUrl = (fileName: string) =>
-  `${API_BASE_URL_IMAGE}/images/${BANNER_FOLDER}/${fileName}`;
+  mediaUrl(BANNER_FOLDER, fileName);
 
 const toTextValues = (text?: SlideText) => ({
   title: text?.title ?? "",

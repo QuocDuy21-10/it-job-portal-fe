@@ -4,6 +4,7 @@ import { parseEnv } from "./env";
 const PROD_OK = {
   NEXT_PUBLIC_API_URL: "https://api.example.com",
   NEXT_PUBLIC_SITE_URL: "https://devlink.example.com",
+  NEXT_PUBLIC_UPLOAD_ORIGIN: "https://bucket.acc.r2.cloudflarestorage.com",
 };
 
 describe("parseEnv", () => {
@@ -13,6 +14,8 @@ describe("parseEnv", () => {
       SITE_URL: "http://localhost:3000",
       GOOGLE_CLIENT_ID: undefined,
       CONTACT_EMAIL: undefined,
+      MEDIA_URL: "http://localhost:8081",
+      UPLOAD_ORIGIN: undefined,
     });
     expect(parseEnv({}, "test").API_URL).toBe("http://localhost:8081");
   });
@@ -63,6 +66,7 @@ describe("parseEnv", () => {
   it("normalizes to an origin and strips the trailing slash", () => {
     const parsed = parseEnv(
       {
+        ...PROD_OK,
         NEXT_PUBLIC_API_URL: "https://API.example.com/",
         NEXT_PUBLIC_SITE_URL: "https://devlink.example.com/",
       },
@@ -105,6 +109,49 @@ describe("parseEnv", () => {
         "production"
       ).GOOGLE_CLIENT_ID
     ).toBe("abc");
+  });
+});
+
+describe("media and upload origins", () => {
+  it("falls back to the API origin when NEXT_PUBLIC_MEDIA_URL is unset", () => {
+    expect(parseEnv(PROD_OK, "production").MEDIA_URL).toBe(
+      "https://api.example.com"
+    );
+  });
+
+  it("normalizes both configured origins", () => {
+    const parsed = parseEnv(
+      {
+        ...PROD_OK,
+        NEXT_PUBLIC_MEDIA_URL: "https://media.example.com/",
+        NEXT_PUBLIC_UPLOAD_ORIGIN:
+          "https://Bucket.ACC.r2.cloudflarestorage.com/",
+      },
+      "production"
+    );
+    expect(parsed.MEDIA_URL).toBe("https://media.example.com");
+    expect(parsed.UPLOAD_ORIGIN).toBe(
+      "https://bucket.acc.r2.cloudflarestorage.com"
+    );
+  });
+
+  it.each(["NEXT_PUBLIC_MEDIA_URL", "NEXT_PUBLIC_UPLOAD_ORIGIN"])(
+    "rejects %s with a path",
+    (name) => {
+      expect(() =>
+        parseEnv(
+          { ...PROD_OK, [name]: "https://media.example.com/x" },
+          "production"
+        )
+      ).toThrow(name);
+    }
+  );
+
+  it("requires the upload origin in production only", () => {
+    expect(() =>
+      parseEnv({ ...PROD_OK, NEXT_PUBLIC_UPLOAD_ORIGIN: " " }, "production")
+    ).toThrow(/NEXT_PUBLIC_UPLOAD_ORIGIN/);
+    expect(parseEnv({}, "development").UPLOAD_ORIGIN).toBeUndefined();
   });
 });
 

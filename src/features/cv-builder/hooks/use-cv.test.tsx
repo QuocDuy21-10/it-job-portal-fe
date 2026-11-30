@@ -6,6 +6,15 @@ import {
 } from "@/features/cv-builder/redux/cv-profile.api";
 import { UpsertCVProfileRequest } from "@/features/cv-builder/schemas/cv-profile.schema";
 
+const mockUploadImage = jest.fn();
+
+jest.mock("@/hooks/use-file", () => ({
+  useFileOperations: () => ({
+    uploadImage: mockUploadImage,
+    isUploading: false,
+  }),
+}));
+
 jest.mock("@/features/cv-builder/redux/cv-profile.api", () => ({
   useLazyGetMyCVProfileQuery: jest.fn(),
   useUpsertCVProfileMutation: jest.fn(),
@@ -96,7 +105,7 @@ describe("useCV", () => {
     expect(result.current.error).toBe("Unable to load CV");
   });
 
-  it("upserts CV data with the optional avatar file", async () => {
+  it("uploads the new avatar first and saves its URL in the CV", async () => {
     const request: UpsertCVProfileRequest = {
       personalInfo: {
         fullName: "Nguyen Van A",
@@ -113,6 +122,8 @@ describe("useCV", () => {
       awards: [],
     };
     const avatar = new File(["avatar"], "avatar.png", { type: "image/png" });
+    const url = "https://media.example.com/images/avatar/new.jpg";
+    mockUploadImage.mockResolvedValue({ url });
 
     upsert.mockReturnValue({
       unwrap: jest.fn().mockResolvedValue({
@@ -132,6 +143,29 @@ describe("useCV", () => {
     ).resolves.toMatchObject({
       _id: "cv-1",
     });
-    expect(upsert).toHaveBeenCalledWith({ data: request, avatar });
+    expect(mockUploadImage).toHaveBeenCalledWith(avatar, "avatar");
+    expect(upsert).toHaveBeenCalledWith({
+      data: {
+        ...request,
+        personalInfo: { ...request.personalInfo, avatar: url },
+      },
+    });
+  });
+
+  it("does not save the CV when the avatar upload fails", async () => {
+    mockUploadImage.mockRejectedValue({ data: { message: "Bad avatar" } });
+    const { result } = renderHook(() => useCV());
+    let saved: unknown = "untouched";
+
+    await act(async () => {
+      saved = await result.current.upsertCV(
+        { personalInfo: {} } as UpsertCVProfileRequest,
+        new File(["avatar"], "avatar.png", { type: "image/png" })
+      );
+    });
+
+    expect(saved).toBeNull();
+    expect(upsert).not.toHaveBeenCalled();
+    expect(result.current.error).toBe("Bad avatar");
   });
 });

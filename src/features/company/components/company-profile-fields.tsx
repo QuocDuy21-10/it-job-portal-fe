@@ -26,7 +26,7 @@ import type { CreateCompanyFormData } from "@/features/company/schemas/company.s
 import { BannerImageField } from "@/features/site-content/components/banner-image-field";
 import { useI18n } from "@/hooks/use-i18n";
 import { useSkillCatalog } from "@/hooks/use-skill-catalog";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 
 type CompanyProfileFieldsProps = {
   form: UseFormReturn<CreateCompanyFormData>;
@@ -36,7 +36,7 @@ type CompanyProfileFieldsProps = {
 };
 
 const coverUrl = (fileName?: string | null) =>
-  fileName ? `${API_BASE_URL_IMAGE}/images/company/${fileName}` : null;
+  fileName ? mediaUrl("company", fileName) : null;
 
 export function CompanyProfileFields({
   form,
@@ -77,6 +77,7 @@ export function CompanyProfileFields({
       <BannerImageField
         id={`${formId}-cover`}
         folder="company"
+        purpose="cover"
         label={label("cover")}
         hint={label("coverHint")}
         optional

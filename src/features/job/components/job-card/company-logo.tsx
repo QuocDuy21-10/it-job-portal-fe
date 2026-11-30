@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Building2 } from "lucide-react";
 import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 
 export const CompanyLogo = ({
   logo,
@@ -47,7 +47,7 @@ export const CompanyLogo = ({
     >
       {logo ? (
         <Image
-          src={`${API_BASE_URL_IMAGE}/images/company/${logo}`}
+          src={mediaUrl("company", logo)}
           alt={`${name ?? t("jobsPage.jobCard.companyFallback")} logo`}
           width={imageSize[size]}
           height={imageSize[size]}

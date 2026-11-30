@@ -32,6 +32,11 @@ describe("getProxiedImageUrl", () => {
     );
   });
 
+  it("passes media-domain images through to the PDF renderer", () => {
+    const url = "https://media.example.com/images/avatar/123.jpg";
+    expect(getProxiedImageUrl(url)).toBe(url);
+  });
+
   it("does not proxy backend URLs outside /images/", () => {
     const url = "http://localhost:8081/api/v1/auth/me";
     expect(getProxiedImageUrl(url)).toBe(url);

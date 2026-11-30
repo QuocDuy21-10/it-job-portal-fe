@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ImageIcon, Loader2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import type { ImagePurpose } from "@/features/file/redux/file.api";
 import { useFileOperations } from "@/hooks/use-file";
 import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ type BannerImageFieldProps = {
   error?: string;
   disabled?: boolean;
   folder?: string;
+  purpose?: ImagePurpose;
   onUploaded: (fileName: string) => void;
   onRemove?: () => void;
 };
@@ -38,6 +40,7 @@ export function BannerImageField({
   error,
   disabled = false,
   folder = BANNER_FOLDER,
+  purpose,
   onUploaded,
   onRemove,
 }: BannerImageFieldProps) {
@@ -59,7 +62,7 @@ export function BannerImageField({
       return;
     }
 
-    const fileName = await handleUpload(file, folder);
+    const fileName = await handleUpload(file, folder, purpose);
     if (fileName) onUploaded(fileName);
   };
 

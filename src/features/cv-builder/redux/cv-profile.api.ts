@@ -7,18 +7,13 @@ import {
 
 export const cvProfileApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // Upsert CV Profile (Create or Update) with Avatar Upload
+    // Upsert CV Profile (Create or Update). The avatar is uploaded separately.
     upsertCVProfile: builder.mutation<
       ApiResponse<CVProfile>,
-      { data: UpsertCVProfileRequest; avatar?: File }
+      { data: UpsertCVProfileRequest }
     >({
-      query: ({ data, avatar }) => {
+      query: ({ data }) => {
         const formData = new FormData();
-
-        // Add avatar file if provided
-        if (avatar) {
-          formData.append("avatar", avatar);
-        }
 
         // Add CV profile data as a single JSON string
         formData.append("cvData", JSON.stringify(data));

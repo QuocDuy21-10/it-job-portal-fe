@@ -3,8 +3,8 @@ import { buildCsp, buildSecurityHeaders } from "./headers";
 const prod = { apiUrl: "https://api.example.com", isProduction: true };
 const dev = { apiUrl: "http://localhost:8081", isProduction: false };
 
-const prodCsp = { ...prod, nonce: "bm9uY2U=" };
-const devCsp = { ...dev, nonce: "bm9uY2U=" };
+const prodCsp = { ...prod, mediaUrl: prod.apiUrl, nonce: "bm9uY2U=" };
+const devCsp = { ...dev, mediaUrl: dev.apiUrl, nonce: "bm9uY2U=" };
 
 const valueOf = (options: typeof prod, key: string) =>
   buildSecurityHeaders(options).find((header) => header.key === key)?.value;
@@ -90,5 +90,40 @@ describe("buildCsp", () => {
 
   it("keeps unsafe-inline for styles", () => {
     expect(buildCsp(prodCsp)).toMatch(/style-src [^;]*'unsafe-inline'/);
+  });
+});
+
+describe("buildCsp media and upload origins", () => {
+  const directive = (csp: string, name: string) =>
+    csp.split("; ").find((d) => d.startsWith(`${name} `)) ?? "";
+  const mediaUrl = "https://media.example.com";
+  const uploadOrigin = "https://bucket.acc.r2.cloudflarestorage.com";
+
+  it("loads images from the media and API origins", () => {
+    const imgSrc = directive(
+      buildCsp({ ...prodCsp, mediaUrl, uploadOrigin }),
+      "img-src"
+    );
+    expect(imgSrc).toContain(mediaUrl);
+    expect(imgSrc).toContain("https://api.example.com");
+    expect(imgSrc).not.toContain(uploadOrigin);
+  });
+
+  it("lets the PDF renderer fetch media images and the browser PUT uploads", () => {
+    const connectSrc = directive(
+      buildCsp({ ...prodCsp, mediaUrl, uploadOrigin }),
+      "connect-src"
+    );
+    expect(connectSrc).toContain(mediaUrl);
+    expect(connectSrc).toContain(uploadOrigin);
+  });
+
+  it("lists the API origin once when it also serves the media", () => {
+    const csp = buildCsp(devCsp);
+    for (const name of ["img-src", "connect-src"]) {
+      expect(
+        directive(csp, name).match(/http:\/\/localhost:8081/g)
+      ).toHaveLength(1);
+    }
   });
 });
