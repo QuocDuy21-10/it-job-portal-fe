@@ -15,7 +15,7 @@ const FILES = [
   "components/simple-pagination.tsx",
   "components/single-select.tsx",
   "components/theme-toggle.tsx",
-  "features/chatbot/components/chat-tooltip.tsx",
+  "features/chatbot/components/chat-coachmark.tsx",
   "features/chatbot/components/chat-typing-indicator.tsx",
 ];
 

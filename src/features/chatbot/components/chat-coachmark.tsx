@@ -12,7 +12,7 @@ const SESSION_KEY = "chatTooltipSeen";
 const BUTTON_SIZE = 56;
 const TOOLTIP_WIDTH = 240;
 
-interface ChatTooltipProps {
+interface ChatCoachmarkProps {
   position: { x: number; y: number };
   isChatOpen: boolean;
   isAuthenticated: boolean;
@@ -20,13 +20,14 @@ interface ChatTooltipProps {
   onOpenChat: () => void;
 }
 
-const ChatTooltip = ({
+/** First-visit coachmark for the chat button. Interactive, so it is not a tooltip (see AppTooltip). */
+const ChatCoachmark = ({
   position,
   isChatOpen,
   isAuthenticated,
   userName,
   onOpenChat,
-}: ChatTooltipProps) => {
+}: ChatCoachmarkProps) => {
   const { t } = useI18n();
   const [visible, setVisible] = useState(false);
 
@@ -152,4 +153,4 @@ const ChatTooltip = ({
   );
 };
 
-export default ChatTooltip;
+export default ChatCoachmark;

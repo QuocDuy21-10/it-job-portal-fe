@@ -22,7 +22,7 @@ jest.mock("@/features/chatbot/hooks/use-chat", () => ({
   useChat: () => ({ isAuthenticated: false }),
 }));
 
-jest.mock("@/features/chatbot/components/chat-tooltip", () => ({
+jest.mock("@/features/chatbot/components/chat-coachmark", () => ({
   __esModule: true,
   default: () => null,
 }));

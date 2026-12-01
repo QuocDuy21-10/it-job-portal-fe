@@ -16,7 +16,7 @@ const FILES = [
   "features/chatbot/components/chat-job-card.tsx",
   "features/chatbot/components/chat-quota-meter.tsx",
   "features/chatbot/components/chat-thinking-indicator.tsx",
-  "features/chatbot/components/chat-tooltip.tsx",
+  "features/chatbot/components/chat-coachmark.tsx",
   "features/chatbot/components/chat-typing-indicator.tsx",
   "features/chatbot/components/chat-surface/chat-guest-prompt.tsx",
   "features/chatbot/components/chat-surface/chat-message-item.tsx",
