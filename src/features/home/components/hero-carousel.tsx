@@ -10,6 +10,7 @@ import type {
   BannerSlide,
   SlideText,
 } from "@/features/site-content/schemas/site-content.schema";
+import { AppTooltip } from "@/components/ui/tooltip";
 
 export const DEFAULT_HERO_IMAGE = "/images/homepage-it-careers-banner.png";
 
@@ -315,17 +316,18 @@ export function HeroCarousel({
                       hasAside && "lg:justify-start"
                     )}
                   >
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="h-11 w-11 md:h-9 md:w-9"
-                      aria-label={t("home.carousel.previous")}
-                      title={t("home.carousel.previous")}
-                      onClick={() => userGoTo(index - 1)}
-                    >
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                    </Button>
+                    <AppTooltip content={t("home.carousel.previous")}>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-11 w-11 md:h-9 md:w-9"
+                        aria-label={t("home.carousel.previous")}
+                        onClick={() => userGoTo(index - 1)}
+                      >
+                        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                      </Button>
+                    </AppTooltip>
                     {slides.map((slide, position) => (
                       <button
                         key={slide.id}
@@ -346,37 +348,43 @@ export function HeroCarousel({
                       </button>
                     ))}
                     {!reducedMotion && (
+                      <AppTooltip
+                        content={t(
+                          stopped ? "home.carousel.play" : "home.carousel.pause"
+                        )}
+                      >
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-11 w-11 md:h-9 md:w-9"
+                          aria-label={t(
+                            stopped
+                              ? "home.carousel.play"
+                              : "home.carousel.pause"
+                          )}
+                          onClick={() => setStopped((value) => !value)}
+                        >
+                          {stopped ? (
+                            <Play className="h-5 w-5" aria-hidden="true" />
+                          ) : (
+                            <Pause className="h-5 w-5" aria-hidden="true" />
+                          )}
+                        </Button>
+                      </AppTooltip>
+                    )}
+                    <AppTooltip content={t("home.carousel.next")}>
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon"
                         className="h-11 w-11 md:h-9 md:w-9"
-                        aria-label={t(
-                          stopped ? "home.carousel.play" : "home.carousel.pause"
-                        )}
-                        title={t(
-                          stopped ? "home.carousel.play" : "home.carousel.pause"
-                        )}
-                        onClick={() => setStopped((value) => !value)}
+                        aria-label={t("home.carousel.next")}
+                        onClick={() => userGoTo(index + 1)}
                       >
-                        {stopped ? (
-                          <Play className="h-5 w-5" aria-hidden="true" />
-                        ) : (
-                          <Pause className="h-5 w-5" aria-hidden="true" />
-                        )}
+                        <ChevronRight className="h-5 w-5" aria-hidden="true" />
                       </Button>
-                    )}
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="h-11 w-11 md:h-9 md:w-9"
-                      aria-label={t("home.carousel.next")}
-                      title={t("home.carousel.next")}
-                      onClick={() => userGoTo(index + 1)}
-                    >
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                    </Button>
+                    </AppTooltip>
                   </div>
                 )}
               </div>

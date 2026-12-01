@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SourcesTab } from "./sources-tab";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockUpdate = jest.fn();
 const mockDelete = jest.fn();
@@ -60,14 +61,14 @@ describe("SourcesTab", () => {
   });
 
   it("counts active and stale jobs as visible and sums all sources", () => {
-    render(<SourcesTab />);
+    render(<SourcesTab />, { wrapper: TooltipProvider });
     // Two rows of 7 plus the total row of 14.
     expect(screen.getAllByText("7")).toHaveLength(2);
     expect(screen.getByText("14")).toBeInTheDocument();
   });
 
   it("toggles crawling", async () => {
-    render(<SourcesTab />);
+    render(<SourcesTab />, { wrapper: TooltipProvider });
     fireEvent.click(screen.getAllByRole("checkbox")[0]);
     await waitFor(() =>
       expect(mockUpdate).toHaveBeenCalledWith({
@@ -78,7 +79,7 @@ describe("SourcesTab", () => {
   });
 
   it("deletes only disabled sources, after confirmation", async () => {
-    render(<SourcesTab />);
+    render(<SourcesTab />, { wrapper: TooltipProvider });
     const [onButton, offButton] = screen.getAllByText(`${K}.delete`);
     expect(onButton).toBeDisabled();
 
@@ -88,8 +89,17 @@ describe("SourcesTab", () => {
     await waitFor(() => expect(mockDelete).toHaveBeenCalledWith("off"));
   });
 
+  it("explains why delete is disabled for an enabled source", async () => {
+    render(<SourcesTab />, { wrapper: TooltipProvider });
+    // First row is the enabled source; its span carries the tooltip.
+    fireEvent.focus(screen.getAllByText(`${K}.delete`)[0].closest("span")!);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      `${K}.deleteNeedsDisabled`
+    );
+  });
+
   it("queues a sync only for enabled sources", async () => {
-    render(<SourcesTab />);
+    render(<SourcesTab />, { wrapper: TooltipProvider });
     const [onButton, offButton] = screen.getAllByText(`${K}.sync`);
     expect(offButton).toBeDisabled();
     fireEvent.click(onButton);
@@ -97,7 +107,7 @@ describe("SourcesTab", () => {
   });
 
   it("adds a source with a lowercase board token", async () => {
-    render(<SourcesTab />);
+    render(<SourcesTab />, { wrapper: TooltipProvider });
     fireEvent.click(screen.getByText(`${K}.add`));
     const D = "adminPages.crawl.addDialog";
     fireEvent.change(screen.getByLabelText(`${D}.boardToken`), {

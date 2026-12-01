@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { Loader2, SendHorizontal, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -96,36 +97,37 @@ const ChatComposer = ({
         />
 
         {isStreaming ? (
-          <button
-            type="button"
-            onClick={onStop}
-            aria-label={stopLabel}
-            title={stopLabel}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-destructive text-destructive-foreground transition-colors hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-destructive/40"
-          >
-            <Square className="h-4 w-4 fill-current" />
-          </button>
+          <AppTooltip content={stopLabel}>
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label={stopLabel}
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-destructive text-destructive-foreground transition-colors hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-destructive/40"
+            >
+              <Square className="h-4 w-4 fill-current" />
+            </button>
+          </AppTooltip>
         ) : isTyping ? (
           <button
             type="button"
             disabled
             aria-label={processingLabel}
-            title={processingLabel}
             className="flex h-10 w-10 flex-shrink-0 cursor-not-allowed items-center justify-center rounded-full bg-muted text-muted-foreground"
           >
             <Loader2 className="h-5 w-5 animate-spin" />
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={onSend}
-            disabled={!canSend}
-            aria-label={sendLabel}
-            title={sendLabel}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
-          >
-            <SendHorizontal className="h-5 w-5" />
-          </button>
+          <AppTooltip content={sendLabel}>
+            <button
+              type="button"
+              onClick={onSend}
+              disabled={!canSend}
+              aria-label={sendLabel}
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+            >
+              <SendHorizontal className="h-5 w-5" />
+            </button>
+          </AppTooltip>
         )}
       </div>
 

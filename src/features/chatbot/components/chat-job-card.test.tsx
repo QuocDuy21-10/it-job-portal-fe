@@ -3,6 +3,7 @@ import JobCard from "@/features/chatbot/components/chat-job-card";
 import { useI18n } from "@/hooks/use-i18n";
 import { useAppSelector } from "@/lib/redux/hooks";
 import { IJob } from "@/shared/types/backend";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockPush = jest.fn();
 
@@ -59,7 +60,9 @@ describe("Chatbot JobCard", () => {
   });
 
   it("uses responsive mobile and desktop card widths", () => {
-    const { container } = render(<JobCard job={job} />);
+    const { container } = render(<JobCard job={job} />, {
+      wrapper: TooltipProvider,
+    });
 
     expect(container.firstChild).toHaveClass(
       "min-w-[82vw]",
@@ -70,7 +73,7 @@ describe("Chatbot JobCard", () => {
   });
 
   it("limits skill density on mobile while preserving a desktop third skill", () => {
-    render(<JobCard job={job} />);
+    render(<JobCard job={job} />, { wrapper: TooltipProvider });
 
     expect(screen.getByText("React")).toBeInTheDocument();
     expect(screen.getByText("TypeScript")).toBeInTheDocument();

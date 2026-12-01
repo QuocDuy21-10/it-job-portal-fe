@@ -57,7 +57,9 @@ describe("ChatWidget", () => {
   it("renders the chat surface after the toggle is clicked and keeps it mounted", () => {
     render(<ChatWidget />);
 
-    const toggle = screen.getByTitle("chatWidget.actions.openChat");
+    const toggle = screen.getByRole("button", {
+      name: "chatWidget.actions.openChat",
+    });
     fireEvent.click(toggle);
 
     expect(screen.getByTestId("chat-surface")).toHaveAttribute(
@@ -65,7 +67,8 @@ describe("ChatWidget", () => {
       "true"
     );
 
-    fireEvent.click(screen.getByTitle("chatWidget.actions.closeChat"));
+    // The toggle is aria-hidden while the chat is open, so a role query gets no name.
+    fireEvent.click(screen.getByLabelText("chatWidget.actions.closeChat"));
 
     expect(screen.getByTestId("chat-surface")).toHaveAttribute(
       "data-visible",

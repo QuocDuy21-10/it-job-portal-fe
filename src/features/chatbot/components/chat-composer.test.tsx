@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ComponentProps } from "react";
 import ChatComposer from "./chat-composer";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 type ChatComposerProps = ComponentProps<typeof ChatComposer>;
 
@@ -24,7 +25,7 @@ const renderComposer = (props: Partial<ChatComposerProps> = {}) => {
     ...props,
   };
 
-  render(<ChatComposer {...mergedProps} />);
+  render(<ChatComposer {...mergedProps} />, { wrapper: TooltipProvider });
 
   return mergedProps;
 };
@@ -77,7 +78,8 @@ describe("ChatComposer", () => {
 
   it("shows the character count only near the limit", () => {
     const { rerender } = render(
-      <ChatComposer {...defaultProps} value={"a".repeat(799)} />
+      <ChatComposer {...defaultProps} value={"a".repeat(799)} />,
+      { wrapper: TooltipProvider }
     );
 
     expect(screen.queryByText("799/1000")).not.toBeInTheDocument();

@@ -241,7 +241,7 @@ const ChatWidget = () => {
             ? undefined
             : { left: position.x, top: position.y }
         }
-        title={
+        aria-label={
           isOpen
             ? t("chatWidget.actions.closeChat")
             : t("chatWidget.actions.openChat")

@@ -153,6 +153,14 @@ describe("ChatSurface", () => {
     ).toHaveLength(2);
   });
 
+  it("names the clear-history button", () => {
+    renderSurface();
+
+    expect(
+      screen.getByRole("button", { name: "Clear history" })
+    ).toBeInTheDocument();
+  });
+
   it("disables the composer when quota is exhausted", () => {
     renderSurface({
       quota: {
