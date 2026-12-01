@@ -169,12 +169,4 @@ function AppTooltip({
   );
 }
 
-export {
-  AppTooltip,
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipPortal,
-  TooltipProvider,
-  TooltipTrigger,
-};
+export { AppTooltip, TooltipProvider };

@@ -10,12 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { Skeleton } from "@/components/ui/skeleton";
 import { User } from "@/features/user/schemas/user.schema";
 import { Access } from "@/components/access";
@@ -338,80 +333,71 @@ function UserTableRow({
 
       {/* Actions */}
       <TableCell className="text-right">
-        <TooltipProvider>
-          <div className="flex justify-end gap-1">
-            <Access action={EAction.UPDATE} subject="User" hideChildren>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => onEdit(user)}
-                    className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                    aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.user")}`}
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {`${t("adminPages.shared.edit")} ${t("adminPages.resources.user")}`}
-                </TooltipContent>
-              </Tooltip>
-            </Access>
+        <div className="flex justify-end gap-1">
+          <Access action={EAction.UPDATE} subject="User" hideChildren>
+            <AppTooltip
+              content={`${t("adminPages.shared.edit")} ${t("adminPages.resources.user")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onEdit(user)}
+                className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.user")}`}
+              >
+                <Pencil className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
+          </Access>
 
-            <Access action={EAction.UPDATE} subject="User" hideChildren>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  {user.isLocked ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => onUnlock(user._id)}
-                      className="h-8 w-8 p-0 hover:bg-green-50 dark:hover:bg-green-950/30 hover:text-green-600 dark:hover:text-green-400 transition-colors"
-                      aria-label={`${t("adminPages.shared.unlock")} ${t("adminPages.resources.user")}`}
-                    >
-                      <Unlock className="h-4 w-4" />
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => onLock(user)}
-                      className="h-8 w-8 p-0 hover:bg-amber-50 dark:hover:bg-amber-950/30 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
-                      aria-label={`${t("adminPages.shared.lock")} ${t("adminPages.resources.user")}`}
-                    >
-                      <Lock className="h-4 w-4" />
-                    </Button>
-                  )}
-                </TooltipTrigger>
-                <TooltipContent>
-                  {user.isLocked
-                    ? `${t("adminPages.shared.unlock")} ${t("adminPages.resources.user")}`
-                    : `${t("adminPages.shared.lock")} ${t("adminPages.resources.user")}`}
-                </TooltipContent>
-              </Tooltip>
-            </Access>
+          <Access action={EAction.UPDATE} subject="User" hideChildren>
+            <AppTooltip
+              content={
+                user.isLocked
+                  ? `${t("adminPages.shared.unlock")} ${t("adminPages.resources.user")}`
+                  : `${t("adminPages.shared.lock")} ${t("adminPages.resources.user")}`
+              }
+            >
+              {user.isLocked ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onUnlock(user._id)}
+                  className="h-8 w-8 p-0 hover:bg-green-50 dark:hover:bg-green-950/30 hover:text-green-600 dark:hover:text-green-400 transition-colors"
+                  aria-label={`${t("adminPages.shared.unlock")} ${t("adminPages.resources.user")}`}
+                >
+                  <Unlock className="h-4 w-4" />
+                </Button>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onLock(user)}
+                  className="h-8 w-8 p-0 hover:bg-amber-50 dark:hover:bg-amber-950/30 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                  aria-label={`${t("adminPages.shared.lock")} ${t("adminPages.resources.user")}`}
+                >
+                  <Lock className="h-4 w-4" />
+                </Button>
+              )}
+            </AppTooltip>
+          </Access>
 
-            <Access action={EAction.DELETE} subject="User" hideChildren>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => onDelete(user._id)}
-                    className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                    aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.user")}`}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {`${t("adminPages.shared.delete")} ${t("adminPages.resources.user")}`}
-                </TooltipContent>
-              </Tooltip>
-            </Access>
-          </div>
-        </TooltipProvider>
+          <Access action={EAction.DELETE} subject="User" hideChildren>
+            <AppTooltip
+              content={`${t("adminPages.shared.delete")} ${t("adminPages.resources.user")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onDelete(user._id)}
+                className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.user")}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
+          </Access>
+        </div>
       </TableCell>
     </TableRow>
   );

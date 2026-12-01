@@ -2,6 +2,7 @@
 
 import { TrashIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { ChatBatteryMeter } from "@/features/chatbot/components/chat-quota-meter";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 import type { IChatQuotaStatus } from "@/shared/types/chat";
 
@@ -51,13 +52,18 @@ const ChatSurfaceHeader = ({
         </div>
         <div className="flex flex-shrink-0 gap-2">
           {isAuthenticated && (
-            <button
-              onClick={clearChat}
-              title={t("chatWidget.header.clearHistory")}
-              className="rounded-full p-1.5 transition-colors hover:bg-primary-foreground/10"
+            <AppTooltip
+              content={t("chatWidget.header.clearHistory")}
+              side="bottom"
             >
-              <TrashIcon className="h-5 w-5" />
-            </button>
+              <button
+                onClick={clearChat}
+                aria-label={t("chatWidget.header.clearHistory")}
+                className="rounded-full p-1.5 transition-colors hover:bg-primary-foreground/10"
+              >
+                <TrashIcon className="h-5 w-5" />
+              </button>
+            </AppTooltip>
           )}
           {showCloseButton && (
             <button

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { HeroCarousel } from "./hero-carousel";
 import type { BannerSlide } from "@/features/site-content/schemas/site-content.schema";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 let mockLanguage = "vi";
 jest.mock("@/hooks/use-i18n", () => ({
@@ -24,7 +25,8 @@ const hero = (slides: BannerSlide[]) =>
     <HeroCarousel slides={slides}>
       <h1>Find your job</h1>
       <input aria-label="search" />
-    </HeroCarousel>
+    </HeroCarousel>,
+    { wrapper: TooltipProvider }
   );
 const reduceMotion = (matches: boolean) =>
   jest.spyOn(window, "matchMedia").mockImplementation(
@@ -172,7 +174,8 @@ describe("HeroCarousel", () => {
     render(
       <HeroCarousel slides={[]} aside={<p>Hero jobs</p>}>
         <h1>Find your job</h1>
-      </HeroCarousel>
+      </HeroCarousel>,
+      { wrapper: TooltipProvider }
     );
 
     const column = screen.getByText("Hero jobs").parentElement!;

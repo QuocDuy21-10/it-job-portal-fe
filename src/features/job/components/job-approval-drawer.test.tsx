@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { JobApprovalDrawer } from "./job-approval-drawer";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 jest.mock("@/hooks/use-i18n", () => ({
   useI18n: () => ({ language: "vi", t: (key: string) => key }),
@@ -48,7 +49,8 @@ const setup = async (
       onNavigate={onNavigate}
       onSubmit={onSubmit}
       isLoading={false}
-    />
+    />,
+    { wrapper: TooltipProvider }
   );
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
   return { onNavigate, onSubmit };

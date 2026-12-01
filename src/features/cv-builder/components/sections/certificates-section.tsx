@@ -9,12 +9,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import CVFormSection from "@/components/sections/cv-form-section";
 import CertificateModal from "../modals/certificate-modal";
 import { useCvItemModal } from "@/features/cv-builder/hooks/use-cv-item-modal";
@@ -129,41 +124,29 @@ export default function CertificatesSection({
 
                   {/* Action Buttons */}
                   <div className="flex gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => openEditModal(cert)}
-                            className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>Chỉnh sửa</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content="Chỉnh sửa">
+                      <Button
+                        aria-label="Chỉnh sửa"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openEditModal(cert)}
+                        className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </AppTooltip>
 
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDelete(cert.id, cert.name)}
-                            className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>Xóa</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content="Xóa">
+                      <Button
+                        aria-label="Xóa"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleDelete(cert.id, cert.name)}
+                        className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </AppTooltip>
                   </div>
                 </div>
 

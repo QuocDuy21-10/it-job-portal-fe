@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { CompanyDrawer } from "./company-drawer";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockDelete = jest.fn();
 jest.mock("@/hooks/use-file", () => ({
@@ -65,7 +66,8 @@ const setup = (onSubmit = jest.fn()) => {
       onOpenChange={onOpenChange}
       editingCompany={company}
       onSubmit={onSubmit}
-    />
+    />,
+    { wrapper: TooltipProvider }
   );
   return onOpenChange;
 };

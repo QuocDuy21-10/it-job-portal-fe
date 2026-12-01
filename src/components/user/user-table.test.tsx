@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import type { User } from "@/features/user/schemas/user.schema";
 import { UserTable } from "./user-table";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 jest.mock("@/hooks/use-i18n", () => ({
   useI18n: () => ({ t: (key: string) => key, language: "vi" }),
@@ -24,7 +25,8 @@ it("names roles the same way as the role tabs, not by their code", () => {
       onToggleAll={jest.fn()}
       isAllSelected={false}
       isIndeterminate={false}
-    />
+    />,
+    { wrapper: TooltipProvider }
   );
   expect(screen.getByText("adminPages.users.roles.HR")).toBeInTheDocument();
 });

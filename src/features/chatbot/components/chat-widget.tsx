@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useChat } from "@/features/chatbot/hooks/use-chat";
 import { useI18n } from "@/hooks/use-i18n";
 import { XMarkIcon, ChatBubbleLeftIcon } from "@heroicons/react/24/solid";
-import ChatTooltip from "@/features/chatbot/components/chat-tooltip";
+import ChatCoachmark from "@/features/chatbot/components/chat-coachmark";
 import {
   Sheet,
   SheetContent,
@@ -213,9 +213,9 @@ const ChatWidget = () => {
         </Sheet>
       )}
 
-      {/* Phase 1: Greeting tooltip */}
+      {/* Phase 1: Greeting coachmark */}
       {!isMobile && position && (
-        <ChatTooltip
+        <ChatCoachmark
           position={position}
           isChatOpen={isOpen}
           isAuthenticated={isAuthenticated}
@@ -241,7 +241,7 @@ const ChatWidget = () => {
             ? undefined
             : { left: position.x, top: position.y }
         }
-        title={
+        aria-label={
           isOpen
             ? t("chatWidget.actions.closeChat")
             : t("chatWidget.actions.openChat")

@@ -4,12 +4,7 @@ import { Plus, Edit, Trash2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/hooks/use-i18n";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import CVFormSection from "@/components/sections/cv-form-section";
 import LanguageModal from "@/features/cv-builder/components/modals/language-modal";
 import { useCvItemModal } from "@/features/cv-builder/hooks/use-cv-item-modal";
@@ -75,22 +70,15 @@ export default function LanguagesSection({
         description={`${t("cv.languages.description")} (${languages.length}/5)`}
         actionButton={
           languages.length < 5 && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    onClick={languageModal.openAddModal}
-                    className="gap-2 bg-primary hover:bg-primary/90"
-                  >
-                    <Plus className="w-4 h-4" />
-                    {t("cv.languages.addButton")}
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{t("cv.languages.addTooltip")}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+            <AppTooltip content={t("cv.languages.addTooltip")}>
+              <Button
+                onClick={languageModal.openAddModal}
+                className="gap-2 bg-primary hover:bg-primary/90"
+              >
+                <Plus className="w-4 h-4" />
+                {t("cv.languages.addButton")}
+              </Button>
+            </AppTooltip>
           )
         }
       >
@@ -125,39 +113,25 @@ export default function LanguagesSection({
                   </div>
 
                   <div className="flex gap-2 mt-4 pt-4 border-t border-border/30">
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <button
-                            onClick={() => languageModal.openEditModal(lang)}
-                            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary/10 hover:bg-primary/20 text-primary text-xs font-medium transition-all hover:scale-105"
-                          >
-                            <Edit className="w-3.5 h-3.5" />
-                            {t("cv.languages.edit")}
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{t("cv.languages.editTooltip")}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content={t("cv.languages.editTooltip")}>
+                      <button
+                        onClick={() => languageModal.openEditModal(lang)}
+                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-primary/10 hover:bg-primary/20 text-primary text-xs font-medium transition-all hover:scale-105"
+                      >
+                        <Edit className="w-3.5 h-3.5" />
+                        {t("cv.languages.edit")}
+                      </button>
+                    </AppTooltip>
 
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <button
-                            onClick={() => handleRemove(lang.id, lang.name)}
-                            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-medium transition-all hover:scale-105"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                            {t("cv.languages.delete")}
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{t("cv.languages.deleteTooltip")}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content={t("cv.languages.deleteTooltip")}>
+                      <button
+                        onClick={() => handleRemove(lang.id, lang.name)}
+                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-medium transition-all hover:scale-105"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        {t("cv.languages.delete")}
+                      </button>
+                    </AppTooltip>
                   </div>
                 </div>
               </Card>

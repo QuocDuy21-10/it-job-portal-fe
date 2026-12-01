@@ -23,12 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetOverlay, SheetPortal } from "@/components/ui/sheet";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 
 const SIZE = { md: "md:max-w-[640px]", lg: "md:max-w-[960px]" };
@@ -158,24 +153,19 @@ export function AdminDrawer({
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 {headerActions}
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="h-11 w-11 md:h-10 md:w-10"
-                        aria-label={t("common.close")}
-                        disabled={isBusy}
-                        onClick={requestClose}
-                      >
-                        <X className="h-5 w-5" aria-hidden="true" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>{t("common.close")}</TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                <AppTooltip content={t("common.close")}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-11 w-11 md:h-10 md:w-10"
+                    aria-label={t("common.close")}
+                    disabled={isBusy}
+                    onClick={requestClose}
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </Button>
+                </AppTooltip>
               </div>
             </header>
             {/* relative: hidden absolute inputs (file, checkbox) must overflow here, not scroll the panel. */}

@@ -88,6 +88,47 @@ const eslintConfig = [
       ],
     },
   },
+  {
+    // One tooltip: AppTooltip. The provider is mounted once in [locale]/layout.tsx.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "src/components/ui/tooltip.tsx",
+      "src/app/[[]locale]/layout.tsx",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@radix-ui/react-tooltip",
+              message: "Use AppTooltip from @/components/ui/tooltip.",
+            },
+            {
+              name: "@/components/ui/tooltip",
+              importNames: ["TooltipProvider"],
+              message:
+                "The app-wide TooltipProvider lives in src/app/[locale]/layout.tsx.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^(?!iframe$|abbr$)[a-z]/] > JSXAttribute[name.name='title']",
+          message: "Use AppTooltip instead of the native title tooltip.",
+        },
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^(Button|Link)$/] > JSXAttribute[name.name='title']",
+          message: "Use AppTooltip instead of the native title tooltip.",
+        },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;

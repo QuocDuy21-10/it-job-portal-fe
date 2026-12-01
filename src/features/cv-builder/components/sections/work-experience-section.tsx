@@ -3,12 +3,7 @@
 import { Plus, Trash2, Edit2, Briefcase, Calendar } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import CVFormSection from "@/components/sections/cv-form-section";
 import WorkExperienceModal from "../modals/work-experience-modal";
 import { useCvItemModal } from "@/features/cv-builder/hooks/use-cv-item-modal";
@@ -87,22 +82,15 @@ export default function WorkExperienceSection({
         title={t("cv.workExperience.title")}
         description={t("cv.workExperience.description")}
         actionButton={
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  onClick={openAddModal}
-                  className="gap-2 bg-primary hover:bg-primary/90"
-                >
-                  <Plus className="w-4 h-4" />
-                  {t("cv.workExperience.addButton")}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{t("cv.workExperience.addTooltip")}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <AppTooltip content={t("cv.workExperience.addTooltip")}>
+            <Button
+              onClick={openAddModal}
+              className="gap-2 bg-primary hover:bg-primary/90"
+            >
+              <Plus className="w-4 h-4" />
+              {t("cv.workExperience.addButton")}
+            </Button>
+          </AppTooltip>
         }
       >
         {experience.length === 0 ? (
@@ -136,41 +124,29 @@ export default function WorkExperienceSection({
 
                   {/* Action Buttons */}
                   <div className="flex gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => openEditModal(exp)}
-                            className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{t("cv.workExperience.editTooltip")}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content={t("cv.workExperience.editTooltip")}>
+                      <Button
+                        aria-label={t("cv.workExperience.editTooltip")}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openEditModal(exp)}
+                        className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </AppTooltip>
 
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDelete(exp.id, exp.company)}
-                            className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{t("cv.workExperience.deleteTooltip")}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <AppTooltip content={t("cv.workExperience.deleteTooltip")}>
+                      <Button
+                        aria-label={t("cv.workExperience.deleteTooltip")}
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleDelete(exp.id, exp.company)}
+                        className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </AppTooltip>
                   </div>
                 </div>
 

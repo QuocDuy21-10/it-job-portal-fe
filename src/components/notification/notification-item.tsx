@@ -9,6 +9,7 @@ import { formatRelativeTime } from "@/lib/utils/date.utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getNotificationTypeMeta } from "./notification-presentation";
+import { AppTooltip } from "@/components/ui/tooltip";
 
 type NotificationItemMode = "compact" | "detailed";
 
@@ -140,12 +141,13 @@ function NotificationItemComponent({
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 md:gap-3">
-            <p
-              className="text-xs text-muted-foreground"
-              title={formatAbsoluteTime(notification.createdAt, language)}
+            <AppTooltip
+              content={formatAbsoluteTime(notification.createdAt, language)}
             >
-              {formatRelativeTime(notification.createdAt, language)}
-            </p>
+              <p className="text-xs text-muted-foreground">
+                {formatRelativeTime(notification.createdAt, language)}
+              </p>
+            </AppTooltip>
             {showTypeBadge && (
               <Badge
                 variant="secondary"

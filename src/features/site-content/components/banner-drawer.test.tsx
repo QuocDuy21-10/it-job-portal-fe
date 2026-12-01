@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { BannerDrawer } from "./banner-drawer";
 import type { Banner } from "../schemas/site-content.schema";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockUpload = jest.fn();
 const mockDeleteFile = jest.fn();
@@ -69,7 +70,9 @@ describe("BannerDrawer", () => {
     mockUpload.mockResolvedValue("uuid.png");
     mockCreate.mockResolvedValue({});
     const onOpenChange = jest.fn();
-    render(<BannerDrawer open onOpenChange={onOpenChange} banner={null} />);
+    render(<BannerDrawer open onOpenChange={onOpenChange} banner={null} />, {
+      wrapper: TooltipProvider,
+    });
 
     fireEvent.change(
       screen.getByLabelText("adminPages.siteContent.banner.form.name"),
@@ -102,7 +105,9 @@ describe("BannerDrawer", () => {
   });
 
   it("marks the language tab that has errors and does not save", async () => {
-    render(<BannerDrawer open onOpenChange={jest.fn()} banner={stored} />);
+    render(<BannerDrawer open onOpenChange={jest.fn()} banner={stored} />, {
+      wrapper: TooltipProvider,
+    });
 
     fireEvent.click(
       screen.getByLabelText("adminPages.siteContent.banner.form.hasContent")
@@ -127,7 +132,8 @@ describe("BannerDrawer", () => {
     mockUpload.mockResolvedValue("uuid.png");
     const onOpenChange = jest.fn();
     const { rerender } = render(
-      <BannerDrawer open onOpenChange={onOpenChange} banner={stored} />
+      <BannerDrawer open onOpenChange={onOpenChange} banner={stored} />,
+      { wrapper: TooltipProvider }
     );
 
     chooseDesktop();
@@ -150,7 +156,9 @@ describe("BannerDrawer", () => {
   it("keeps the new image when saving an edit", async () => {
     mockUpload.mockResolvedValue("new.png");
     mockUpdate.mockResolvedValue({});
-    render(<BannerDrawer open onOpenChange={jest.fn()} banner={stored} />);
+    render(<BannerDrawer open onOpenChange={jest.fn()} banner={stored} />, {
+      wrapper: TooltipProvider,
+    });
 
     chooseDesktop();
     await waitFor(() => expect(mockUpload).toHaveBeenCalled());

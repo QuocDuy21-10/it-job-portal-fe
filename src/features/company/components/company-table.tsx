@@ -11,12 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import {
   Table,
   TableBody,
@@ -70,71 +65,67 @@ export function CompanyTable({
 
   return (
     <Access action={EAction.READ} subject="Company">
-      <TooltipProvider>
-        <div>
-          <Table>
-            <TableHeader>
+      <div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[50px]">
+                <Checkbox
+                  checked={isIndeterminate ? "indeterminate" : isAllSelected}
+                  onCheckedChange={onToggleAll}
+                  aria-label={t("adminPages.shared.selectAll")}
+                />
+              </TableHead>
+              <TableHead className="w-[80px]">
+                {t("adminPages.shared.number")}
+              </TableHead>
+              <TableHead>{t("adminPages.companies.table.name")}</TableHead>
+              <TableHead>{t("adminPages.companies.table.address")}</TableHead>
+              <TableHead>{t("adminPages.companies.table.website")}</TableHead>
+              <TableHead>{t("adminPages.companies.table.employees")}</TableHead>
+              <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
+              <TableHead className="text-right">
+                {t("adminPages.shared.actions")}
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {companies.length === 0 ? (
               <TableRow>
-                <TableHead className="w-[50px]">
-                  <Checkbox
-                    checked={isIndeterminate ? "indeterminate" : isAllSelected}
-                    onCheckedChange={onToggleAll}
-                    aria-label={t("adminPages.shared.selectAll")}
-                  />
-                </TableHead>
-                <TableHead className="w-[80px]">
-                  {t("adminPages.shared.number")}
-                </TableHead>
-                <TableHead>{t("adminPages.companies.table.name")}</TableHead>
-                <TableHead>{t("adminPages.companies.table.address")}</TableHead>
-                <TableHead>{t("adminPages.companies.table.website")}</TableHead>
-                <TableHead>
-                  {t("adminPages.companies.table.employees")}
-                </TableHead>
-                <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
-                <TableHead className="text-right">
-                  {t("adminPages.shared.actions")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {companies.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="py-12">
-                    {onClearFilters ? (
-                      <NoResults onClear={onClearFilters} />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-3 text-muted-foreground">
-                        <Building2 className="h-10 w-10" aria-hidden="true" />
-                        <div className="text-center">
-                          <p className="font-medium text-foreground">
-                            {t("adminPages.companies.table.emptyTitle")}
-                          </p>
-                          <p className="mt-1 text-sm">
-                            {t("adminPages.companies.table.emptyDescription")}
-                          </p>
-                        </div>
+                <TableCell colSpan={8} className="py-12">
+                  {onClearFilters ? (
+                    <NoResults onClear={onClearFilters} />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                      <Building2 className="h-10 w-10" aria-hidden="true" />
+                      <div className="text-center">
+                        <p className="font-medium text-foreground">
+                          {t("adminPages.companies.table.emptyTitle")}
+                        </p>
+                        <p className="mt-1 text-sm">
+                          {t("adminPages.companies.table.emptyDescription")}
+                        </p>
                       </div>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ) : (
-                companies.map((company, index) => (
-                  <CompanyTableRow
-                    key={company._id}
-                    company={company}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                    orderNumber={(currentPage - 1) * pageSize + index + 1}
-                    isSelected={selectedIds.has(company._id as string)}
-                    onToggleSelect={onToggleSelect}
-                  />
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </TooltipProvider>
+                    </div>
+                  )}
+                </TableCell>
+              </TableRow>
+            ) : (
+              companies.map((company, index) => (
+                <CompanyTableRow
+                  key={company._id}
+                  company={company}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  orderNumber={(currentPage - 1) * pageSize + index + 1}
+                  isSelected={selectedIds.has(company._id as string)}
+                  onToggleSelect={onToggleSelect}
+                />
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </Access>
   );
 }
@@ -238,40 +229,34 @@ function CompanyTableRow({
       <TableCell className="text-right">
         <div className="flex justify-end gap-1">
           <Access action={EAction.UPDATE} subject="Company" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onEdit(company)}
-                  className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
-                  aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.company")}`}
-                >
-                  <Pencil className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.edit")} ${t("adminPages.resources.company")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.edit")} ${t("adminPages.resources.company")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onEdit(company)}
+                className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
+                aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.company")}`}
+              >
+                <Pencil className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
           <Access action={EAction.DELETE} subject="Company" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onDelete(company._id as string)}
-                  className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
-                  aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.company")}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.delete")} ${t("adminPages.resources.company")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.delete")} ${t("adminPages.resources.company")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onDelete(company._id as string)}
+                className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
+                aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.company")}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
         </div>
       </TableCell>

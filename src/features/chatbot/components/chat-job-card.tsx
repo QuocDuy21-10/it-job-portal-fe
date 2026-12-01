@@ -14,6 +14,7 @@ import { IJob } from "@/shared/types/backend";
 import { IChatToolAction } from "@/shared/types/chat";
 import { BriefcaseIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { mediaUrl } from "@/lib/utils/media-url";
+import { AppTooltip } from "@/components/ui/tooltip";
 
 interface JobCardProps {
   job: IJob;
@@ -107,12 +108,11 @@ const JobCard = ({
           </div>
         )}
         <div className="overflow-hidden flex-1">
-          <h4
-            className="font-bold text-sm truncate group-hover:text-primary transition-colors"
-            title={job.name}
-          >
-            {job.name}
-          </h4>
+          <AppTooltip content={job.name}>
+            <h4 className="font-bold text-sm truncate group-hover:text-primary transition-colors">
+              {job.name}
+            </h4>
+          </AppTooltip>
           <p className="text-xs text-muted-foreground truncate">
             {job.company?.name ||
               t("chatWidget.recommendedJobs.companyFallback")}

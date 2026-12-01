@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import {
   ChatBatteryMeter,
   ChatQuotaWarning,
@@ -33,7 +34,8 @@ const warningLabels = {
 describe("ChatBatteryMeter", () => {
   it("stays hidden until quota is known", () => {
     const { container } = render(
-      <ChatBatteryMeter quota={undefined} labels={meterLabels} />
+      <ChatBatteryMeter quota={undefined} labels={meterLabels} />,
+      { wrapper: TooltipProvider }
     );
 
     expect(container).toBeEmptyDOMElement();
@@ -47,7 +49,8 @@ describe("ChatBatteryMeter", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(screen.getByText("18 left")).toBeInTheDocument();
@@ -61,7 +64,8 @@ describe("ChatBatteryMeter", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(screen.getByText("Unlimited")).toBeInTheDocument();
@@ -76,12 +80,31 @@ describe("ChatBatteryMeter", () => {
         }}
         labels={meterLabels}
         locale="en"
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(
       screen.getByLabelText(/5 AI replies left\. Resets/)
     ).toBeInTheDocument();
+  });
+
+  it("shows the quota tooltip on focus", async () => {
+    render(
+      <ChatBatteryMeter
+        quota={{
+          remainingQuota: 5,
+          nextResetTime: RESET_TIME,
+        }}
+        labels={meterLabels}
+        locale="en"
+      />,
+      { wrapper: TooltipProvider }
+    );
+    fireEvent.focus(screen.getByLabelText(/5 AI replies left\. Resets/));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      /5 AI replies left\. Resets/
+    );
   });
 
   it("prefers the daily quota tooltip when limit is provided", () => {
@@ -93,7 +116,8 @@ describe("ChatBatteryMeter", () => {
           limit: 30,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(
@@ -110,7 +134,8 @@ describe("ChatBatteryMeter", () => {
           limit: 20,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     // 15/20 = 75% → should be emerald (>50%)
@@ -126,7 +151,8 @@ describe("ChatBatteryMeter", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     // remaining > LOW_QUOTA_THRESHOLD (5) → 75% proxy fill
@@ -142,7 +168,8 @@ describe("ChatBatteryMeter", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     // remaining <= 5 → 25% proxy fill
@@ -158,7 +185,8 @@ describe("ChatBatteryMeter", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={meterLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     const fill = document.querySelector("[style]") as HTMLElement;
@@ -175,7 +203,8 @@ describe("ChatQuotaWarning", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={warningLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(container).toBeEmptyDOMElement();
@@ -189,7 +218,8 @@ describe("ChatQuotaWarning", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={warningLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(container).toBeEmptyDOMElement();
@@ -203,7 +233,8 @@ describe("ChatQuotaWarning", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={warningLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(
@@ -219,7 +250,8 @@ describe("ChatQuotaWarning", () => {
           nextResetTime: RESET_TIME,
         }}
         labels={warningLabels}
-      />
+      />,
+      { wrapper: TooltipProvider }
     );
 
     expect(

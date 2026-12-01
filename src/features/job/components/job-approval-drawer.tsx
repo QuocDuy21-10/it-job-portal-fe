@@ -33,6 +33,7 @@ import {
 import { mediaUrl } from "@/lib/utils/media-url";
 import { format } from "date-fns";
 import { ApprovalStatusBadge } from "./approval-status-badge";
+import { AppTooltip } from "@/components/ui/tooltip";
 
 const MAX_REASON = 500;
 
@@ -173,28 +174,30 @@ export function JobApprovalDrawer({
           )}
           {queue.length > 1 && (
             <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                title={label("previous")}
-                aria-label={label("previous")}
-                disabled={!hasPrevious || isLoading}
-                onClick={() => onNavigate(index - 1)}
-              >
-                <ChevronUp className="h-5 w-5" aria-hidden="true" />
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                title={label("next")}
-                aria-label={label("next")}
-                disabled={!hasNext || isLoading}
-                onClick={() => onNavigate(index + 1)}
-              >
-                <ChevronDown className="h-5 w-5" aria-hidden="true" />
-              </Button>
+              <AppTooltip content={label("previous")}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={label("previous")}
+                  disabled={!hasPrevious || isLoading}
+                  onClick={() => onNavigate(index - 1)}
+                >
+                  <ChevronUp className="h-5 w-5" aria-hidden="true" />
+                </Button>
+              </AppTooltip>
+              <AppTooltip content={label("next")}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={label("next")}
+                  disabled={!hasNext || isLoading}
+                  onClick={() => onNavigate(index + 1)}
+                >
+                  <ChevronDown className="h-5 w-5" aria-hidden="true" />
+                </Button>
+              </AppTooltip>
             </>
           )}
         </>

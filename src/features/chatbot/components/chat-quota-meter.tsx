@@ -1,7 +1,7 @@
 "use client";
 
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { AlertCircle, Infinity } from "lucide-react";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { resolveIntlLocale } from "@/lib/utils/locale-formatters";
 import { IChatQuotaStatus } from "@/shared/types/chat";
@@ -171,59 +171,51 @@ export const ChatBatteryMeter = ({
   const isCritical = fillPercent <= 20;
 
   return (
-    <Tooltip.Provider>
-      <Tooltip.Root delayDuration={150}>
-        <Tooltip.Trigger asChild>
+    <AppTooltip
+      content={tooltipText}
+      side="bottom"
+      sideOffset={6}
+      variant="surface"
+      delayDuration={150}
+      className="max-w-[220px]"
+    >
+      <div
+        tabIndex={0}
+        role="img"
+        aria-label={tooltipText}
+        className="group mt-2 inline-flex cursor-default items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/40"
+      >
+        <div className="flex items-center">
+          {/* Battery body */}
           <div
-            tabIndex={0}
-            role="img"
-            aria-label={tooltipText}
-            title={tooltipText}
-            className="group mt-2 inline-flex cursor-default items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/40"
+            className="h-[14px] w-9 rounded-[3px] border-2 border-primary-foreground/40 p-[2px] transition-colors group-hover:border-primary-foreground/70"
+            aria-hidden="true"
           >
-            <div className="flex items-center">
-              {/* Battery body */}
-              <div
-                className="h-[14px] w-9 rounded-[3px] border-2 border-primary-foreground/40 p-[2px] transition-colors group-hover:border-primary-foreground/70"
-                aria-hidden="true"
-              >
-                <div
-                  className={cn(
-                    "h-full rounded-[1px] transition-all duration-700 ease-in-out",
-                    fillColor,
-                    isCritical && "animate-pulse"
-                  )}
-                  style={{ width: `${fillPercent}%` }}
-                />
-              </div>
-              {/* Positive terminal nub */}
-              <div className="h-[6px] w-[3px] rounded-r-sm bg-primary-foreground/40 transition-colors group-hover:bg-primary-foreground/70" />
-            </div>
-            {/* Compact remaining label */}
-            <span
+            <div
               className={cn(
-                "text-xs font-medium transition-colors",
-                isCritical
-                  ? "animate-pulse text-primary-foreground"
-                  : "text-primary-foreground/80 group-hover:text-primary-foreground"
+                "h-full rounded-[1px] transition-all duration-700 ease-in-out",
+                fillColor,
+                isCritical && "animate-pulse"
               )}
-            >
-              {labels.remainingCompact(quota.remainingQuota)}
-            </span>
+              style={{ width: `${fillPercent}%` }}
+            />
           </div>
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content
-            side="bottom"
-            sideOffset={6}
-            className="z-50 max-w-[220px] overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2"
-          >
-            <p>{tooltipText}</p>
-            <Tooltip.Arrow className="fill-popover" />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
-    </Tooltip.Provider>
+          {/* Positive terminal nub */}
+          <div className="h-[6px] w-[3px] rounded-r-sm bg-primary-foreground/40 transition-colors group-hover:bg-primary-foreground/70" />
+        </div>
+        {/* Compact remaining label */}
+        <span
+          className={cn(
+            "text-xs font-medium transition-colors",
+            isCritical
+              ? "animate-pulse text-primary-foreground"
+              : "text-primary-foreground/80 group-hover:text-primary-foreground"
+          )}
+        >
+          {labels.remainingCompact(quota.remainingQuota)}
+        </span>
+      </div>
+    </AppTooltip>
   );
 };
 

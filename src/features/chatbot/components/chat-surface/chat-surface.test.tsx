@@ -4,6 +4,7 @@ import { useAuthModal } from "@/contexts/auth-modal-context";
 import { useChat } from "@/features/chatbot/hooks/use-chat";
 import { useI18n } from "@/hooks/use-i18n";
 import { useAppSelector } from "@/lib/redux/hooks";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 jest.mock("next/navigation", () => ({
   usePathname: () => "/jobs/job-1",
@@ -125,7 +126,9 @@ const defaultChatState = {
 const renderSurface = (chatState: Partial<typeof defaultChatState> = {}) => {
   mockUseChat.mockReturnValue({ ...defaultChatState, ...chatState });
 
-  render(<ChatSurface isVisible onClose={jest.fn()} />);
+  render(<ChatSurface isVisible onClose={jest.fn()} />, {
+    wrapper: TooltipProvider,
+  });
 };
 
 describe("ChatSurface", () => {
@@ -148,6 +151,14 @@ describe("ChatSurface", () => {
         "AI may be inaccurate. Verify important job, salary, and application decisions."
       )
     ).toHaveLength(2);
+  });
+
+  it("names the clear-history button", () => {
+    renderSurface();
+
+    expect(
+      screen.getByRole("button", { name: "Clear history" })
+    ).toBeInTheDocument();
   });
 
   it("disables the composer when quota is exhausted", () => {

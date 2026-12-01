@@ -5,12 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import {
   Table,
   TableBody,
@@ -64,74 +59,72 @@ export function ResumeTable({
 
   return (
     <Access action={EAction.READ} subject="Resume">
-      <TooltipProvider>
-        <div>
-          <Table>
-            <TableHeader>
+      <div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[50px]">
+                <Checkbox
+                  checked={isIndeterminate ? "indeterminate" : isAllSelected}
+                  onCheckedChange={onToggleAll}
+                  aria-label={t("adminPages.shared.selectAll")}
+                />
+              </TableHead>
+              <TableHead className="w-[80px]">
+                {t("adminPages.shared.number")}
+              </TableHead>
+              <TableHead>{t("adminPages.resumes.table.email")}</TableHead>
+              <TableHead>{t("adminPages.resumes.table.link")}</TableHead>
+              <TableHead>{t("adminPages.resumes.table.job")}</TableHead>
+              <TableHead>{t("adminPages.resumes.table.company")}</TableHead>
+              <TableHead>{t("adminPages.resumes.table.priority")}</TableHead>
+              <TableHead>
+                {t("adminPages.resumes.table.matchingScore")}
+              </TableHead>
+              <TableHead>{t("adminPages.resumes.table.status")}</TableHead>
+              <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
+              <TableHead className="text-right">
+                {t("adminPages.shared.actions")}
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {resumes.length === 0 ? (
               <TableRow>
-                <TableHead className="w-[50px]">
-                  <Checkbox
-                    checked={isIndeterminate ? "indeterminate" : isAllSelected}
-                    onCheckedChange={onToggleAll}
-                    aria-label={t("adminPages.shared.selectAll")}
-                  />
-                </TableHead>
-                <TableHead className="w-[80px]">
-                  {t("adminPages.shared.number")}
-                </TableHead>
-                <TableHead>{t("adminPages.resumes.table.email")}</TableHead>
-                <TableHead>{t("adminPages.resumes.table.link")}</TableHead>
-                <TableHead>{t("adminPages.resumes.table.job")}</TableHead>
-                <TableHead>{t("adminPages.resumes.table.company")}</TableHead>
-                <TableHead>{t("adminPages.resumes.table.priority")}</TableHead>
-                <TableHead>
-                  {t("adminPages.resumes.table.matchingScore")}
-                </TableHead>
-                <TableHead>{t("adminPages.resumes.table.status")}</TableHead>
-                <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
-                <TableHead className="text-right">
-                  {t("adminPages.shared.actions")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {resumes.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={11} className="py-12">
-                    {onClearFilters ? (
-                      <NoResults onClear={onClearFilters} />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-3 text-muted-foreground">
-                        <FileText className="h-10 w-10" aria-hidden="true" />
-                        <div className="text-center">
-                          <p className="font-medium text-foreground">
-                            {t("adminPages.resumes.table.emptyTitle")}
-                          </p>
-                          <p className="mt-1 text-sm">
-                            {t("adminPages.resumes.table.emptyDescription")}
-                          </p>
-                        </div>
+                <TableCell colSpan={11} className="py-12">
+                  {onClearFilters ? (
+                    <NoResults onClear={onClearFilters} />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                      <FileText className="h-10 w-10" aria-hidden="true" />
+                      <div className="text-center">
+                        <p className="font-medium text-foreground">
+                          {t("adminPages.resumes.table.emptyTitle")}
+                        </p>
+                        <p className="mt-1 text-sm">
+                          {t("adminPages.resumes.table.emptyDescription")}
+                        </p>
                       </div>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ) : (
-                resumes.map((resume, index) => (
-                  <ResumeTableRow
-                    key={resume._id}
-                    resume={resume}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                    orderNumber={(currentPage - 1) * pageSize + index + 1}
-                    isSelected={selectedIds.has(resume._id as string)}
-                    onToggleSelect={onToggleSelect}
-                  />
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </TooltipProvider>
+                    </div>
+                  )}
+                </TableCell>
+              </TableRow>
+            ) : (
+              resumes.map((resume, index) => (
+                <ResumeTableRow
+                  key={resume._id}
+                  resume={resume}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  orderNumber={(currentPage - 1) * pageSize + index + 1}
+                  isSelected={selectedIds.has(resume._id as string)}
+                  onToggleSelect={onToggleSelect}
+                />
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </Access>
   );
 }
@@ -301,40 +294,34 @@ function ResumeTableRow({
       <TableCell className="text-right">
         <div className="flex justify-end gap-1">
           <Access action={EAction.UPDATE} subject="Resume" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onEdit(resume)}
-                  className="h-8 w-8 p-0 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400"
-                  aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.resume")}`}
-                >
-                  <Edit className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.edit")} ${t("adminPages.resources.resume")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.edit")} ${t("adminPages.resources.resume")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onEdit(resume)}
+                className="h-8 w-8 p-0 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400"
+                aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.resume")}`}
+              >
+                <Edit className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
           <Access action={EAction.DELETE} subject="Resume" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onDelete(resume._id as string)}
-                  className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
-                  aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.resume")}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.delete")} ${t("adminPages.resources.resume")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.delete")} ${t("adminPages.resources.resume")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onDelete(resume._id as string)}
+                className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
+                aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.resume")}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
         </div>
       </TableCell>

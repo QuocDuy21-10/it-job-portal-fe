@@ -46,6 +46,7 @@ import {
 } from "../schemas/crawl.schema";
 import { AddSourceDrawer } from "./add-source-drawer";
 import { SourceRunsDrawer } from "./source-runs-drawer";
+import { AppTooltip } from "@/components/ui/tooltip";
 
 const COUNT_COLUMNS = [
   "total",
@@ -278,23 +279,29 @@ export function SourcesTab() {
                         >
                           {t("adminPages.crawl.sources.history")}
                         </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={source.enabled || isDeleting}
-                          title={
+                        <AppTooltip
+                          content={
                             source.enabled
                               ? t(
                                   "adminPages.crawl.sources.deleteNeedsDisabled"
                                 )
                               : undefined
                           }
-                          onClick={() =>
-                            setConfirm({ key: source.key, kind: "delete" })
-                          }
                         >
-                          {t("adminPages.crawl.sources.delete")}
-                        </Button>
+                          {/* A disabled button gets no pointer events, so the span carries the tooltip. */}
+                          <span tabIndex={source.enabled ? 0 : -1}>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              disabled={source.enabled || isDeleting}
+                              onClick={() =>
+                                setConfirm({ key: source.key, kind: "delete" })
+                              }
+                            >
+                              {t("adminPages.crawl.sources.delete")}
+                            </Button>
+                          </span>
+                        </AppTooltip>
                       </div>
                     </TableCell>
                   </TableRow>

@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 import { MAX_ACTIVE_SLIDES } from "../lib/banner-form";
 import {
@@ -72,113 +71,111 @@ export function BannerTab() {
   };
 
   return (
-    <TooltipProvider>
-      <div className="admin-card space-y-4 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">{text("hint")}</p>
-            <p className="text-sm font-medium">
-              {text("activeCount", { count: activeCount })}
-            </p>
-          </div>
-          <Button onClick={() => openDrawer(null)} className="gap-2">
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            {text("add")}
+    <div className="admin-card space-y-4 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-sm text-muted-foreground">{text("hint")}</p>
+          <p className="text-sm font-medium">
+            {text("activeCount", { count: activeCount })}
+          </p>
+        </div>
+        <Button onClick={() => openDrawer(null)} className="gap-2">
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          {text("add")}
+        </Button>
+      </div>
+
+      {isLoading && (
+        <div aria-busy="true" className="space-y-3">
+          {Array.from({ length: 3 }, (_, index) => (
+            <Skeleton key={index} className="h-[106px] w-full rounded-lg" />
+          ))}
+        </div>
+      )}
+      {isError && (
+        <div
+          role="alert"
+          className="flex items-center gap-3 text-sm text-destructive"
+        >
+          {t("adminPages.siteContent.error")}
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
+            {t("common.retry")}
           </Button>
         </div>
-
-        {isLoading && (
-          <div aria-busy="true" className="space-y-3">
-            {Array.from({ length: 3 }, (_, index) => (
-              <Skeleton key={index} className="h-[106px] w-full rounded-lg" />
-            ))}
-          </div>
-        )}
-        {isError && (
-          <div
-            role="alert"
-            className="flex items-center gap-3 text-sm text-destructive"
-          >
-            {t("adminPages.siteContent.error")}
-            <Button variant="outline" size="sm" onClick={() => refetch()}>
-              {t("common.retry")}
-            </Button>
-          </div>
-        )}
-        {!isLoading && !isError && banners.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted-foreground">
-            {text("empty")}
+      )}
+      {!isLoading && !isError && banners.length === 0 && (
+        <p className="py-8 text-center text-sm text-muted-foreground">
+          {text("empty")}
+        </p>
+      )}
+      {banners.length > 0 &&
+        !banners.some((banner) => banner.status === "live") && (
+          <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">
+            {text("noneLive")}
           </p>
         )}
-        {banners.length > 0 &&
-          !banners.some((banner) => banner.status === "live") && (
-            <p className="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">
-              {text("noneLive")}
-            </p>
-          )}
 
-        <ul className="space-y-3">
-          {banners.map((banner, index) => (
-            <BannerListItem
-              key={banner._id}
-              banner={banner}
-              isFirst={index === 0}
-              isLast={index === banners.length - 1}
-              canShow={activeCount < MAX_ACTIVE_SLIDES}
-              busy={busy}
-              onToggle={() =>
-                run(() =>
-                  setVisibility({
-                    id: banner._id,
-                    isActive: !banner.isActive,
-                  }).unwrap()
-                )
-              }
-              onMove={(direction) => move(index, direction)}
-              onEdit={() => openDrawer(banner)}
-              onDelete={() => setDeleting(banner)}
-            />
-          ))}
-        </ul>
+      <ul className="space-y-3">
+        {banners.map((banner, index) => (
+          <BannerListItem
+            key={banner._id}
+            banner={banner}
+            isFirst={index === 0}
+            isLast={index === banners.length - 1}
+            canShow={activeCount < MAX_ACTIVE_SLIDES}
+            busy={busy}
+            onToggle={() =>
+              run(() =>
+                setVisibility({
+                  id: banner._id,
+                  isActive: !banner.isActive,
+                }).unwrap()
+              )
+            }
+            onMove={(direction) => move(index, direction)}
+            onEdit={() => openDrawer(banner)}
+            onDelete={() => setDeleting(banner)}
+          />
+        ))}
+      </ul>
 
-        <BannerDrawer
-          open={drawerOpen}
-          onOpenChange={setDrawerOpen}
-          banner={editing}
-        />
+      <BannerDrawer
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        banner={editing}
+      />
 
-        {/* Not SingleDeleteConfirmDialog: its text promises a recoverable soft delete. */}
-        <AlertDialog
-          open={!!deleting}
-          onOpenChange={(open) => !open && setDeleting(null)}
-        >
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>
-                {text("deleteTitle", { name: deleting?.name ?? "" })}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                {deleting?.status === "live" && (
-                  <strong className="block">{text("deleteLiveWarning")}</strong>
-                )}
-                {text("deleteDescription")}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={isDeleting}>
-                {t("common.cancel")}
-              </AlertDialogCancel>
-              <Button
-                variant="destructive"
-                disabled={isDeleting}
-                onClick={confirmDelete}
-              >
-                {text("deleteConfirm")}
-              </Button>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
-    </TooltipProvider>
+      {/* Not SingleDeleteConfirmDialog: its text promises a recoverable soft delete. */}
+      <AlertDialog
+        open={!!deleting}
+        onOpenChange={(open) => !open && setDeleting(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {text("deleteTitle", { name: deleting?.name ?? "" })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {deleting?.status === "live" && (
+                <strong className="block">{text("deleteLiveWarning")}</strong>
+              )}
+              {text("deleteDescription")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>
+              {t("common.cancel")}
+            </AlertDialogCancel>
+            <Button
+              variant="destructive"
+              disabled={isDeleting}
+              onClick={confirmDelete}
+            >
+              {text("deleteConfirm")}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { BannerTab } from "./banner-tab";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const mockVisibility = jest.fn();
 const mockReorder = jest.fn();
@@ -71,7 +72,7 @@ describe("BannerTab", () => {
   });
 
   it("lists slides in order with their status and the active count", () => {
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     const names = screen
       .getAllByRole("listitem")
@@ -93,7 +94,7 @@ describe("BannerTab", () => {
   });
 
   it("hides and shows a slide", () => {
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     fireEvent.click(
       within(row("Slide a")).getByRole("button", {
@@ -117,7 +118,7 @@ describe("BannerTab", () => {
       ),
       slide("6"),
     ];
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     expect(
       within(row("Slide 6")).getByRole("button", {
@@ -127,7 +128,7 @@ describe("BannerTab", () => {
   });
 
   it("sends the whole new order when a slide moves", () => {
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     fireEvent.click(
       within(row("Slide a")).getByRole("button", {
@@ -144,7 +145,7 @@ describe("BannerTab", () => {
   });
 
   it("deletes a slide after confirmation", async () => {
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     fireEvent.click(
       within(row("Slide a")).getByRole("button", {
@@ -164,7 +165,7 @@ describe("BannerTab", () => {
   });
 
   it("opens the drawer to add or edit", () => {
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     fireEvent.click(
       screen.getByRole("button", { name: "adminPages.siteContent.banner.add" })
@@ -174,7 +175,7 @@ describe("BannerTab", () => {
 
   it("explains that the default image shows when no slide is live", () => {
     mockBanners = [slide("b")];
-    render(<BannerTab />);
+    render(<BannerTab />, { wrapper: TooltipProvider });
 
     expect(
       screen.getByText("adminPages.siteContent.banner.noneLive")
