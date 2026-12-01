@@ -33,7 +33,8 @@ Lần đầu chạy bản mới, nếu `localStorage` còn `access_token` của 
 
 | Cách | Luồng |
 | --- | --- |
-| Email và mật khẩu | `POST /auth/login`; nếu `statusCode` là 201, form gọi `setUserLoginInfo` rồi chuyển tới trang mặc định theo vai trò. Token được listener `session.listener.ts` lưu khi `login`/`googleLogin` thành công |
+| Email và mật khẩu | `POST /auth/login`; nếu `statusCode` là 201, form gọi `setUserLoginInfo` rồi chuyển tới trang mặc định theo vai trò. Token được listener `session.listener.ts` lưu khi `login`/`adminLogin`/`googleLogin` thành công |
+| Trang quản trị (`/admin/login`) | `POST /auth/admin/login`, chỉ cho `SUPER ADMIN` và `HR`. Chuyển tới `returnUrl` nếu nó nằm dưới `/admin` hoặc `/hr`, ngược lại tới trang mặc định theo vai trò. Lỗi hiện ngay trên trang. `/login` và modal hiện lỗi 403 kèm liên kết tới trang này |
 | Google (nút) | Form nhận `credential` từ Google, gửi `POST /auth/google/login` với `{ idToken }`, rồi lưu token qua listener như trên |
 | Đăng ký | `POST /auth/register`; slice cập nhật người dùng nếu phản hồi có thông tin người dùng. Xác minh email dùng `POST /auth/verify` và `POST /auth/resend-code` |
 
@@ -46,7 +47,7 @@ Khi một request nhận 401, response interceptor trong `axios-instance.ts`:
 1. Bỏ qua nếu URL chứa `/login` hoặc `/register`, request đã mang `x-no-retry`, hoặc request không gửi `Authorization` (khách gặp 401 thì không làm mới).
 2. Gọi `refreshAccessToken()` trong `src/lib/auth/session.ts`. Hàm này single-flight: mọi request 401 cùng lúc dùng chung một lời gọi `GET /auth/refresh` (axios trần, kèm cookie). Backend xoay vòng refresh cookie mỗi lần gọi, nên gọi song song sẽ lãng phí một lần xoay vòng.
 3. Có token mới thì lưu lại, gắn vào request ban đầu, đánh dấu `x-no-retry` rồi gửi lại đúng một lần.
-4. Thất bại thì từ chối request ban đầu. Nếu trước đó người dùng có token, session gọi callback `onSessionExpired`; `store.ts` dispatch `sessionExpired`, listener xóa token và toàn bộ cache RTK Query, còn `ClientLayout` hiện toast "phiên hết hạn" và chuyển về `/login?returnUrl=...`.
+4. Thất bại thì từ chối request ban đầu. Nếu trước đó người dùng có token, session gọi callback `onSessionExpired`; `store.ts` dispatch `sessionExpired`, listener xóa token và toàn bộ cache RTK Query, còn `ClientLayout` hiện toast "phiên hết hạn" và chuyển về trang đăng nhập kèm `returnUrl`: `/admin/login` nếu đang ở `/admin` hoặc `/hr`, ngược lại `/login`.
 
 `endSession()` tăng một bộ đếm (epoch). Lần làm mới nào bắt đầu trước khi phiên kết thúc thì kết quả bị bỏ, nên đăng xuất giữa chừng không hồi sinh phiên.
 
@@ -58,7 +59,7 @@ Khi phiên kết thúc ở một tab (đăng xuất, hết phiên), `endSession(
 
 ## Đăng xuất
 
-Header và `DashboardShell` (layout quản trị, HR) dùng `useLogout`: gọi `POST /auth/logout`, rồi trong `finally` dispatch `sessionEnded` và chuyển tới `/login`, nên phiên cục bộ luôn kết thúc dù lời gọi thành công hay lỗi. Đổi mật khẩu, đặt mật khẩu và yêu cầu xóa tài khoản cũng dispatch `sessionEnded`.
+Header và `DashboardShell` (layout quản trị, HR) dùng `useLogout`: gọi `POST /auth/logout`, rồi trong `finally` dispatch `sessionEnded` và chuyển tới `/admin/login` (nếu đang ở `/admin` hoặc `/hr`) hoặc `/login`, nên phiên cục bộ luôn kết thúc dù lời gọi thành công hay lỗi. Đổi mật khẩu, đặt mật khẩu và yêu cầu xóa tài khoản cũng dispatch `sessionEnded`.
 
 Reducer chỉ xóa người dùng khỏi slice `auth`. Listener `src/lib/redux/listeners/session.listener.ts` lo phần còn lại cho mọi cách kết thúc phiên (`sessionEnded`, `sessionExpired`, `logout` thành công hoặc lỗi): `endSession()` xóa token, rồi `resetApiState()` xóa cache RTK Query để người dùng sau không thấy dữ liệu của người trước. Nếu phiên kết thúc ở tab này, `endSession()` cũng báo cho các tab khác (xem Nhiều tab).
 

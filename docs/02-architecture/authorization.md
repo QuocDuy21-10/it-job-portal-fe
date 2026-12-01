@@ -48,7 +48,7 @@ Khác với CASL (quyết định theo đối tượng), các guard quyết đ�
 
 - `AdminRoute`: cho `SUPER ADMIN` và `HR`, nhóm `(dashboard)`.
 - `HrRoute`: chỉ cho `HR`, nhóm `(hr-dashboard)`; `SUPER ADMIN` bị chuyển về `/admin`.
-- Nhóm `(auth)`: chuyển người đã đăng nhập về trang mặc định.
+- Nhóm `(auth)` và `(admin-auth)`: chuyển người đã đăng nhập về trang mặc định.
 
 Bảng đầy đủ ở [Routing và layout](routing-and-layouts.md). Các trang `/profile` và `/profile/cv-preview` không có guard ở lớp frontend.
 

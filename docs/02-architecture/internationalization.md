@@ -37,7 +37,7 @@ Messages đi kèm HTML của mỗi trang, nên trang công khai chỉ nhận ph�
 
 Các namespace chỉ thuộc nhóm đầy đủ được liệt kê trong `PRIVATE_NAMESPACES` (`src/i18n/client-messages.ts`). `notificationsPage`, `settings` và `fileUpload` cố ý để ở nhóm công khai vì có thành phần ngoài khu vực riêng tư dùng chúng.
 
-`src/i18n/client-messages.test.ts` lần theo import từ root layout, layout `[locale]` và mọi file route của `(main)`, `(auth)`, `account`. Test fail nếu một file trong đó chứa khóa thuộc namespace riêng tư.
+`src/i18n/client-messages.test.ts` lần theo import từ root layout, layout `[locale]` và mọi file route của `(main)`, `(auth)`, `(admin-auth)`, `account`. Test fail nếu một file trong đó chứa khóa thuộc namespace riêng tư.
 
 Khi thêm namespace mới:
 
