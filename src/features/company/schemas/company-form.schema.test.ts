@@ -19,6 +19,14 @@ describe("company form schema", () => {
     expect(paths({})).toEqual([]);
   });
 
+  // The API caps website at 100 characters.
+  it("refuses a website over 100 characters", () => {
+    const website = (length: number) =>
+      `https://${"a".repeat(length - "https://".length)}`;
+    expect(paths({ website: website(100) })).toEqual([]);
+    expect(paths({ website: website(101) })).toContain("website");
+  });
+
   it("accepts the profile fields", () => {
     expect(
       paths({
