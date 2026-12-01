@@ -6,6 +6,9 @@ import { authApi } from "@/features/auth/redux/auth.api";
 
 const getMessages = () => standaloneMessages[getDocumentLocale()].middleware;
 
+// Sign-in pages show their own 403 (wrong portal); it is not a role change.
+const SIGN_IN_ENDPOINTS = new Set(["login", "adminLogin", "googleLogin"]);
+
 export const authErrorMiddleware: Middleware =
   (store) => (next) => (action: any) => {
     // Chỉ xử lý rejected actions từ RTK Query
@@ -13,14 +16,16 @@ export const authErrorMiddleware: Middleware =
       const status = action.payload?.status;
       const message = action.payload?.data?.message;
 
-      if (status === 403) {
+      const endpointName = action.meta?.arg?.endpointName;
+
+      if (status === 403 && !SIGN_IN_ENDPOINTS.has(endpointName)) {
         toast.error(message || getMessages().forbidden, {
           id: `forbidden-error-${message || ""}`,
         });
 
         // A 403 may mean the role changed (e.g. HR demoted) since login: reload it so the
         // route guards and menus follow. getMe is skipped so a 403 from it cannot loop.
-        if (action.meta?.arg?.endpointName !== "getMe") {
+        if (endpointName !== "getMe") {
           store.dispatch(
             authApi.endpoints.getMe.initiate(undefined, {
               forceRefetch: true,

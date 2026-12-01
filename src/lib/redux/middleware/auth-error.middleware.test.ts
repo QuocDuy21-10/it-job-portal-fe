@@ -46,6 +46,21 @@ describe("authErrorMiddleware", () => {
     jest.mocked(console.error).mockRestore();
   });
 
+  it.each(["login", "adminLogin", "googleLogin"])(
+    "leaves a 403 from %s to the sign-in page",
+    (endpointName) => {
+      run(
+        rejected(
+          { status: 403, data: { message: "wrong portal" } },
+          endpointName
+        )
+      );
+
+      expect(toast.error).not.toHaveBeenCalled();
+      expect(dispatch).not.toHaveBeenCalled();
+    }
+  );
+
   it("shows the English 403 message on an English page", () => {
     document.documentElement.lang = "en";
     const next = run(rejected({ status: 403 }));

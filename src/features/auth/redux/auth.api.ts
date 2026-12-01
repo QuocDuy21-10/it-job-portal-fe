@@ -23,6 +23,15 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: ["Auth"],
     }),
 
+    adminLogin: builder.mutation<ApiResponse<LoginResponse>, LoginFormData>({
+      query: (credentials: LoginFormData) => ({
+        url: "/auth/admin/login",
+        method: "POST",
+        data: credentials,
+      }),
+      invalidatesTags: ["Auth"],
+    }),
+
     getMe: builder.query<ApiResponse<AccountResponse>, void>({
       query: () => ({
         url: "/auth/me",
@@ -168,6 +177,7 @@ export const authApi = baseApi.injectEndpoints({
 
 export const {
   useLoginMutation,
+  useAdminLoginMutation,
   useGetMeQuery,
   useLazyGetMeQuery,
   useRegisterMutation,
