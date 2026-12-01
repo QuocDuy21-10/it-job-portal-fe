@@ -29,6 +29,7 @@ export const createCompanySchema = (t: Translate = identity) =>
       .max(200, t(`${ERROR}.address`)),
     website: z
       .string()
+      .max(100, t(`${ERROR}.website`))
       .url(t(`${ERROR}.website`))
       .or(z.literal("")),
     numberOfEmployees: z

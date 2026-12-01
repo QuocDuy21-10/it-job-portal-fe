@@ -33,7 +33,7 @@ export const JobSchema = z.object({
   locationCode: z
     .string("Mã địa điểm phải là chuỗi")
     .min(1, "Địa điểm không được để trống"),
-  salary: z.number("Lương phải là số").min(0),
+  salary: z.number("Lương phải là số").positive(),
   quantity: z.number("Số lượng phải là số").min(1),
   formOfWork: z.enum([
     "Full-time",

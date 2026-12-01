@@ -1569,7 +1569,7 @@ export const vi = {
           location: "Chọn địa điểm",
           level: "Chọn cấp bậc",
           workType: "Chọn hình thức làm việc",
-          salary: "Nhập mức lương từ 0, VD: 18000000",
+          salary: "Nhập mức lương lớn hơn 0, VD: 18000000",
           quantity: "Nhập số lượng từ 1",
           startDate: "Chọn ngày bắt đầu",
           endDate: "Chọn ngày kết thúc",

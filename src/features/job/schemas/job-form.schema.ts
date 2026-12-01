@@ -30,7 +30,7 @@ const jobBaseSchema = (t: Translate) => {
       logo: z.string().nullable(),
     }),
     locationCode: z.string().min(1, t(`${ERROR}.location`)),
-    salary: z.number(t(`${ERROR}.salary`)).min(0, t(`${ERROR}.salary`)),
+    salary: z.number(t(`${ERROR}.salary`)).positive(t(`${ERROR}.salary`)),
     quantity: z.number(t(`${ERROR}.quantity`)).min(1, t(`${ERROR}.quantity`)),
     formOfWork: z.enum(
       [
