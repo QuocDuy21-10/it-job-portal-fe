@@ -12,6 +12,9 @@ import {
   AppSidebar,
   type SidebarNavItem,
 } from "@/components/shared/app-sidebar";
+import { useAppSelector } from "@/lib/redux/hooks";
+import { selectUserRole } from "@/features/auth/redux/auth.slice";
+import { getDefaultRoute } from "@/shared/constants/roles";
 
 interface AdminSidebarProps {
   isExpanded: boolean;
@@ -33,6 +36,7 @@ export function AdminSidebar({
   const pathname = usePathname();
   const { t } = useI18n();
   const filteredNavigation = useFilteredNavigation(ADMIN_NAVIGATION);
+  const homeHref = getDefaultRoute(useAppSelector(selectUserRole));
 
   const items: SidebarNavItem[] = useMemo(
     () =>
@@ -84,7 +88,7 @@ export function AdminSidebar({
       items={items}
       isExpanded={isExpanded}
       onToggle={onToggle}
-      brandHref="/"
+      brandHref={homeHref}
       brandSubtitle={t("adminShell.panelTitle")}
       footer={footer}
       topOffsetClassName="top-0"
