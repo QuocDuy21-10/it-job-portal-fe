@@ -14,7 +14,15 @@ jest.mock("@/hooks/use-i18n", () => ({
 
 const flush = () => act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 
-function Harness({ isDirty = false, isBusy = false }) {
+function Harness({
+  isDirty = false,
+  isBusy = false,
+  size,
+}: {
+  isDirty?: boolean;
+  isBusy?: boolean;
+  size?: "md" | "lg";
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -26,6 +34,7 @@ function Harness({ isDirty = false, isBusy = false }) {
         title="Edit user"
         isDirty={isDirty}
         isBusy={isBusy}
+        size={size}
         footer={<AdminDrawerFormFooter formId="f" submitLabel="Save" />}
       >
         <form id="f">
@@ -48,6 +57,14 @@ const openDrawer = async (props = {}) => {
 const escape = () => fireEvent.keyDown(document, { key: "Escape" });
 
 describe("AdminDrawer", () => {
+  it.each([
+    ["md", "md:max-w-[640px]"],
+    ["lg", "md:max-w-[960px]"],
+  ] as const)("size %s uses %s", async (size, cls) => {
+    await openDrawer({ size });
+    expect(screen.getByRole("dialog")).toHaveClass(cls);
+  });
+
   it("focuses the first field and returns focus to the opener", async () => {
     const opener = await openDrawer();
     expect(screen.getByLabelText("name")).toHaveFocus();

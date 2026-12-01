@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 
-const SIZE = { md: "md:max-w-[480px]", lg: "md:max-w-[720px]" };
+const SIZE = { md: "md:max-w-[640px]", lg: "md:max-w-[960px]" };
 
 const FIRST_FIELD =
   'input:not([disabled]):not([type="hidden"]):not([type="file"]), textarea:not([disabled]), button[role="combobox"]:not([disabled])';
