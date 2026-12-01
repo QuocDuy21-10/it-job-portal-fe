@@ -4,7 +4,8 @@ import { LogOut, Menu, User, KeyRound } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/lib/redux/hooks";
-import { selectUser } from "@/features/auth/redux/auth.slice";
+import { selectUser, selectUserRole } from "@/features/auth/redux/auth.slice";
+import { getDefaultRoute } from "@/shared/constants/roles";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { NotificationBell } from "@/components/notification/notification-bell";
 import { useI18n } from "@/hooks/use-i18n";
 import { Link } from "@/i18n/navigation";
+import { toAppHref } from "@/i18n/hrefs";
 import type { ReactNode } from "react";
 
 interface AdminHeaderProps {
@@ -37,6 +39,7 @@ export function AdminHeader({
   assistantTrigger,
 }: AdminHeaderProps) {
   const user = useAppSelector(selectUser);
+  const homeHref = getDefaultRoute(useAppSelector(selectUserRole));
   const { t } = useI18n();
 
   return (
@@ -63,7 +66,10 @@ export function AdminHeader({
             <Menu className="h-5 w-5" />
           </Button>
 
-          <Link href="/" className="flex items-center lg:hidden">
+          <Link
+            href={toAppHref(homeHref)}
+            className="flex items-center lg:hidden"
+          >
             <Image
               src="/images/logo.png"
               alt="DevLink"
