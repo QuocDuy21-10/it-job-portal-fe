@@ -6,6 +6,7 @@ A job portal web application. Job seekers can search and apply for jobs, build C
 
 - **Framework**: Next.js 15 (App Router, Turbopack), React 18, TypeScript 5
 - **Styling**: Tailwind CSS 3, Radix UI (via shadcn/ui), Lucide icons
+- **Tooltips**: only `AppTooltip` from `@/components/ui/tooltip` (Radix). No native `title=`, no direct `@radix-ui/react-tooltip`, no extra `TooltipProvider` (one lives in `[locale]/layout.tsx`); ESLint enforces it. Coachmarks/popovers with buttons are not tooltips.
 - **State**: Redux Toolkit + RTK Query, Redux Persist (auth hydration)
 - **Forms**: React Hook Form + Zod validation
 - **HTTP**: Axios with interceptors (auto token refresh on 401, single-flight in `src/lib/auth/session.ts`)
