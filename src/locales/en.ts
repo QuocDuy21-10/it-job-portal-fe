@@ -1556,7 +1556,7 @@ export const en = {
           location: "Choose a location",
           level: "Choose a level",
           workType: "Choose a work type",
-          salary: "Enter a salary of 0 or more, e.g. 18000000",
+          salary: "Enter a salary greater than 0, e.g. 18000000",
           quantity: "Enter at least 1 opening",
           startDate: "Choose a start date",
           endDate: "Choose an end date",

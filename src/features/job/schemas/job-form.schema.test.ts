@@ -5,7 +5,7 @@ const valid = {
   skills: ["react"],
   company: { _id: "507f1f77bcf86cd799439021", name: "Acme", logo: null },
   locationCode: "ha-noi",
-  salary: 0,
+  salary: 1,
   quantity: 1,
   formOfWork: "Full-time",
   level: "Junior",
@@ -19,8 +19,15 @@ const errors = (override: object) =>
     .safeParse({ ...valid, ...override })
     .error?.issues.map((issue) => `${issue.path.join(".")}:${issue.message}`);
 
-it("accepts a valid job with salary 0", () => {
+it("accepts a valid job", () => {
   expect(errors({})).toBeUndefined();
+});
+
+// The API refuses a salary that is not positive.
+it.each([[0], [-1]])("refuses salary %s", (salary) => {
+  expect(errors({ salary })).toEqual([
+    "salary:adminPages.jobs.form.errors.salary",
+  ]);
 });
 
 it.each([["2026-11-15"], ["2026-11-14"]])("rejects end date %s", (endDate) => {

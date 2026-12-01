@@ -257,7 +257,7 @@ export function JobForm({
                         {...field}
                         type="number"
                         inputMode="numeric"
-                        min={name === "salary" ? 0 : 1}
+                        min={1}
                         className="tabular-nums"
                         value={field.value ?? ""}
                         onChange={(event) =>
