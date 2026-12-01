@@ -34,7 +34,7 @@ jest.mock("@/lib/auth/session", () => ({
 }));
 
 jest.mock("@/shared/constants/constant", () => ({
-  API_BASE_URL_IMAGE: "http://api.test",
+  API_ORIGIN: "http://api.test",
 }));
 
 function Status() {

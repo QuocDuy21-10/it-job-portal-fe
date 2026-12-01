@@ -30,7 +30,7 @@ import {
   formatDateTime,
   formatVndCurrency,
 } from "@/lib/utils/locale-formatters";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 import { format } from "date-fns";
 import { ApprovalStatusBadge } from "./approval-status-badge";
 
@@ -289,7 +289,7 @@ export function JobApprovalDrawer({
             <Avatar className="h-10 w-10 rounded-md border border-border bg-card">
               {job.company.logo && (
                 <AvatarImage
-                  src={`${API_BASE_URL_IMAGE}/images/company/${job.company.logo}`}
+                  src={mediaUrl("company", job.company.logo)}
                   alt={job.company.name}
                   className="object-contain"
                 />

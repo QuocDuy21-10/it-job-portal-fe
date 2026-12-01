@@ -4,7 +4,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { buildSecurityHeaders } from "./src/lib/security/headers";
 import { env } from "./src/shared/config/env";
 
-const apiUrl = new URL(env.API_URL);
+// The API entry stays while legacy avatar URLs point at the API's /images.
+const imagePatterns = [...new Set([env.API_URL, env.MEDIA_URL])].map(
+  (value) => {
+    const url = new URL(value);
+    return {
+      protocol:
+        url.protocol === "https:" ? ("https" as const) : ("http" as const),
+      hostname: url.hostname,
+      port: url.port,
+      pathname: "/images/**",
+    };
+  }
+);
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -18,12 +30,7 @@ const nextConfig: NextConfig = {
     // AVIF first (smaller), WebP fallback; the default is WebP only.
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      {
-        protocol: apiUrl.protocol === "https:" ? "https" : "http",
-        hostname: apiUrl.hostname,
-        port: apiUrl.port,
-        pathname: "/images/**",
-      },
+      ...imagePatterns,
       {
         protocol: "https",
         hostname: "lh3.googleusercontent.com",

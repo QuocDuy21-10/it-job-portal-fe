@@ -7,6 +7,7 @@ import {
   UpsertCVProfileRequest,
   CVProfile,
 } from "@/features/cv-builder/schemas/cv-profile.schema";
+import { useFileOperations } from "@/hooks/use-file";
 
 interface UseCV {
   isLoading: boolean;
@@ -40,8 +41,11 @@ export const useCV = (): UseCV => {
   const [upsertCVMutation, { isLoading: isUpserting }] =
     useUpsertCVProfileMutation();
 
+  const { uploadImage, isUploading } = useFileOperations();
+
   const cvData = cvProfileData?.data || null;
-  const isLoading = isLoadingQuery || isFetchingQuery || isUpserting;
+  const isLoading =
+    isLoadingQuery || isFetchingQuery || isUploading || isUpserting;
 
   /**
    * Fetch current user's CV Profile
@@ -79,10 +83,17 @@ export const useCV = (): UseCV => {
       setError(null);
 
       try {
-        const result = await upsertCVMutation({
-          data,
-          avatar: avatarFile,
-        }).unwrap();
+        // The form holds a data-URL preview; the CV stores the uploaded image's URL.
+        const payload = avatarFile
+          ? {
+              ...data,
+              personalInfo: {
+                ...data.personalInfo,
+                avatar: (await uploadImage(avatarFile, "avatar")).url,
+              },
+            }
+          : data;
+        const result = await upsertCVMutation({ data: payload }).unwrap();
 
         if (result.data) {
           return result.data;
@@ -96,7 +107,7 @@ export const useCV = (): UseCV => {
         return null;
       }
     },
-    [upsertCVMutation]
+    [upsertCVMutation, uploadImage]
   );
 
   const clearError = useCallback(() => {

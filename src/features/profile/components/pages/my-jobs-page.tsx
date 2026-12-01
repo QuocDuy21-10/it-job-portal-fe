@@ -28,7 +28,7 @@ import {
 } from "@/lib/utils/locale-formatters";
 import { LoadingState } from "../shared/loading-state";
 import { EmptyState } from "../shared/empty-state";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 
 type TabType = "applied" | "saved" | "viewed";
 
@@ -200,7 +200,7 @@ export default function MyJobsPage() {
                   };
 
               const logoUrl = jobData.logo
-                ? `${API_BASE_URL_IMAGE}/images/company/${jobData.logo}`
+                ? mediaUrl("company", jobData.logo)
                 : null;
 
               return (

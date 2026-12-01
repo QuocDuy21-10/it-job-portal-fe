@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/table";
 import { NoResults } from "@/components/admin/list/no-results";
 import { Resume } from "@/features/resume/schemas/resume.schema";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { API_ORIGIN } from "@/shared/constants/constant";
 import { Access } from "@/components/access";
 import { EAction } from "@/lib/casl/ability";
 import { useI18n } from "@/hooks/use-i18n";
@@ -221,7 +221,7 @@ function ResumeTableRow({
       </TableCell>
       <TableCell>
         <a
-          href={`${API_BASE_URL_IMAGE}/${resume.url}`}
+          href={`${API_ORIGIN}/${resume.url}`}
           target="_blank"
           rel="noreferrer"
           className="flex items-center gap-2 text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"

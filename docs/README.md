@@ -44,7 +44,7 @@ Tài liệu DevLink hỗ trợ song song 2 cách đọc:
 | --- | --- |
 | [Yêu cầu trước khi cài đặt](01-getting-started/prerequisites.md) | Node.js, backend, mạng |
 | [Cài đặt](01-getting-started/installation.md) | `npm ci` và kiểm tra |
-| [Biến môi trường](01-getting-started/environment-variables.md) | Các biến và giá trị viết cứng |
+| [Biến môi trường](01-getting-started/environment-variables.md) | Các biến và cách khai báo |
 | [Chạy cục bộ](01-getting-started/run-locally.md) | Chạy dev, địa chỉ cần mở |
 | [Các lệnh có sẵn](01-getting-started/available-commands.md) | Lệnh npm và lưu ý |
 | [Khắc phục sự cố](01-getting-started/troubleshooting.md) | Các lỗi đã gặp thật |

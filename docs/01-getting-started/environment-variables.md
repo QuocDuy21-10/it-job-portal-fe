@@ -1,6 +1,6 @@
 # Biến môi trường
 
-DevLink Frontend đọc năm biến môi trường, trong đó chỉ `NEXT_PUBLIC_GOOGLE_CLIENT_ID` thực sự cần để trang đăng nhập hoạt động. Địa chỉ backend **không** nằm trong biến môi trường mà được viết cứng trong code. Dự án chưa có file `.env.example`, nên trang này là danh sách biến duy nhất; nó được lập từ các chỗ gọi `process.env` trong `src/`, không đọc file `.env` nào.
+Giá trị được kiểm tra tại [`src/shared/config/env.ts`](../../src/shared/config/env.ts) khi build; giá trị sai làm build lỗi. Mẫu khai báo nằm ở [`.env.example`](../../.env.example). Trang này không đọc file `.env` nào.
 
 ## Danh sách biến
 
@@ -8,8 +8,10 @@ DevLink Frontend đọc năm biến môi trường, trong đó chỉ `NEXT_PUBLI
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Trang đăng nhập và nút đăng nhập Google | `google-oauth-provider.tsx` | Xem bên dưới |
 | `NEXT_PUBLIC_SITE_URL` | Địa chỉ gốc của site trong canonical, sitemap, robots, Open Graph | `shared/constants/seo.ts` | Dùng `http://localhost:3000` |
-| `NEXT_PUBLIC_API_URL` | Mở rộng danh sách máy chủ ảnh được phép của proxy ảnh PDF | `api/proxy-image/route.ts`, `features/cv-builder/lib/pdf/image-helpers.ts` | Chỉ `localhost:8081` được phép |
+| `NEXT_PUBLIC_API_URL` | Địa chỉ backend (API, socket, link CV, proxy ảnh PDF) | `shared/config/env.ts`, `middleware.ts` | Dev dùng `http://localhost:8081`; build production lỗi |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Nút liên hệ ở trang `/nha-tuyen-dung` và footer | `shared/config/env.ts` | Ẩn các nút và liên kết email; giá trị không phải email làm build lỗi |
+| `NEXT_PUBLIC_MEDIA_URL` | Địa chỉ công khai của bucket ảnh trên Cloudflare R2 | `shared/config/env.ts`, `lib/utils/media-url.ts`, `middleware.ts`, `next.config.ts` | Dùng `NEXT_PUBLIC_API_URL` (ảnh lấy từ `/images` của backend) |
+| `NEXT_PUBLIC_UPLOAD_ORIGIN` | Nơi trình duyệt tải ảnh lên bằng presigned URL | `shared/config/env.ts`, `features/file/lib/put-to-storage.ts`, `middleware.ts` | Build production lỗi; môi trường dev thì CSP chặn việc tải ảnh lên R2 |
 | `NODE_ENV` | Do Next.js tự đặt | `app/error.tsx` | Khi là `development`, trang lỗi hiện thêm chi tiết lỗi |
 
 Các biến có tiền tố `NEXT_PUBLIC_` được Next.js nhúng vào mã khi **build**, nên đổi giá trị cần chạy lại `npm run build` (hoặc khởi động lại `npm run dev`).
@@ -41,25 +43,14 @@ Khi đặt biến này (thử với một giá trị giả có dạng `xxx.apps.
 
 ### `NEXT_PUBLIC_API_URL`
 
-**Không** dùng làm địa chỉ gọi API. Nó chỉ thêm một máy chủ vào danh sách cho phép của luồng ảnh PDF, và hai nơi đọc nó xử lý giá trị hơi khác nhau (đọc từ code, chưa chạy thử):
+Chỉ là origin của backend, ví dụ `https://api.example.com`. API nằm ở `<origin>/api/v1`; ảnh đại diện cũ vẫn có thể trỏ tới `<origin>/images`.
 
-| Nơi | Cách xử lý |
-| --- | --- |
-| `features/cv-builder/lib/pdf/image-helpers.ts` | Lấy phần host bằng `new URL(...).host`, nên giá trị có đường dẫn như `/api/v1` vẫn dùng được |
-| `app/api/proxy-image/route.ts` | Chỉ bỏ `http(s)://` rồi so cả chuỗi còn lại với host của ảnh, nên giá trị có đường dẫn sẽ không bao giờ khớp |
+### `NEXT_PUBLIC_MEDIA_URL` và `NEXT_PUBLIC_UPLOAD_ORIGIN`
 
-Ví dụ trong `README.md` đặt `NEXT_PUBLIC_API_URL=http://localhost:8081/api/v1`. Vì `localhost:8081` luôn được cho phép sẵn nên giá trị này không gây khác biệt khi chạy cục bộ, nhưng với máy chủ thật nên đặt dạng chỉ có host, ví dụ `https://api.example.com`, thì proxy mới chấp nhận.
+Cả hai chỉ là origin (không có đường dẫn) và không phải bí mật. Khóa truy cập R2 chỉ nằm ở backend.
 
-## Những giá trị viết cứng, không đọc từ biến
-
-| Giá trị | Vị trí |
-| --- | --- |
-| `API_BASE_URL = "http://localhost:8081/api/v1"` | `src/shared/constants/constant.ts` |
-| `API_BASE_URL_IMAGE = "http://localhost:8081"` | `src/shared/constants/constant.ts` |
-| Máy chủ ảnh `localhost:8081` cho `next/image` | `next.config.ts` (`images.remotePatterns`) |
-| Máy chủ ảnh `localhost:8081` cho proxy ảnh | `src/app/api/proxy-image/route.ts` |
-
-Muốn trỏ frontend tới backend khác, hiện phải sửa các file trên. Đây là hiện trạng của code, chưa phải thiết kế mong muốn.
+- `NEXT_PUBLIC_MEDIA_URL`: domain công khai của bucket media, ví dụ `https://media.example.com`. Bucket cần CORS `GET` cho origin của frontend để xuất CV PDF lấy được ảnh đại diện.
+- `NEXT_PUBLIC_UPLOAD_ORIGIN`: `https://<bucket uploads>.<account id>.r2.cloudflarestorage.com`. Presigned URL đặt tên bucket ở subdomain, nên thiếu phần này thì việc tải ảnh bị chặn.
 
 ## Source code liên quan
 
@@ -68,5 +59,6 @@ Muốn trỏ frontend tới backend khác, hiện phải sửa các file trên. 
 - [`src/app/api/proxy-image/route.ts`](../../src/app/api/proxy-image/route.ts): danh sách máy chủ ảnh được phép
 - [`src/features/cv-builder/lib/pdf/image-helpers.ts`](../../src/features/cv-builder/lib/pdf/image-helpers.ts): đổi địa chỉ ảnh sang proxy
 - [`src/app/error.tsx`](../../src/app/error.tsx): dùng `NODE_ENV`
-- [`src/shared/constants/constant.ts`](../../src/shared/constants/constant.ts): địa chỉ backend viết cứng
-- [`next.config.ts`](../../next.config.ts): máy chủ ảnh cho `next/image`
+- [`src/shared/constants/constant.ts`](../../src/shared/constants/constant.ts): địa chỉ API dựng từ `NEXT_PUBLIC_API_URL`
+- [`next.config.ts`](../../next.config.ts): máy chủ ảnh cho `next/image`, lấy từ biến môi trường
+- [`src/lib/utils/media-url.ts`](../../src/lib/utils/media-url.ts): dựng URL ảnh

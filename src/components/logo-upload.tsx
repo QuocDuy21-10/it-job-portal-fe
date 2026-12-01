@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/use-i18n";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 
 interface LogoUploadProps {
   value?: string;
@@ -112,7 +112,7 @@ export function LogoUpload({
   // Get display URL for logo
   const getDisplayUrl = () => {
     if (preview) return preview;
-    if (value) return `${API_BASE_URL_IMAGE}/images/company/${value}`;
+    if (value) return mediaUrl("company", value);
     return null;
   };
 

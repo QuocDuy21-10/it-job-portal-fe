@@ -9,7 +9,7 @@ import React, {
 } from "react";
 import type { Socket } from "socket.io-client";
 import { useAppSelector } from "@/lib/redux/hooks";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { API_ORIGIN } from "@/shared/constants/constant";
 import {
   getAccessTokenAsync,
   hasSession,
@@ -48,7 +48,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
         socketRef.current = null;
       }
 
-      const socket = io(`${API_BASE_URL_IMAGE}/notifications`, {
+      const socket = io(`${API_ORIGIN}/notifications`, {
         // A function, so every (re)connect sends the current token, including one restored after reload.
         auth: (cb: (data: object) => void) => {
           void getAccessTokenAsync().then((token) => cb({ token }));

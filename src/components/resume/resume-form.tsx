@@ -24,7 +24,7 @@ import {
 } from "@/features/resume/schemas/resume.schema";
 import { useI18n } from "@/hooks/use-i18n";
 import { formatDateTime } from "@/lib/utils/locale-formatters";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { API_ORIGIN } from "@/shared/constants/constant";
 
 interface ResumeFormProps {
   formId: string;
@@ -72,7 +72,7 @@ export function ResumeForm({
           </dt>
           <dd>
             <a
-              href={`${API_BASE_URL_IMAGE}/${resume.url}`}
+              href={`${API_ORIGIN}/${resume.url}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

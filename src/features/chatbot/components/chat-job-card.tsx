@@ -13,7 +13,7 @@ import { isChatToolActionExpired } from "@/features/chatbot/lib/chat-message.uti
 import { IJob } from "@/shared/types/backend";
 import { IChatToolAction } from "@/shared/types/chat";
 import { BriefcaseIcon, MapPinIcon } from "@heroicons/react/24/outline";
-import { API_BASE_URL_IMAGE } from "@/shared/constants/constant";
+import { mediaUrl } from "@/lib/utils/media-url";
 
 interface JobCardProps {
   job: IJob;
@@ -94,7 +94,7 @@ const JobCard = ({
       <div className="flex gap-3 items-start mb-2">
         {job.company?.logo ? (
           <Image
-            src={`${API_BASE_URL_IMAGE}/images/company/${job.company.logo}`}
+            src={mediaUrl("company", job.company.logo)}
             alt={job.company.name || "Company logo"}
             width={40}
             height={40}

@@ -79,7 +79,11 @@ describe("BannerDrawer", () => {
     );
     chooseDesktop();
     await waitFor(() =>
-      expect(mockUpload).toHaveBeenCalledWith(expect.any(File), "banner")
+      expect(mockUpload).toHaveBeenCalledWith(
+        expect.any(File),
+        "banner",
+        undefined
+      )
     );
     save();
 
