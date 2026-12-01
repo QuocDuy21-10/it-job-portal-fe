@@ -658,6 +658,7 @@ export const vi = {
         },
       },
       forgotPassword: "Quên mật khẩu?",
+      adminPortalLink: "Đến trang đăng nhập quản trị",
       actions: {
         submit: "Đăng nhập",
         submitting: "Đang đăng nhập...",

@@ -652,6 +652,7 @@ export const en = {
         },
       },
       forgotPassword: "Forgot password?",
+      adminPortalLink: "Go to the admin sign-in page",
       actions: {
         submit: "Sign in",
         submitting: "Signing in...",

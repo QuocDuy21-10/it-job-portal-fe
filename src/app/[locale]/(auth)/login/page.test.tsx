@@ -113,4 +113,41 @@ describe("LoginPage redirect after sign-in", () => {
 
     expect(mockPush).toHaveBeenCalledWith("/vi/admin");
   });
+
+  it("points an admin account to the admin sign-in page on 403", async () => {
+    mockLogin.mockReturnValue({
+      unwrap: () =>
+        Promise.reject({
+          status: 403,
+          data: {
+            message:
+              "Tài khoản quản trị vui lòng đăng nhập tại trang quản trị.",
+          },
+        }),
+    });
+    render(<LoginPage />);
+    fireEvent.change(
+      screen.getByLabelText("authModal.login.fields.email.label"),
+      {
+        target: { value: "admin@example.com" },
+      }
+    );
+    fireEvent.change(
+      screen.getByPlaceholderText(
+        "authModal.login.fields.password.placeholder"
+      ),
+      { target: { value: "secret" } }
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "authModal.login.actions.submit" })
+    );
+
+    expect(
+      await screen.findByRole("link", {
+        name: "authModal.login.adminPortalLink",
+      })
+    ).toHaveAttribute("href", "/admin/login");
+    expect(jest.requireMock("sonner").toast.error).not.toHaveBeenCalled();
+    expect(mockPush).not.toHaveBeenCalled();
+  });
 });
