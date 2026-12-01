@@ -10,11 +10,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 import { formatLocaleDate } from "@/lib/utils/locale-formatters";
@@ -113,13 +109,10 @@ export function BannerListItem({
 
       <div className="flex flex-wrap items-center gap-1">
         {showDisabled ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              {/* A disabled button gets no pointer events, so the span carries the tooltip. */}
-              <span tabIndex={0}>{toggle}</span>
-            </TooltipTrigger>
-            <TooltipContent>{text("capReached")}</TooltipContent>
-          </Tooltip>
+          <AppTooltip content={text("capReached")}>
+            {/* A disabled button gets no pointer events, so the span carries the tooltip. */}
+            <span tabIndex={0}>{toggle}</span>
+          </AppTooltip>
         ) : (
           toggle
         )}

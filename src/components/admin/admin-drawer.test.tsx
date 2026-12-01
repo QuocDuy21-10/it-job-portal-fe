@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { useState } from "react";
 import { AdminDrawer, AdminDrawerFormFooter } from "./admin-drawer";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 jest.mock("@/hooks/use-i18n", () => ({
   useI18n: () => ({ t: (key: string) => key }),
@@ -46,7 +47,7 @@ function Harness({
 }
 
 const openDrawer = async (props = {}) => {
-  render(<Harness {...props} />);
+  render(<Harness {...props} />, { wrapper: TooltipProvider });
   const opener = screen.getByText("opener");
   opener.focus();
   fireEvent.click(opener);
@@ -71,6 +72,14 @@ describe("AdminDrawer", () => {
     escape();
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(opener).toHaveFocus());
+  });
+
+  it("shows the close tooltip on focus", async () => {
+    await openDrawer();
+    fireEvent.focus(screen.getByRole("button", { name: "common.close" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "common.close"
+    );
   });
 
   it("closes a clean drawer from Cancel", async () => {

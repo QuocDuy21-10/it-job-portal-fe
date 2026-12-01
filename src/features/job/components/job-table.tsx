@@ -10,12 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import {
   Table,
   TableBody,
@@ -74,72 +69,70 @@ export function JobTable({
 
   return (
     <Access action={EAction.READ} subject="Job">
-      <TooltipProvider>
-        <div>
-          <Table>
-            <TableHeader>
+      <div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-[50px]">
+                <Checkbox
+                  checked={isIndeterminate ? "indeterminate" : isAllSelected}
+                  onCheckedChange={onToggleAll}
+                  aria-label={t("adminPages.shared.selectAll")}
+                />
+              </TableHead>
+              <TableHead className="w-[80px]">
+                {t("adminPages.shared.number")}
+              </TableHead>
+              <TableHead>{t("adminPages.jobs.table.name")}</TableHead>
+              <TableHead>{t("adminPages.jobs.table.location")}</TableHead>
+              <TableHead>{t("adminPages.jobs.table.salary")}</TableHead>
+              <TableHead>{t("adminPages.jobs.table.level")}</TableHead>
+              <TableHead>{t("adminPages.jobs.table.isActive")}</TableHead>
+              <TableHead>{t("adminPages.jobs.table.approval")}</TableHead>
+              <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
+              <TableHead className="text-right">
+                {t("adminPages.shared.actions")}
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {jobs.length === 0 ? (
               <TableRow>
-                <TableHead className="w-[50px]">
-                  <Checkbox
-                    checked={isIndeterminate ? "indeterminate" : isAllSelected}
-                    onCheckedChange={onToggleAll}
-                    aria-label={t("adminPages.shared.selectAll")}
-                  />
-                </TableHead>
-                <TableHead className="w-[80px]">
-                  {t("adminPages.shared.number")}
-                </TableHead>
-                <TableHead>{t("adminPages.jobs.table.name")}</TableHead>
-                <TableHead>{t("adminPages.jobs.table.location")}</TableHead>
-                <TableHead>{t("adminPages.jobs.table.salary")}</TableHead>
-                <TableHead>{t("adminPages.jobs.table.level")}</TableHead>
-                <TableHead>{t("adminPages.jobs.table.isActive")}</TableHead>
-                <TableHead>{t("adminPages.jobs.table.approval")}</TableHead>
-                <TableHead>{t("adminPages.shared.createdAt")}</TableHead>
-                <TableHead className="text-right">
-                  {t("adminPages.shared.actions")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {jobs.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={10} className="py-12">
-                    {onClearFilters ? (
-                      <NoResults onClear={onClearFilters} />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-3 text-gray-500">
-                        <Briefcase className="h-12 w-12 text-gray-300" />
-                        <div className="text-center">
-                          <p className="font-medium text-gray-900 dark:text-gray-100">
-                            {t("adminPages.jobs.table.emptyTitle")}
-                          </p>
-                          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                            {t("adminPages.jobs.table.emptyDescription")}
-                          </p>
-                        </div>
+                <TableCell colSpan={10} className="py-12">
+                  {onClearFilters ? (
+                    <NoResults onClear={onClearFilters} />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-3 text-gray-500">
+                      <Briefcase className="h-12 w-12 text-gray-300" />
+                      <div className="text-center">
+                        <p className="font-medium text-gray-900 dark:text-gray-100">
+                          {t("adminPages.jobs.table.emptyTitle")}
+                        </p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                          {t("adminPages.jobs.table.emptyDescription")}
+                        </p>
                       </div>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ) : (
-                jobs.map((job, index) => (
-                  <JobTableRow
-                    key={job._id}
-                    job={job}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                    onApprove={onApprove}
-                    orderNumber={(currentPage - 1) * pageSize + index + 1}
-                    isSelected={selectedIds.has(job._id)}
-                    onToggleSelect={onToggleSelect}
-                  />
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </TooltipProvider>
+                    </div>
+                  )}
+                </TableCell>
+              </TableRow>
+            ) : (
+              jobs.map((job, index) => (
+                <JobTableRow
+                  key={job._id}
+                  job={job}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  onApprove={onApprove}
+                  orderNumber={(currentPage - 1) * pageSize + index + 1}
+                  isSelected={selectedIds.has(job._id)}
+                  onToggleSelect={onToggleSelect}
+                />
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </Access>
   );
 }
@@ -266,18 +259,11 @@ function JobTableRow({
         )}
       </TableCell>
       <TableCell>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div className="flex items-center gap-2">
-              <ApprovalStatusBadge status={job.approvalStatus} />
-            </div>
-          </TooltipTrigger>
-          {job.approvalNote && (
-            <TooltipContent className="max-w-xs">
-              <p className="text-xs">{job.approvalNote}</p>
-            </TooltipContent>
-          )}
-        </Tooltip>
+        <AppTooltip content={job.approvalNote || undefined}>
+          <div className="flex items-center gap-2">
+            <ApprovalStatusBadge status={job.approvalStatus} />
+          </div>
+        </AppTooltip>
       </TableCell>
       <TableCell>
         <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
@@ -290,58 +276,47 @@ function JobTableRow({
       <TableCell className="text-right">
         <div className="flex justify-end gap-1">
           <Access action={EAction.APPROVE} subject="Job" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onApprove(job)}
-                  className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
-                  aria-label={t("adminPages.shared.approveOrReject")}
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{t("adminPages.shared.approveOrReject")}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip content={t("adminPages.shared.approveOrReject")}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onApprove(job)}
+                className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
+                aria-label={t("adminPages.shared.approveOrReject")}
+              >
+                <ShieldCheck className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
           <Access action={EAction.UPDATE} subject="Job" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onEdit(job)}
-                  className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
-                  aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.job")}`}
-                >
-                  <Pencil className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.edit")} ${t("adminPages.resources.job")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.edit")} ${t("adminPages.resources.job")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onEdit(job)}
+                className="h-8 w-8 p-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400"
+                aria-label={`${t("adminPages.shared.edit")} ${t("adminPages.resources.job")}`}
+              >
+                <Pencil className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
           <Access action={EAction.DELETE} subject="Job" hideChildren>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onDelete(job._id)}
-                  className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
-                  aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.job")}`}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{`${t("adminPages.shared.delete")} ${t("adminPages.resources.job")}`}</p>
-              </TooltipContent>
-            </Tooltip>
+            <AppTooltip
+              content={`${t("adminPages.shared.delete")} ${t("adminPages.resources.job")}`}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onDelete(job._id)}
+                className="h-8 w-8 p-0 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400"
+                aria-label={`${t("adminPages.shared.delete")} ${t("adminPages.resources.job")}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AppTooltip>
           </Access>
         </div>
       </TableCell>
