@@ -2347,6 +2347,14 @@ export const vi = {
       passwordPlaceholder: "Nhập mật khẩu của bạn",
     },
   },
+  adminLogin: {
+    metaTitle: "Đăng nhập quản trị | DevLink",
+    subtitle: "Quản trị",
+    title: "Đăng nhập quản trị",
+    description: "Dành cho tài khoản SUPER ADMIN và HR.",
+    candidatePrompt: "Bạn là ứng viên?",
+    candidateLink: "Đăng nhập tại đây",
+  },
   authLayout: {
     loaderText: "Đang kiểm tra...",
     defaultTitle: "Chào mừng đến với DevLink",

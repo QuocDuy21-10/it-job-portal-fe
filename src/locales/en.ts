@@ -2339,6 +2339,14 @@ export const en = {
       passwordPlaceholder: "Enter your password",
     },
   },
+  adminLogin: {
+    metaTitle: "Admin sign in | DevLink",
+    subtitle: "Admin",
+    title: "Admin sign in",
+    description: "For SUPER ADMIN and HR accounts.",
+    candidatePrompt: "Looking for a job?",
+    candidateLink: "Sign in here",
+  },
   authLayout: {
     loaderText: "Checking access...",
     defaultTitle: "Welcome to DevLink",
