@@ -34,7 +34,16 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
     }
 
     if (!isAuthenticated) {
-      router.replace(getPathname({ locale, href: "/login" }));
+      router.replace(
+        getPathname({
+          locale,
+          // window.location keeps the locale prefix, so the user returns to the same language.
+          href: {
+            pathname: "/admin/login",
+            query: { returnUrl: window.location.pathname },
+          },
+        })
+      );
       return;
     }
 

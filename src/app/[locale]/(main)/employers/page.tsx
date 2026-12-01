@@ -64,7 +64,7 @@ function EmployerActions({ t }: { t: (key: string) => string }) {
         </Button>
       )}
       <Button asChild size="lg" variant="outline">
-        <Link href="/login">{t("hrLogin")}</Link>
+        <Link href="/admin/login">{t("hrLogin")}</Link>
       </Button>
     </div>
   );

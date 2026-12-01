@@ -50,7 +50,16 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
     if (!isMounted) return;
     if (!isLoading) {
       if (!isAuthenticated) {
-        router.push(getPathname({ locale, href: "/login" }));
+        router.push(
+          getPathname({
+            locale,
+            // window.location keeps the locale prefix, so the user returns to the same language.
+            href: {
+              pathname: "/admin/login",
+              query: { returnUrl: window.location.pathname },
+            },
+          })
+        );
       } else if (isAuthenticated && !isAdmin) {
         router.push(getPathname({ locale, href: "/" }));
       } else if (!canOpenPage) {

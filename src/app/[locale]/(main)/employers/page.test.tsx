@@ -58,7 +58,7 @@ describe("EmployersPage", () => {
     ).toHaveAttribute("href", "mailto:hr@devlink.vn");
     expect(screen.getAllByRole("link", { name: "hrLogin" })[0]).toHaveAttribute(
       "href",
-      "/login"
+      "/admin/login"
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "title"

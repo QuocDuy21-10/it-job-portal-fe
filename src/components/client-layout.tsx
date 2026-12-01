@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { useI18n } from "@/hooks/use-i18n";
 import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { loginPathFor } from "@/shared/constants/login-routes";
 
 export function ClientLayout() {
   const router = useRouter();
@@ -45,7 +46,7 @@ export function ClientLayout() {
           getPathname({
             locale,
             href: {
-              pathname: "/login",
+              pathname: loginPathFor(pathname),
               query: { returnUrl },
             },
           })

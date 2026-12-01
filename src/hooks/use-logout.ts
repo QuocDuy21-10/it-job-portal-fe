@@ -2,11 +2,13 @@
 
 import { useLogoutMutation } from "@/features/auth/redux/auth.api";
 import { sessionEnded } from "@/features/auth/redux/auth.slice";
-import { useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useAppDispatch } from "@/lib/redux/hooks";
+import { loginPathFor } from "@/shared/constants/login-routes";
 
 export function useLogout() {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useAppDispatch();
   const [logoutMutation, { isLoading: isLoggingOut }] = useLogoutMutation();
 
@@ -18,7 +20,7 @@ export function useLogout() {
     } finally {
       // Always end the local session, even if the server call failed.
       dispatch(sessionEnded());
-      router.push("/login");
+      router.push(loginPathFor(pathname));
     }
   };
 
