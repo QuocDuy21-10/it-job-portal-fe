@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Trash2, Loader2, MapPin, Code } from "lucide-react";
 import { useSkillCatalog } from "@/hooks/use-skill-catalog";
 import { Subscriber } from "@/features/subscriber/schemas/subscriber.schema";
-import * as Tooltip from "@radix-ui/react-tooltip";
+import { AppTooltip } from "@/components/ui/tooltip";
 import { useI18n } from "@/hooks/use-i18n";
 import { formatLocaleDate } from "@/lib/utils/locale-formatters";
 import { getLocationLabel } from "@/shared/data/location-catalog";
@@ -100,30 +100,21 @@ export function SubscriptionList({
                     {t("emailSubscription.list.cardTitle")}
                   </h3>
                 </div>
-                <Tooltip.Provider>
-                  <Tooltip.Root>
-                    <Tooltip.Trigger asChild>
-                      <button
-                        type="button"
-                        className="p-2 hover:bg-destructive/10 rounded-full transition-colors group/delete"
-                        aria-label={t("emailSubscription.list.deleteAria")}
-                        onClick={() => handleDeleteClick(subscription._id)}
-                        disabled={isDeleting}
-                      >
-                        <Trash2 className="w-4 h-4 text-muted-foreground group-hover/delete:text-destructive transition-colors" />
-                      </button>
-                    </Tooltip.Trigger>
-                    <Tooltip.Portal>
-                      <Tooltip.Content
-                        className="bg-popover text-popover-foreground px-3 py-1.5 rounded-md text-xs shadow-lg border border-border"
-                        sideOffset={5}
-                      >
-                        {t("emailSubscription.list.deleteTooltip")}
-                        <Tooltip.Arrow className="fill-popover" />
-                      </Tooltip.Content>
-                    </Tooltip.Portal>
-                  </Tooltip.Root>
-                </Tooltip.Provider>
+                <AppTooltip
+                  content={t("emailSubscription.list.deleteTooltip")}
+                  variant="surface"
+                  sideOffset={5}
+                >
+                  <button
+                    type="button"
+                    className="p-2 hover:bg-destructive/10 rounded-full transition-colors group/delete"
+                    aria-label={t("emailSubscription.list.deleteAria")}
+                    onClick={() => handleDeleteClick(subscription._id)}
+                    disabled={isDeleting}
+                  >
+                    <Trash2 className="w-4 h-4 text-muted-foreground group-hover/delete:text-destructive transition-colors" />
+                  </button>
+                </AppTooltip>
               </div>
 
               {/* Skills */}
