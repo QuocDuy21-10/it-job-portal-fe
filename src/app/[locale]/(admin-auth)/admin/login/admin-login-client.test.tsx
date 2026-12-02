@@ -65,7 +65,30 @@ const resolveAs = (role: string) =>
 describe("AdminLoginClient", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    localStorage.clear();
     mockQuery = "";
+  });
+
+  it("remembers the sign-in URL for the way back after sign-out", async () => {
+    window.history.pushState({}, "", "/3f9c2a7b1d4e6f8a0b2c4d6e");
+    resolveAs("HR");
+    render(<AdminLoginClient />);
+    submit();
+    await waitFor(() => expect(mockPush).toHaveBeenCalled());
+    expect(localStorage.getItem("devlink.adminLoginPath")).toBe(
+      "/3f9c2a7b1d4e6f8a0b2c4d6e"
+    );
+  });
+
+  it("remembers nothing when the sign-in fails", async () => {
+    window.history.pushState({}, "", "/3f9c2a7b1d4e6f8a0b2c4d6e");
+    mockAdminLogin.mockReturnValue({
+      unwrap: () => Promise.reject({ status: 401, data: { message: "nope" } }),
+    });
+    render(<AdminLoginClient />);
+    submit();
+    await screen.findByRole("alert");
+    expect(localStorage.getItem("devlink.adminLoginPath")).toBeNull();
   });
 
   it("sends HR to its default admin route", async () => {

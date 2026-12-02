@@ -14,7 +14,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale });
-  return { title: t("adminLogin.metaTitle") };
+  return {
+    title: t("adminLogin.metaTitle"),
+    robots: { index: false, follow: false },
+  };
 }
 
 export default function AdminLoginPage() {
