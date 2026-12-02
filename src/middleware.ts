@@ -1,9 +1,14 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
-import { routing } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { buildCsp } from "@/lib/security/headers";
 import { DEV_API_URL } from "@/shared/config/env-defaults";
-import { isPrivatePath } from "@/shared/constants/private-routes";
+import { readAdminLoginPath } from "@/shared/config/admin-login-path";
+import { ADMIN_LOGIN_ROUTE } from "@/shared/constants/admin-login";
+import {
+  isPrivatePath,
+  stripLocalePrefix,
+} from "@/shared/constants/private-routes";
 
 const handleI18nRouting = createMiddleware(routing);
 
@@ -18,6 +23,33 @@ function permanent(response: NextResponse): NextResponse {
   return response.status === 307 && location
     ? NextResponse.redirect(location, 308)
     : response;
+}
+
+// Matches no route, so Next renders the normal 404 page with status 404.
+const NOT_FOUND_ROUTE = "/__not-found";
+
+/**
+ * Internal path for the admin sign-in: the secret path → the sign-in route, the sign-in route
+ * itself → the 404 route. Null for every other path, and always null when no secret is set
+ * (development keeps /admin/login).
+ */
+function adminLoginRewrite(pathname: string): string | null {
+  const secret = readAdminLoginPath();
+  if (!secret) return null;
+
+  const [, firstSegment = ""] = pathname.split("/");
+  const prefix = routing.locales.includes(firstSegment as AppLocale)
+    ? (firstSegment as AppLocale)
+    : undefined;
+  const locale = prefix ?? routing.defaultLocale;
+  const path = stripLocalePrefix(pathname);
+
+  // "/vi/<secret>" is not canonical: next-intl redirects it to "/<secret>" first.
+  if (path === secret && prefix !== routing.defaultLocale) {
+    return `/${locale}${ADMIN_LOGIN_ROUTE}`;
+  }
+  if (path === ADMIN_LOGIN_ROUTE) return `/${locale}${NOT_FOUND_ROUTE}`;
+  return null;
 }
 
 export default function middleware(request: NextRequest) {
@@ -36,6 +68,19 @@ export default function middleware(request: NextRequest) {
   // Set on request itself: next-intl copies request.headers into the request it forwards.
   request.headers.set("x-nonce", nonce);
   request.headers.set(CSP_HEADER, csp);
+
+  const adminRewrite = adminLoginRewrite(request.nextUrl.pathname);
+  if (adminRewrite) {
+    const url = request.nextUrl.clone();
+    url.pathname = adminRewrite;
+    // Rewritten here, not by next-intl: its routing would show or redirect to /admin/login.
+    const rewritten = NextResponse.rewrite(url, {
+      request: { headers: request.headers },
+    });
+    rewritten.headers.set(CSP_HEADER, csp);
+    rewritten.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return rewritten;
+  }
 
   const response = permanent(handleI18nRouting(request));
   response.headers.set(CSP_HEADER, csp);
