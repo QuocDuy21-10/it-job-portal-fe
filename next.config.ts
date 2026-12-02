@@ -3,6 +3,10 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 import createNextIntlPlugin from "next-intl/plugin";
 import { buildSecurityHeaders } from "./src/lib/security/headers";
 import { env } from "./src/shared/config/env";
+import { parseAdminLoginPath } from "./src/shared/config/admin-login-path";
+
+// Fails the build when the secret admin sign-in path is missing (production) or malformed.
+parseAdminLoginPath(process.env.ADMIN_LOGIN_PATH, process.env.NODE_ENV);
 
 // The API entry stays while legacy avatar URLs point at the API's /images.
 const imagePatterns = [...new Set([env.API_URL, env.MEDIA_URL])].map(
