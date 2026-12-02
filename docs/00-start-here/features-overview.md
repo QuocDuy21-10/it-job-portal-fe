@@ -51,6 +51,7 @@ Yêu cầu xóa tài khoản không xóa ngay: giao diện cho biết tài kho�
 
 | Tính năng | Ở đâu |
 | --- | --- |
+| Đăng nhập (dùng chung với quản trị viên) | `/admin/login` |
 | Bảng điều khiển thống kê riêng cho HR, kèm trợ lý chat | `/hr/dashboard` |
 | Quản lý tin tuyển dụng | `/admin/jobs` |
 | Xem và cập nhật thông tin công ty | `/admin/companies` |
@@ -66,6 +67,7 @@ HR không có mục quản lý người dùng. Chi tiết quyền ở [Vai trò 
 
 | Tính năng | Ở đâu |
 | --- | --- |
+| Đăng nhập | `/admin/login` |
 | Bảng thống kê toàn nền tảng | `/admin` |
 | Quản lý người dùng, khóa và mở khóa tài khoản | `/admin/users` |
 | Quản lý công ty | `/admin/companies` |

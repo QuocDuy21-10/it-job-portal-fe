@@ -21,7 +21,8 @@ A job portal web application. Job seekers can search and apply for jobs, build C
 src/
 ├── app/                        # Next.js App Router
 │   ├── [locale]/               # All pages live under the locale segment
-│   │   ├── (auth)/             # Login, register, password reset, email verification (guest-only)
+│   │   ├── (auth)/             # Candidate login, register, password reset, email verification (guest-only)
+│   │   ├── (admin-auth)/admin/login/  # Admin sign-in for SUPER ADMIN and HR (guest-only)
 │   │   ├── (main)/             # Public pages: home, jobs (incl. jobs/external/[id]), companies
 │   │   ├── (profile)/profile/  # Candidate profile and CV preview
 │   │   ├── (dashboard)/admin/  # Admin pages: users, jobs, companies, resumes, change-password, personal-info
@@ -46,7 +47,7 @@ src/
 └── locales/                    # Translation files (en.ts, vi.ts)
 ```
 
-**Route protection**: `AdminRoute` (SUPER ADMIN or HR) guards `(dashboard)` and also sends a role away from an admin page whose `ADMIN_NAVIGATION` subject it cannot read (HR on `/admin/users` → `/admin` → `/hr/dashboard`); a 403 from any API refetches `/auth/me` so a changed role reaches the guards, `HrRoute` (HR only) guards `(hr-dashboard)`, and `(auth)/layout.tsx` redirects signed-in users. `(profile)/profile/profile-layout-client.tsx` sends guests to `/login?returnUrl=…`. These guards only steer the UI; the backend enforces access.  
+**Route protection**: `AdminRoute` (SUPER ADMIN or HR) guards `(dashboard)` and also sends a role away from an admin page whose `ADMIN_NAVIGATION` subject it cannot read (HR on `/admin/users` → `/admin` → `/hr/dashboard`); a 403 from any API refetches `/auth/me` so a changed role reaches the guards, `HrRoute` (HR only) guards `(hr-dashboard)`, and `(auth)/layout.tsx` (re-used by `(admin-auth)`) redirects signed-in users. `AdminRoute` and `HrRoute` send guests to `/admin/login?returnUrl=…`; that page signs in SUPER ADMIN and HR through `POST /auth/admin/login` (enforced by the backend) and `/login` is for candidates. `loginPathFor` (`src/shared/constants/login-routes.ts`) picks between them for logout and session expiry. `(profile)/profile/profile-layout-client.tsx` sends guests to `/login?returnUrl=…`. These guards only steer the UI; the backend enforces access.  
 **Path alias**: `@/*` → `src/*`
 
 ## Common Commands

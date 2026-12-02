@@ -16,6 +16,7 @@ import { useAbility } from "@/lib/casl/casl-provider";
 import { EAction, type AppAbility } from "@/lib/casl/ability";
 import { ADMIN_NAVIGATION } from "@/shared/config/admin-navigation";
 import { useI18n } from "@/hooks/use-i18n";
+import { useAdminLoginHref } from "@/hooks/use-admin-login-href";
 
 /** False when the admin page at `pathname` needs a subject the role cannot read (e.g. HR on /admin/users). */
 export function canOpenAdminPath(
@@ -41,6 +42,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const canOpenPage = canOpenAdminPath(pathname, ability);
   const [isMounted, setIsMounted] = useState(false);
+  const adminLoginHref = useAdminLoginHref(isAuthenticated);
 
   useEffect(() => {
     setIsMounted(true);
@@ -50,7 +52,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
     if (!isMounted) return;
     if (!isLoading) {
       if (!isAuthenticated) {
-        router.push(getPathname({ locale, href: "/login" }));
+        router.push(adminLoginHref());
       } else if (isAuthenticated && !isAdmin) {
         router.push(getPathname({ locale, href: "/" }));
       } else if (!canOpenPage) {
@@ -59,6 +61,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
       }
     }
   }, [
+    adminLoginHref,
     isMounted,
     isAuthenticated,
     isLoading,

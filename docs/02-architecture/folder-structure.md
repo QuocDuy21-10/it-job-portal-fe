@@ -9,6 +9,7 @@ src/
 ├── app/
 │   ├── [locale]/               # Mọi trang, có tiền tố ngôn ngữ
 │   │   ├── (auth)/             # Đăng nhập, đăng ký, quên và đặt lại mật khẩu, xác minh email
+│   │   ├── (admin-auth)/       # Đăng nhập quản trị (/admin/login)
 │   │   ├── (main)/             # Trang công khai: trang chủ, việc làm, công ty
 │   │   ├── (profile)/profile/  # Hồ sơ ứng viên, xem trước CV
 │   │   ├── (dashboard)/admin/  # Trang quản trị

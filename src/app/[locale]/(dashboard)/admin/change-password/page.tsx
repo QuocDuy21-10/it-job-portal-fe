@@ -66,7 +66,7 @@ export default function ChangePasswordPage() {
 
       // Clear auth and navigate to login
       dispatch(sessionEnded());
-      router.push("/login");
+      router.push("/admin/login");
     } catch (error: any) {
       console.error("Change password error:", error);
       const msg =

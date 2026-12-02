@@ -5,7 +5,7 @@ import { PRIVATE_NAMESPACES, pickPublicMessages } from "./client-messages";
 
 const SRC = path.join(process.cwd(), "src");
 const APP_LOCALE = path.join(SRC, "app", "[locale]");
-const PUBLIC_GROUPS = ["(main)", "(auth)", "account"];
+const PUBLIC_GROUPS = ["(main)", "(auth)", "(admin-auth)", "account"];
 const ROUTE_FILE = /[\\/](layout|page|loading|error|not-found|template)\.tsx$/;
 const IMPORT =
   /(?:import|export)\s[^'"]*?from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|import\s*["']([^"']+)["']/g;

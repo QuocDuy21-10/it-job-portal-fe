@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/auth";
-import { SocialAuthButtons } from "@/components/auth";
+import { SocialAuthButtons, VerificationAlert } from "@/components/auth";
 import { AuthModalTab, useAuthModal } from "@/contexts/auth-modal-context";
 import { cn } from "@/lib/utils";
 import { useAppDispatch } from "@/lib/redux/hooks";
@@ -26,6 +26,7 @@ import {
   useGoogleLoginMutation,
 } from "@/features/auth/redux/auth.api";
 import { useI18n } from "@/hooks/use-i18n";
+import { ADMIN_LOGIN_PATH } from "@/shared/constants/login-routes";
 import type { AppLocale } from "@/i18n/routing";
 
 interface LoginFormProps {
@@ -50,6 +51,7 @@ export function LoginForm({
 }: LoginFormProps) {
   const { closeModal } = useAuthModal();
   const [socialLoading, setSocialLoading] = useState<"google" | null>(null);
+  const [portalError, setPortalError] = useState<string | null>(null);
   const dispatch = useAppDispatch();
   const locale = useLocale() as AppLocale;
   const { t } = useI18n();
@@ -72,6 +74,7 @@ export function LoginForm({
     useGoogleLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
+    setPortalError(null);
     try {
       const response = await login(data).unwrap();
 
@@ -93,6 +96,13 @@ export function LoginForm({
       }
     } catch (error: any) {
       console.error("Login error:", error);
+      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
+      if (error?.status === 403) {
+        setPortalError(
+          error?.data?.message ?? t("authModal.login.adminPortalLink")
+        );
+        return;
+      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -102,6 +112,7 @@ export function LoginForm({
   };
 
   const handleGoogleSuccess = async (credentialResponse: any) => {
+    setPortalError(null);
     try {
       setSocialLoading("google");
 
@@ -131,6 +142,13 @@ export function LoginForm({
       }
     } catch (error: any) {
       console.error("Google login error:", error);
+      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
+      if (error?.status === 403) {
+        setPortalError(
+          error?.data?.message ?? t("authModal.login.adminPortalLink")
+        );
+        return;
+      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -148,6 +166,19 @@ export function LoginForm({
 
   return (
     <div className="space-y-5">
+      {portalError && (
+        <div className="space-y-2">
+          <VerificationAlert type="warning" message={portalError} />
+          <Link
+            href={ADMIN_LOGIN_PATH}
+            className="auth-link text-sm"
+            onClick={() => isModal && closeModal()}
+          >
+            {t("authModal.login.adminPortalLink")}
+          </Link>
+        </div>
+      )}
+
       {/* Email/Password Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Email Input */}

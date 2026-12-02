@@ -74,6 +74,23 @@ describe("session listener", () => {
     expect(getAccessToken()).toBe("login-token");
   });
 
+  it("stores the access token after an admin login", async () => {
+    const store = createStore();
+    mockRequest.mockResolvedValueOnce({
+      statusCode: 201,
+      data: { access_token: "admin-token", user },
+    });
+
+    await store.dispatch(
+      authApi.endpoints.adminLogin.initiate({
+        email: "admin@example.com",
+        password: "secret",
+      })
+    );
+
+    expect(getAccessToken()).toBe("admin-token");
+  });
+
   it("stores the access token after a Google login", async () => {
     const store = createStore();
     mockRequest.mockResolvedValueOnce({

@@ -15,7 +15,7 @@ export const PRIVATE_ROUTE_PREFIXES = [
   "/account",
 ] as const;
 
-const stripLocalePrefix = (pathname: string) => {
+export const stripLocalePrefix = (pathname: string) => {
   const [, firstSegment = "", ...rest] = pathname.split("/");
 
   return routing.locales.includes(firstSegment as AppLocale)

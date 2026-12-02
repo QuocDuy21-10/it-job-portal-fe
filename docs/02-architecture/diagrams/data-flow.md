@@ -55,7 +55,7 @@ sequenceDiagram
         A-->>C: Dữ liệu
     else Thất bại
         B-->>S: Lỗi
-        Note over S: onSessionExpired → sessionExpired<br/>→ xóa token và cache, ClientLayout chuyển về /login
+        Note over S: onSessionExpired → sessionExpired<br/>→ xóa token và cache, ClientLayout chuyển về trang đăng nhập
         S-->>A: null
         A-->>C: Từ chối request ban đầu
     end

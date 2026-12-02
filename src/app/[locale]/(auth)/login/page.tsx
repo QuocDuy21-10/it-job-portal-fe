@@ -1,23 +1,15 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense, useMemo } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useLocale } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAppDispatch } from "@/lib/redux/hooks";
 import { setUserLoginInfo } from "@/features/auth/redux/auth.slice";
 import { getLocalizedDefaultRoute } from "@/shared/constants/roles";
 import { safeInternalPath } from "@/lib/security/safe-url";
-import {
-  LoginFormData,
-  createLoginSchema,
-} from "@/features/auth/schemas/auth.schema";
+import type { LoginFormData } from "@/features/auth/schemas/auth.schema";
 import {
   useGoogleLoginMutation,
   useLoginMutation,
@@ -26,13 +18,14 @@ import {
   AuthLayout,
   AuthHeader,
   AuthCard,
-  PasswordInput,
   SocialAuthButtons,
   AuthFooter,
   VerificationAlert,
 } from "@/components/auth";
+import { EmailPasswordLoginForm } from "@/components/auth/email-password-login-form";
 import { useI18n } from "@/hooks/use-i18n";
 import { Link } from "@/i18n/navigation";
+import { ADMIN_LOGIN_PATH } from "@/shared/constants/login-routes";
 import type { AppLocale } from "@/i18n/routing";
 
 function LoginContent() {
@@ -40,6 +33,7 @@ function LoginContent() {
     "google" | "facebook" | null
   >(null);
   const [showVerifiedMessage, setShowVerifiedMessage] = useState(false);
+  const [portalError, setPortalError] = useState<string | null>(null);
   const hasShownToast = useRef(false);
 
   const dispatch = useAppDispatch();
@@ -47,7 +41,6 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const locale = useLocale() as AppLocale;
   const { t } = useI18n();
-  const loginSchema = useMemo(() => createLoginSchema(t), [t]);
 
   // Check if user just verified their email (chỉ hiện toast 1 lần)
   useEffect(() => {
@@ -66,23 +59,12 @@ function LoginContent() {
       getLocalizedDefaultRoute(userRole, locale)
     );
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginFormData>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-  });
-
   const [login, { isLoading }] = useLoginMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] =
     useGoogleLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
+    setPortalError(null);
     try {
       const response = await login(data).unwrap();
 
@@ -108,6 +90,13 @@ function LoginContent() {
       }
     } catch (error: any) {
       console.error("Login error:", error);
+      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
+      if (error?.status === 403) {
+        setPortalError(
+          error?.data?.message ?? t("authModal.login.adminPortalLink")
+        );
+        return;
+      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -117,6 +106,7 @@ function LoginContent() {
   };
 
   const handleGoogleSuccess = async (credentialResponse: any) => {
+    setPortalError(null);
     try {
       setSocialLoading("google");
 
@@ -152,6 +142,13 @@ function LoginContent() {
       }
     } catch (error: any) {
       console.error("Google login error:", error);
+      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
+      if (error?.status === 403) {
+        setPortalError(
+          error?.data?.message ?? t("authModal.login.adminPortalLink")
+        );
+        return;
+      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -195,71 +192,16 @@ function LoginContent() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-          {/* Email Input */}
-          <div className="space-y-2">
-            <Label htmlFor="email" className="dark:text-gray-200">
-              {t("authModal.login.fields.email.label")}
-            </Label>
-            <div className="relative">
-              <Mail
-                className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"
-                aria-hidden="true"
-              />
-              <Input
-                id="email"
-                autoComplete="email"
-                type="email"
-                placeholder={t("authModal.login.fields.email.placeholder")}
-                className="pl-10"
-                {...register("email")}
-                disabled={isLoading}
-              />
-            </div>
-            {errors.email && (
-              <p className="text-sm text-red-500 dark:text-red-400 animate-slide-in">
-                {errors.email.message}
-              </p>
-            )}
+        {portalError && (
+          <div className="mb-5 space-y-2">
+            <VerificationAlert type="warning" message={portalError} />
+            <Link href={ADMIN_LOGIN_PATH} className="auth-link text-sm">
+              {t("authModal.login.adminPortalLink")}
+            </Link>
           </div>
+        )}
 
-          {/* Password Input with Forgot Link */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="dark:text-gray-200">
-                {t("authModal.login.fields.password.label")}
-              </Label>
-              <Link href="/forgot-password" className="text-sm auth-link">
-                {t("authModal.login.forgotPassword")}
-              </Link>
-            </div>
-            <PasswordInput
-              id="password"
-              autoComplete="current-password"
-              label=""
-              placeholder={t("authModal.login.fields.password.placeholder")}
-              error={errors.password?.message}
-              disabled={isLoading}
-              {...register("password")}
-            />
-          </div>
-
-          {/* Submit Button */}
-          <Button
-            type="submit"
-            className="w-full auth-button-primary h-11"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {t("authModal.login.actions.submitting")}
-              </>
-            ) : (
-              t("authModal.login.actions.submit")
-            )}
-          </Button>
-        </form>
+        <EmailPasswordLoginForm onSubmit={onSubmit} isLoading={isLoading} />
 
         {/* Social Auth */}
         <SocialAuthButtons

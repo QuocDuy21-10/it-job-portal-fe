@@ -11,6 +11,7 @@ export const sessionListener = createListenerMiddleware();
 sessionListener.startListening({
   matcher: isAnyOf(
     authApi.endpoints.login.matchFulfilled,
+    authApi.endpoints.adminLogin.matchFulfilled,
     authApi.endpoints.googleLogin.matchFulfilled
   ),
   effect: (action) => {

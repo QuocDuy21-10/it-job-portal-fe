@@ -652,6 +652,7 @@ export const en = {
         },
       },
       forgotPassword: "Forgot password?",
+      adminPortalLink: "Go to the admin sign-in page",
       actions: {
         submit: "Sign in",
         submitting: "Signing in...",
@@ -2338,6 +2339,14 @@ export const en = {
       confirmTextSuffix: "to confirm",
       passwordPlaceholder: "Enter your password",
     },
+  },
+  adminLogin: {
+    metaTitle: "Admin sign in | DevLink",
+    subtitle: "Admin",
+    title: "Admin sign in",
+    description: "For SUPER ADMIN and HR accounts.",
+    candidatePrompt: "Looking for a job?",
+    candidateLink: "Sign in here",
   },
   authLayout: {
     loaderText: "Checking access...",

@@ -8,8 +8,10 @@ const mockUnwrap = jest.fn();
 const mockLogoutMutation = jest.fn(() => ({ unwrap: mockUnwrap }));
 let mutationState = { isLoading: false };
 
+let mockPathname = "/profile";
 jest.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
+  usePathname: () => mockPathname,
 }));
 
 jest.mock("@/lib/redux/hooks", () => ({
@@ -24,7 +26,21 @@ describe("useLogout", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mutationState = { isLoading: false };
+    mockPathname = "/profile";
   });
+
+  it.each(["/admin/users", "/hr/dashboard"])(
+    "sends a sign-out from %s to /admin/login",
+    async (path) => {
+      mockPathname = path;
+      mockUnwrap.mockResolvedValueOnce({});
+      const { result } = renderHook(() => useLogout());
+
+      await act(() => result.current.logout());
+
+      expect(mockPush).toHaveBeenCalledWith("/admin/login");
+    }
+  );
 
   it("calls the API, clears auth state and redirects to /login", async () => {
     mockUnwrap.mockResolvedValueOnce({});

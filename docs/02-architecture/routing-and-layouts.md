@@ -36,6 +36,7 @@ Các địa chỉ dưới đây là tên thư mục route (khóa trong `pathname
 | `/forgot-password` | `(auth)` | Chỉ khách |
 | `/reset-password` | `(auth)` | Chỉ khách |
 | `/verify-email` | `(auth)` | Chỉ khách |
+| `/admin/login` | `(admin-auth)` | Chỉ khách; đăng nhập của `SUPER ADMIN` và `HR` |
 | `/profile` | `(profile)` | Không có guard trong layout hoặc trang |
 | `/profile/cv-preview` | `(profile)` | Không có guard trong layout hoặc trang |
 | `/account/cancel-deletion` | `account` | Không có guard; dùng `token` trong địa chỉ |
@@ -48,7 +49,7 @@ Các địa chỉ dưới đây là tên thư mục route (khóa trong `pathname
 | `/admin/change-password` | `(dashboard)` | `AdminRoute` |
 | `/hr/dashboard` | `(hr-dashboard)` | `HrRoute`: chỉ `HR` |
 
-Tổng cộng 22 trang. Không có route `/job-search` ở lớp trang; `/job-search` chỉ là tên endpoint của backend mà trang `/jobs` gọi.
+Tổng cộng 23 trang. Không có route `/job-search` ở lớp trang; `/job-search` chỉ là tên endpoint của backend mà trang `/jobs` gọi.
 
 Trang `/profile` chọn nội dung bằng tham số `?tab=`: `overview`, `my-cv`, `create-cv`, `my-jobs`, `email-subscription`, `notifications`, `settings`.
 
@@ -59,6 +60,7 @@ src/app/layout.tsx                      Redux, CASL, Google OAuth, giao diện s
 └─ [locale]/layout.tsx                  Dịch thuật, Socket.IO, khởi tạo phiên, thông báo, modal đăng nhập
    ├─ (main)/layout.tsx                 Header, Footer, ChatWidget
    ├─ (auth)/layout.tsx                 Đưa người đã đăng nhập về trang mặc định
+   ├─ (admin-auth)/layout.tsx           Dùng lại guard của (auth)
    ├─ (profile)/profile/layout.tsx      Đủ messages dịch; Header, thanh bên hồ sơ, Footer, ChatWidget
    ├─ (dashboard)/layout.tsx            Đủ messages dịch; AdminRoute + thanh bên và header quản trị
    ├─ (hr-dashboard)/layout.tsx         Đủ messages dịch; HrRoute + thanh bên, header và trợ lý chat cho HR
@@ -71,9 +73,9 @@ Ba layout có ghi "Đủ messages dịch" là Server Component: chúng nạp to�
 
 | Thành phần | Được dùng ở | Hành vi |
 | --- | --- | --- |
-| `AdminRoute` | Layout `(dashboard)` | Chưa đăng nhập thì chuyển tới `/login`; đăng nhập nhưng không phải `SUPER ADMIN` hoặc `HR` thì về `/` |
-| `HrRoute` | Layout `(hr-dashboard)` | Chưa đăng nhập thì tới `/login`; không phải `HR` thì `SUPER ADMIN` về `/admin`, vai trò khác về `/` |
-| Logic trong `(auth)/layout.tsx` | Nhóm `(auth)` | Người đã đăng nhập bị chuyển về trang mặc định theo vai trò |
+| `AdminRoute` | Layout `(dashboard)` | Chưa đăng nhập thì chuyển tới `/admin/login?returnUrl=…`; đăng nhập nhưng không phải `SUPER ADMIN` hoặc `HR` thì về `/` |
+| `HrRoute` | Layout `(hr-dashboard)` | Chưa đăng nhập thì tới `/admin/login?returnUrl=…`; không phải `HR` thì `SUPER ADMIN` về `/admin`, vai trò khác về `/` |
+| Logic trong `(auth)/layout.tsx` | Nhóm `(auth)` và `(admin-auth)` | Người đã đăng nhập bị chuyển về trang mặc định theo vai trò |
 
 Vì vậy `HR` vào được cả `/admin/*` lẫn `/hr/dashboard`. Trang mặc định sau đăng nhập theo vai trò: `SUPER ADMIN` tới `/admin`, `HR` tới `/admin/resumes`, người dùng thường tới `/`.
 

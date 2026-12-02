@@ -43,6 +43,7 @@ export const routing = defineRouting({
     "/profile": "/profile",
     "/profile/cv-preview": "/profile/cv-preview",
     "/admin": "/admin",
+    "/admin/login": "/admin/login",
     "/admin/change-password": "/admin/change-password",
     "/admin/companies": "/admin/companies",
     "/admin/crawl": "/admin/crawl",
