@@ -152,7 +152,6 @@ export const en = {
     description:
       "Post jobs, receive applications and track your hiring in one dashboard built for HR.",
     contactEmail: "Contact us by email",
-    hrLogin: "HR sign in",
     benefitsTitle: "What DevLink does for employers",
     benefitReachTitle: "Reach IT candidates",
     benefitReachDescription:
@@ -169,13 +168,12 @@ export const en = {
       "Email us with your company name and the person in charge.",
     stepAccountTitle: "Get an HR account",
     stepAccountDescription:
-      "An administrator creates an HR account linked to your company.",
+      "An administrator creates an HR account linked to your company and sends you the sign-in link privately.",
     stepPostTitle: "Post jobs and get applications",
     stepPostDescription:
       "Publish your job posts; once approved they go live and receive applications from candidates.",
     finalTitle: "Ready to hire?",
-    finalDescription:
-      "Contact us for an HR account, or sign in if you already have one.",
+    finalDescription: "Contact us for an HR account.",
   },
   home: {
     locationSearchPlaceholder: "Search province or city...",

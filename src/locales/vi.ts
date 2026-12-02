@@ -151,7 +151,6 @@ export const vi = {
     description:
       "Đăng tin, nhận hồ sơ và theo dõi hiệu quả tuyển dụng trong một bảng điều khiển dành cho HR.",
     contactEmail: "Liên hệ qua email",
-    hrLogin: "Đăng nhập cho HR",
     benefitsTitle: "DevLink giúp gì cho nhà tuyển dụng",
     benefitReachTitle: "Tiếp cận ứng viên IT",
     benefitReachDescription:
@@ -168,13 +167,12 @@ export const vi = {
       "Gửi email cho chúng tôi kèm tên công ty và người phụ trách.",
     stepAccountTitle: "Nhận tài khoản HR",
     stepAccountDescription:
-      "Quản trị viên tạo tài khoản HR gắn với công ty của bạn.",
+      "Quản trị viên tạo tài khoản HR gắn với công ty của bạn và gửi riêng cho bạn đường dẫn đăng nhập.",
     stepPostTitle: "Đăng tin và nhận hồ sơ",
     stepPostDescription:
       "Đăng tin tuyển dụng; tin được duyệt sẽ hiển thị và nhận hồ sơ từ ứng viên.",
     finalTitle: "Sẵn sàng tuyển dụng?",
-    finalDescription:
-      "Liên hệ để được tạo tài khoản HR, hoặc đăng nhập nếu bạn đã có tài khoản.",
+    finalDescription: "Liên hệ để được tạo tài khoản HR.",
   },
   home: {
     locationSearchPlaceholder: "Tìm kiếm tỉnh/thành...",
