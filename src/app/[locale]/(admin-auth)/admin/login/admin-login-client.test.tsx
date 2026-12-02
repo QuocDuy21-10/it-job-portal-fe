@@ -136,11 +136,32 @@ describe("AdminLoginClient", () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it("offers password recovery and no way to the candidate sign-in", () => {
+  it("offers password recovery and home link, with no way to candidate sign-in", () => {
     render(<AdminLoginClient />);
     expect(
       screen.getByRole("link", { name: "authModal.login.forgotPassword" })
     ).toHaveAttribute("href", "/forgot-password");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(
+      screen.getByRole("link", { name: /adminLogin\.backToHome/ })
+    ).toHaveAttribute("href", "/");
+
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((el) => el.getAttribute("href"));
+    expect(hrefs).toEqual(["/", "/forgot-password"]);
+    expect(hrefs).not.toContain("/login");
+    expect(hrefs).not.toContain("/register");
+  });
+
+  it("renders email and password inputs with consistent height and border radius", () => {
+    render(<AdminLoginClient />);
+    const emailInput = screen.getByLabelText(
+      "authModal.login.fields.email.label"
+    );
+    const passwordInput = screen.getByPlaceholderText(
+      "authModal.login.fields.password.placeholder"
+    );
+    expect(emailInput).toHaveClass("h-11", "rounded-xl");
+    expect(passwordInput).toHaveClass("h-11", "rounded-xl");
   });
 });
