@@ -14,6 +14,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { StatisticsLoadingState } from "@/components/statistics/statistics-state";
 import { useI18n } from "@/hooks/use-i18n";
+import { useAdminLoginHref } from "@/hooks/use-admin-login-href";
 
 export function HrRoute({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -23,6 +24,7 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
   const isLoading = useAppSelector(selectIsLoading);
   const userRole = useAppSelector(selectUserRole);
   const [isMounted, setIsMounted] = useState(false);
+  const adminLoginHref = useAdminLoginHref(isAuthenticated);
 
   useEffect(() => {
     setIsMounted(true);
@@ -34,16 +36,7 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
     }
 
     if (!isAuthenticated) {
-      router.replace(
-        getPathname({
-          locale,
-          // window.location keeps the locale prefix, so the user returns to the same language.
-          href: {
-            pathname: "/admin/login",
-            query: { returnUrl: window.location.pathname },
-          },
-        })
-      );
+      router.replace(adminLoginHref());
       return;
     }
 
@@ -51,7 +44,15 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
       const fallbackHref = userRole === ROLES.SUPER_ADMIN ? "/admin" : "/";
       router.replace(getPathname({ locale, href: fallbackHref }));
     }
-  }, [isAuthenticated, isLoading, isMounted, locale, router, userRole]);
+  }, [
+    adminLoginHref,
+    isAuthenticated,
+    isLoading,
+    isMounted,
+    locale,
+    router,
+    userRole,
+  ]);
 
   if (!isMounted) {
     return (

@@ -16,11 +16,10 @@ jest.mock("@/i18n/navigation", () => ({
 jest.mock("@/hooks/use-i18n", () => ({
   useI18n: () => ({ t: (key: string) => key }),
 }));
+let mockAuth = { user: null, isAuthenticated: false, isLoading: false };
 jest.mock("@/lib/redux/hooks", () => ({
   useAppSelector: (selector: (state: unknown) => unknown) =>
-    selector({
-      auth: { user: null, isAuthenticated: false, isLoading: false },
-    }),
+    selector({ auth: mockAuth }),
 }));
 jest.mock("@/lib/casl/casl-provider", () => ({
   useAbility: () => ({ can: () => false }),
@@ -37,6 +36,7 @@ const adminLogin = {
 describe("admin area guards, signed out", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockAuth = { user: null, isAuthenticated: false, isLoading: false };
     window.history.pushState({}, "", "/en/admin/users");
   });
 
@@ -51,4 +51,25 @@ describe("admin area guards, signed out", () => {
 
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(adminLogin));
   });
+
+  it.each([
+    ["AdminRoute", mockPush, AdminRoute],
+    ["HrRoute", mockReplace, HrRoute],
+  ])(
+    "%s sends a user who signed out on the page to a plain /admin/login",
+    async (_name, navigate, Guard) => {
+      mockAuth = {
+        user: { role: "HR" } as never,
+        isAuthenticated: true,
+        isLoading: false,
+      };
+      const { rerender } = render(<Guard>secret</Guard>);
+      mockAuth = { user: null, isAuthenticated: false, isLoading: false };
+      rerender(<Guard>secret</Guard>);
+
+      await waitFor(() =>
+        expect(navigate).toHaveBeenCalledWith("/admin/login")
+      );
+    }
+  );
 });
