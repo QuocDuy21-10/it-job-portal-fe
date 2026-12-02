@@ -1,6 +1,6 @@
 # Biến môi trường
 
-Giá trị được kiểm tra tại [`src/shared/config/env.ts`](../../src/shared/config/env.ts) khi build; giá trị sai làm build lỗi. Mẫu khai báo nằm ở [`.env.example`](../../.env.example). Trang này không đọc file `.env` nào.
+Giá trị được kiểm tra khi build: các biến `NEXT_PUBLIC_*` tại [`src/shared/config/env.ts`](../../src/shared/config/env.ts), `ADMIN_LOGIN_PATH` tại [`src/shared/config/admin-login-path.ts`](../../src/shared/config/admin-login-path.ts); giá trị sai làm build lỗi. Mẫu khai báo nằm ở [`.env.example`](../../.env.example). Trang này không đọc file `.env` nào.
 
 ## Danh sách biến
 
@@ -12,6 +12,7 @@ Giá trị được kiểm tra tại [`src/shared/config/env.ts`](../../src/shar
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Nút liên hệ ở trang `/nha-tuyen-dung` và footer | `shared/config/env.ts` | Ẩn các nút và liên kết email; giá trị không phải email làm build lỗi |
 | `NEXT_PUBLIC_MEDIA_URL` | Địa chỉ công khai của bucket ảnh trên Cloudflare R2 | `shared/config/env.ts`, `lib/utils/media-url.ts`, `middleware.ts`, `next.config.ts` | Dùng `NEXT_PUBLIC_API_URL` (ảnh lấy từ `/images` của backend) |
 | `NEXT_PUBLIC_UPLOAD_ORIGIN` | Nơi trình duyệt tải ảnh lên bằng presigned URL | `shared/config/env.ts`, `features/file/lib/put-to-storage.ts`, `middleware.ts` | Build production lỗi; môi trường dev thì CSP chặn việc tải ảnh lên R2 |
+| `ADMIN_LOGIN_PATH` | Đường dẫn bí mật của trang đăng nhập quản trị (chỉ phía server) | `shared/config/admin-login-path.ts`, `middleware.ts`, `next.config.ts` | Dev: `/admin/login` vẫn dùng được; build production lỗi |
 | `NODE_ENV` | Do Next.js tự đặt | `app/error.tsx` | Khi là `development`, trang lỗi hiện thêm chi tiết lỗi |
 
 Các biến có tiền tố `NEXT_PUBLIC_` được Next.js nhúng vào mã khi **build**, nên đổi giá trị cần chạy lại `npm run build` (hoặc khởi động lại `npm run dev`).
@@ -26,6 +27,21 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 ## Chi tiết từng biến
+
+### `ADMIN_LOGIN_PATH`
+
+Đường dẫn duy nhất mở được trang đăng nhập của `SUPER ADMIN` và `HR`. Biến này chỉ đọc ở phía server (middleware và `next.config.ts`), không có tiền tố `NEXT_PUBLIC_`, nên không nằm trong mã gửi xuống trình duyệt.
+
+- Định dạng: một đoạn đường dẫn, 16–64 ký tự thường, số hoặc gạch ngang, có ít nhất một chữ số. Tạo bằng:
+
+  ```bash
+  echo "/$(openssl rand -hex 12)"
+  ```
+
+- Khi đặt biến: middleware chuyển đường dẫn này vào trang `/admin/login` bên trong; gõ thẳng `/admin/login` nhận trang 404. Khách vào `/admin/...` hoặc `/hr/...` thấy trang 404, trừ khi trình duyệt đó đã từng đăng nhập quản trị (trình duyệt lưu lại đường dẫn đã dùng).
+- Khi thiếu: môi trường dev giữ `/admin/login` như cũ; `npm run build` (và mọi bản build trên Vercel, kể cả Preview) báo lỗi.
+- Trên Vercel: Settings → Environment Variables, loại **Sensitive**, giá trị khác nhau cho Production và Preview. Đổi giá trị cần redeploy.
+- Không ghi giá trị thật vào repo, issue, PR hay tài liệu. Quản trị viên gửi đường dẫn cho HR qua kênh riêng. Khi một HR nghỉ hoặc đường dẫn bị lộ: đổi giá trị, redeploy, gửi đường dẫn mới và khóa tài khoản HR đó (đổi đường dẫn không thu hồi tài khoản).
 
 ### `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
 

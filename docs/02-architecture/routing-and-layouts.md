@@ -36,7 +36,7 @@ Các địa chỉ dưới đây là tên thư mục route (khóa trong `pathname
 | `/forgot-password` | `(auth)` | Chỉ khách |
 | `/reset-password` | `(auth)` | Chỉ khách |
 | `/verify-email` | `(auth)` | Chỉ khách |
-| `/admin/login` | `(admin-auth)` | Chỉ khách; đăng nhập của `SUPER ADMIN` và `HR` |
+| `/admin/login` | `(admin-auth)` | Chỉ khách; đăng nhập của `SUPER ADMIN` và `HR`. Chỉ mở được qua đường dẫn bí mật `ADMIN_LOGIN_PATH` (middleware viết lại); gõ thẳng `/admin/login` nhận 404 khi biến được đặt |
 | `/profile` | `(profile)` | Không có guard trong layout hoặc trang |
 | `/profile/cv-preview` | `(profile)` | Không có guard trong layout hoặc trang |
 | `/account/cancel-deletion` | `account` | Không có guard; dùng `token` trong địa chỉ |
@@ -50,6 +50,8 @@ Các địa chỉ dưới đây là tên thư mục route (khóa trong `pathname
 | `/hr/dashboard` | `(hr-dashboard)` | `HrRoute`: chỉ `HR` |
 
 Tổng cộng 23 trang. Không có route `/job-search` ở lớp trang; `/job-search` chỉ là tên endpoint của backend mà trang `/jobs` gọi.
+
+Khách vào một trang có `AdminRoute` hoặc `HrRoute` thấy trang 404, trừ khi trình duyệt đã lưu đường dẫn đăng nhập quản trị (lưu khi đăng nhập quản trị thành công, khóa `devlink.adminLoginPath`); khi đó guard chuyển tới đường dẫn đó kèm `returnUrl`. Đăng xuất hoặc đổi mật khẩu trong khu quản trị cũng quay về đường dẫn đã lưu, không có thì về trang chủ.
 
 Trang `/profile` chọn nội dung bằng tham số `?tab=`: `overview`, `my-cv`, `create-cv`, `my-jobs`, `email-subscription`, `notifications`, `settings`.
 
@@ -73,8 +75,8 @@ Ba layout có ghi "Đủ messages dịch" là Server Component: chúng nạp to�
 
 | Thành phần | Được dùng ở | Hành vi |
 | --- | --- | --- |
-| `AdminRoute` | Layout `(dashboard)` | Chưa đăng nhập thì chuyển tới `/admin/login?returnUrl=…`; đăng nhập nhưng không phải `SUPER ADMIN` hoặc `HR` thì về `/` |
-| `HrRoute` | Layout `(hr-dashboard)` | Chưa đăng nhập thì tới `/admin/login?returnUrl=…`; không phải `HR` thì `SUPER ADMIN` về `/admin`, vai trò khác về `/` |
+| `AdminRoute` | Layout `(dashboard)` | Chưa đăng nhập thì chuyển tới đường dẫn đăng nhập quản trị đã lưu kèm `?returnUrl=…` (chưa lưu thì 404); đăng nhập nhưng không phải `SUPER ADMIN` hoặc `HR` thì về `/` |
+| `HrRoute` | Layout `(hr-dashboard)` | Chưa đăng nhập thì tới đường dẫn đăng nhập quản trị đã lưu kèm `?returnUrl=…` (chưa lưu thì 404); không phải `HR` thì `SUPER ADMIN` về `/admin`, vai trò khác về `/` |
 | Logic trong `(auth)/layout.tsx` | Nhóm `(auth)` và `(admin-auth)` | Người đã đăng nhập bị chuyển về trang mặc định theo vai trò |
 
 Vì vậy `HR` vào được cả `/admin/*` lẫn `/hr/dashboard`. Trang mặc định sau đăng nhập theo vai trò: `SUPER ADMIN` tới `/admin`, `HR` tới `/admin/resumes`, người dùng thường tới `/`.
