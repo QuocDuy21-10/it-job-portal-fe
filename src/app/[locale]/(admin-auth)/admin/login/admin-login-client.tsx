@@ -12,7 +12,6 @@ import { AuthCard, VerificationAlert } from "@/components/auth";
 import { EmailPasswordLoginForm } from "@/components/auth/email-password-login-form";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { useI18n } from "@/hooks/use-i18n";
-import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { safeInternalPath } from "@/lib/security/safe-url";
 import { getLocalizedDefaultRoute } from "@/shared/constants/roles";
@@ -79,12 +78,6 @@ export function AdminLoginClient() {
             </div>
           )}
           <EmailPasswordLoginForm onSubmit={onSubmit} isLoading={isLoading} />
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            {t("adminLogin.candidatePrompt")}{" "}
-            <Link href="/login" className="auth-link">
-              {t("adminLogin.candidateLink")}
-            </Link>
-          </p>
         </AuthCard>
       </div>
     </main>

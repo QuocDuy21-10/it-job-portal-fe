@@ -49,29 +49,24 @@ describe("EmployersPage", () => {
     delete mockEnv.CONTACT_EMAIL;
   });
 
-  it("offers the contact email and HR sign-in", async () => {
+  it("offers the contact email and no sign-in link", async () => {
     mockEnv.CONTACT_EMAIL = "hr@devlink.vn";
     await renderPage();
 
     expect(
       screen.getAllByRole("link", { name: /contactEmail/ })[0]
     ).toHaveAttribute("href", "mailto:hr@devlink.vn");
-    expect(screen.getAllByRole("link", { name: "hrLogin" })[0]).toHaveAttribute(
-      "href",
-      "/admin/login"
-    );
+    expect(document.querySelector('a[href*="login"]')).toBeNull();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "title"
     );
   });
 
-  it("hides the email link when no contact address is configured", async () => {
+  it("renders no action links when no contact address is configured", async () => {
     await renderPage();
 
-    expect(screen.queryByRole("link", { name: /contactEmail/ })).toBeNull();
-    expect(
-      screen.getAllByRole("link", { name: "hrLogin" }).length
-    ).toBeGreaterThan(0);
+    expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(document.querySelector('a[href*="login"]')).toBeNull();
   });
 
   it("lists the three steps in order", async () => {

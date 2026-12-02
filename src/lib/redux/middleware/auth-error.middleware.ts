@@ -6,7 +6,7 @@ import { authApi } from "@/features/auth/redux/auth.api";
 
 const getMessages = () => standaloneMessages[getDocumentLocale()].middleware;
 
-// Sign-in pages show their own 403 (wrong portal); it is not a role change.
+// Sign-in pages show their own 403 (an account scheduled for deletion); it is not a role change.
 const SIGN_IN_ENDPOINTS = new Set(["login", "adminLogin", "googleLogin"]);
 
 export const authErrorMiddleware: Middleware =

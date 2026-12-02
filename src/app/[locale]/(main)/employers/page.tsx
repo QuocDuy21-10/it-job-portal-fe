@@ -12,7 +12,6 @@ import { notFound } from "next/navigation";
 import { SectionContainer } from "@/components/sections/section-container";
 import { Button } from "@/components/ui/button";
 import { HeroStats } from "@/features/home/components/hero-stats";
-import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { fetchPublicStats } from "@/lib/utils/public-content";
 import { env } from "@/shared/config/env";
@@ -52,19 +51,16 @@ export async function generateMetadata({
 
 function EmployerActions({ t }: { t: (key: string) => string }) {
   const contactEmail = env.CONTACT_EMAIL;
+  // HR gets the sign-in link from an admin; the public site never links to it.
+  if (!contactEmail) return null;
 
   return (
-    <div className="flex flex-col justify-center gap-3 sm:flex-row">
-      {contactEmail && (
-        <Button asChild size="lg">
-          <a href={`mailto:${contactEmail}`}>
-            <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
-            {t("contactEmail")}
-          </a>
-        </Button>
-      )}
-      <Button asChild size="lg" variant="outline">
-        <Link href="/admin/login">{t("hrLogin")}</Link>
+    <div className="flex justify-center">
+      <Button asChild size="lg">
+        <a href={`mailto:${contactEmail}`}>
+          <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
+          {t("contactEmail")}
+        </a>
       </Button>
     </div>
   );
