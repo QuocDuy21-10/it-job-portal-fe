@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useAppSelector } from "@/lib/redux/hooks";
 import {
@@ -24,6 +24,7 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
   const isLoading = useAppSelector(selectIsLoading);
   const userRole = useAppSelector(selectUserRole);
   const [isMounted, setIsMounted] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const adminLoginHref = useAdminLoginHref(isAuthenticated);
 
   useEffect(() => {
@@ -36,7 +37,10 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
     }
 
     if (!isAuthenticated) {
-      router.replace(adminLoginHref());
+      const loginHref = adminLoginHref();
+      // No sign-in URL known on this browser: the admin area does not exist for this visitor.
+      if (loginHref) router.replace(loginHref);
+      else setIsHidden(true);
       return;
     }
 
@@ -53,6 +57,8 @@ export function HrRoute({ children }: { children: React.ReactNode }) {
     router,
     userRole,
   ]);
+
+  if (isHidden) notFound();
 
   if (!isMounted) {
     return (
