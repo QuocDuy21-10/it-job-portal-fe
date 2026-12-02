@@ -2353,8 +2353,6 @@ export const vi = {
     subtitle: "Quản trị",
     title: "Đăng nhập quản trị",
     description: "Dành cho tài khoản SUPER ADMIN và HR.",
-    candidatePrompt: "Bạn là ứng viên?",
-    candidateLink: "Đăng nhập tại đây",
   },
   authLayout: {
     loaderText: "Đang kiểm tra...",

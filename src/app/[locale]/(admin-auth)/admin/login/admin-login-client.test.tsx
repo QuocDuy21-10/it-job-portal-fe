@@ -96,32 +96,28 @@ describe("AdminLoginClient", () => {
     }
   );
 
-  it("shows the server message inline on 403 and does not navigate", async () => {
+  it("shows the server message inline and does not navigate", async () => {
     mockAdminLogin.mockReturnValue({
       unwrap: () =>
         Promise.reject({
-          status: 403,
-          data: {
-            message: "Tài khoản này không có quyền truy cập trang quản trị.",
-          },
+          status: 401,
+          data: { message: "Email hoặc mật khẩu không chính xác" },
         }),
     });
     render(<AdminLoginClient />);
     submit();
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Tài khoản này không có quyền truy cập trang quản trị."
+      "Email hoặc mật khẩu không chính xác"
     );
     expect(mockPush).not.toHaveBeenCalled();
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it("links candidates to /login and offers password recovery", () => {
+  it("offers password recovery and no way to the candidate sign-in", () => {
     render(<AdminLoginClient />);
-    expect(
-      screen.getByRole("link", { name: "adminLogin.candidateLink" })
-    ).toHaveAttribute("href", "/login");
     expect(
       screen.getByRole("link", { name: "authModal.login.forgotPassword" })
     ).toHaveAttribute("href", "/forgot-password");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });
