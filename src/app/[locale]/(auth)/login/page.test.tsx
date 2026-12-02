@@ -113,24 +113,18 @@ describe("LoginPage redirect after sign-in", () => {
 
     expect(mockPush).toHaveBeenCalledWith("/vi/admin");
   });
+});
 
-  it("points an admin account to the admin sign-in page on 403", async () => {
-    mockLogin.mockReturnValue({
-      unwrap: () =>
-        Promise.reject({
-          status: 403,
-          data: {
-            message:
-              "Tài khoản quản trị vui lòng đăng nhập tại trang quản trị.",
-          },
-        }),
-    });
-    render(<LoginPage />);
+describe("LoginPage errors and hints", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockQuery = "";
+  });
+
+  const submit = () => {
     fireEvent.change(
       screen.getByLabelText("authModal.login.fields.email.label"),
-      {
-        target: { value: "admin@example.com" },
-      }
+      { target: { value: "user@example.com" } }
     );
     fireEvent.change(
       screen.getByPlaceholderText(
@@ -141,13 +135,31 @@ describe("LoginPage redirect after sign-in", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "authModal.login.actions.submit" })
     );
+  };
 
-    expect(
-      await screen.findByRole("link", {
-        name: "authModal.login.adminPortalLink",
-      })
-    ).toHaveAttribute("href", "/admin/login");
-    expect(jest.requireMock("sonner").toast.error).not.toHaveBeenCalled();
+  it("shows a 403 in the toast and links nowhere near the admin area", async () => {
+    mockLogin.mockReturnValue({
+      unwrap: () =>
+        Promise.reject({
+          status: 403,
+          data: { message: "Tài khoản đang chờ bị xóa." },
+        }),
+    });
+    render(<LoginPage />);
+    submit();
+
+    await waitFor(() =>
+      expect(jest.requireMock("sonner").toast.error).toHaveBeenCalledWith(
+        "Tài khoản đang chờ bị xóa."
+      )
+    );
+    expect(document.querySelector('a[href*="admin"]')).toBeNull();
     expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it("tells Google sign-ups to use the Google button", () => {
+    render(<LoginPage />);
+
+    expect(screen.getByText("authModal.login.googleHint")).toBeInTheDocument();
   });
 });

@@ -24,8 +24,6 @@ import {
 } from "@/components/auth";
 import { EmailPasswordLoginForm } from "@/components/auth/email-password-login-form";
 import { useI18n } from "@/hooks/use-i18n";
-import { Link } from "@/i18n/navigation";
-import { ADMIN_LOGIN_PATH } from "@/shared/constants/login-routes";
 import type { AppLocale } from "@/i18n/routing";
 
 function LoginContent() {
@@ -33,7 +31,6 @@ function LoginContent() {
     "google" | "facebook" | null
   >(null);
   const [showVerifiedMessage, setShowVerifiedMessage] = useState(false);
-  const [portalError, setPortalError] = useState<string | null>(null);
   const hasShownToast = useRef(false);
 
   const dispatch = useAppDispatch();
@@ -64,7 +61,6 @@ function LoginContent() {
     useGoogleLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
-    setPortalError(null);
     try {
       const response = await login(data).unwrap();
 
@@ -90,13 +86,6 @@ function LoginContent() {
       }
     } catch (error: any) {
       console.error("Login error:", error);
-      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
-      if (error?.status === 403) {
-        setPortalError(
-          error?.data?.message ?? t("authModal.login.adminPortalLink")
-        );
-        return;
-      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -106,7 +95,6 @@ function LoginContent() {
   };
 
   const handleGoogleSuccess = async (credentialResponse: any) => {
-    setPortalError(null);
     try {
       setSocialLoading("google");
 
@@ -142,13 +130,6 @@ function LoginContent() {
       }
     } catch (error: any) {
       console.error("Google login error:", error);
-      // 403 = an admin account on the candidate sign-in; the admin page is the way in.
-      if (error?.status === 403) {
-        setPortalError(
-          error?.data?.message ?? t("authModal.login.adminPortalLink")
-        );
-        return;
-      }
       const errorMessage =
         error?.data?.message ||
         error?.message ||
@@ -192,15 +173,6 @@ function LoginContent() {
           </div>
         )}
 
-        {portalError && (
-          <div className="mb-5 space-y-2">
-            <VerificationAlert type="warning" message={portalError} />
-            <Link href={ADMIN_LOGIN_PATH} className="auth-link text-sm">
-              {t("authModal.login.adminPortalLink")}
-            </Link>
-          </div>
-        )}
-
         <EmailPasswordLoginForm onSubmit={onSubmit} isLoading={isLoading} />
 
         {/* Social Auth */}
@@ -212,6 +184,9 @@ function LoginContent() {
           isFacebookLoading={socialLoading === "facebook"}
           isDisabled={isLoading || socialLoading !== null}
         />
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          {t("authModal.login.googleHint")}
+        </p>
       </AuthCard>
 
       {/* Footer */}

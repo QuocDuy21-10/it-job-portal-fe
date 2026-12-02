@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { LoginForm } from "./login-form";
 
 const mockLogin = jest.fn();
@@ -40,17 +40,12 @@ jest.mock("@/components/auth", () => {
   return { ...actual, SocialAuthButtons: () => null };
 });
 
-it("points an admin account to the admin sign-in page and closes the modal on click", async () => {
-  mockLogin.mockReturnValue({
-    unwrap: () =>
-      Promise.reject({ status: 403, data: { message: "admin portal" } }),
-  });
-  render(<LoginForm isModal />);
+beforeEach(() => jest.clearAllMocks());
+
+const submit = () => {
   fireEvent.change(
     screen.getByLabelText("authModal.login.fields.email.label"),
-    {
-      target: { value: "admin@example.com" },
-    }
+    { target: { value: "user@example.com" } }
   );
   fireEvent.change(
     screen.getByPlaceholderText("authModal.login.fields.password.placeholder"),
@@ -59,12 +54,26 @@ it("points an admin account to the admin sign-in page and closes the modal on cl
   fireEvent.click(
     screen.getByRole("button", { name: "authModal.login.actions.submit" })
   );
+};
 
-  const link = await screen.findByRole("link", {
-    name: "authModal.login.adminPortalLink",
+it("shows a 403 in the toast and links nowhere near the admin area", async () => {
+  mockLogin.mockReturnValue({
+    unwrap: () =>
+      Promise.reject({ status: 403, data: { message: "pending deletion" } }),
   });
-  expect(link).toHaveAttribute("href", "/admin/login");
-  expect(screen.getByText("admin portal")).toBeInTheDocument();
-  fireEvent.click(link);
-  expect(mockCloseModal).toHaveBeenCalled();
+  render(<LoginForm isModal />);
+  submit();
+
+  await waitFor(() =>
+    expect(jest.requireMock("sonner").toast.error).toHaveBeenCalledWith(
+      "pending deletion"
+    )
+  );
+  expect(document.querySelector('a[href*="admin"]')).toBeNull();
+});
+
+it("tells Google sign-ups to use the Google button", () => {
+  render(<LoginForm isModal />);
+
+  expect(screen.getByText("authModal.login.googleHint")).toBeInTheDocument();
 });

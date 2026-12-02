@@ -658,12 +658,12 @@ export const vi = {
         },
       },
       forgotPassword: "Quên mật khẩu?",
-      adminPortalLink: "Đến trang đăng nhập quản trị",
       actions: {
         submit: "Đăng nhập",
         submitting: "Đang đăng nhập...",
       },
       socialDivider: "Hoặc tiếp tục với",
+      googleHint: "Nếu bạn đăng ký bằng Google, hãy dùng nút Google ở trên.",
       footer: {
         noAccount: "Chưa có tài khoản?",
         signUpNow: "Đăng ký ngay",

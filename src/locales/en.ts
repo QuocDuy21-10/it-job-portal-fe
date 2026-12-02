@@ -652,12 +652,12 @@ export const en = {
         },
       },
       forgotPassword: "Forgot password?",
-      adminPortalLink: "Go to the admin sign-in page",
       actions: {
         submit: "Sign in",
         submitting: "Signing in...",
       },
       socialDivider: "Or continue with",
+      googleHint: "If you signed up with Google, use the Google button above.",
       footer: {
         noAccount: "Don't have an account?",
         signUpNow: "Sign up now",
