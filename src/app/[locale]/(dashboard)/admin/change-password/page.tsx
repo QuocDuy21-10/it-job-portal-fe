@@ -12,7 +12,8 @@ import {
   type ChangePasswordFormData,
 } from "@/features/auth/schemas/auth.schema";
 import { useI18n } from "@/hooks/use-i18n";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import { adminSignOutPath } from "@/lib/auth/admin-login-path";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ export default function ChangePasswordPage() {
 
       // Clear auth and navigate to login
       dispatch(sessionEnded());
-      router.push("/admin/login");
+      router.push(adminSignOutPath());
     } catch (error: any) {
       console.error("Change password error:", error);
       const msg =

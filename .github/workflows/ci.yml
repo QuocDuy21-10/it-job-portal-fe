@@ -18,6 +18,7 @@ env:
   NEXT_PUBLIC_API_URL: https://api.example.com
   NEXT_PUBLIC_SITE_URL: https://devlink.example.com
   NEXT_PUBLIC_UPLOAD_ORIGIN: https://uploads.account.r2.cloudflarestorage.com
+  ADMIN_LOGIN_PATH: /ci-0000-admin-login-path
 
 jobs:
   quality:

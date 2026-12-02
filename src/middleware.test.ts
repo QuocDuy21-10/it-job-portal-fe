@@ -124,3 +124,61 @@ describe("middleware legacy URLs", () => {
     expect(run(path).headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
 });
+
+describe("middleware secret admin sign-in path", () => {
+  const SECRET = "/3f9c2a7b1d4e6f8a0b2c4d6e";
+  const rewriteOf = (response: Response) => {
+    const target = response.headers.get("x-middleware-rewrite");
+    if (!target) return null;
+    const url = new URL(target);
+    return url.pathname + url.search;
+  };
+
+  afterEach(() => {
+    delete process.env.ADMIN_LOGIN_PATH;
+  });
+
+  describe("with ADMIN_LOGIN_PATH set", () => {
+    beforeEach(() => {
+      process.env.ADMIN_LOGIN_PATH = SECRET;
+    });
+
+    it("rewrites the secret path to the sign-in page, keeping the query, the nonce and noindex", () => {
+      const response = run(`${SECRET}?returnUrl=%2Fadmin%2Fjobs`);
+      const nonce = nonceOf(response.headers.get(CSP));
+
+      expect(rewriteOf(response)).toBe(
+        "/vi/admin/login?returnUrl=%2Fadmin%2Fjobs"
+      );
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(nonce).toBeTruthy();
+      expect(forwarded(response, "x-nonce")).toBe(nonce);
+    });
+
+    it("serves the English sign-in page under /en", () => {
+      expect(rewriteOf(run(`/en${SECRET}`))).toBe("/en/admin/login");
+    });
+
+    it.each([
+      ["/admin/login", "/vi/__not-found"],
+      ["/en/admin/login", "/en/__not-found"],
+      ["/vi/admin/login", "/vi/__not-found"],
+    ])("answers %s with the 404 page", (path, target) => {
+      expect(rewriteOf(run(path))).toBe(target);
+    });
+
+    it("never sends /vi<secret> to /admin/login", () => {
+      const response = run(`/vi${SECRET}`);
+      const location = response.headers.get("location");
+
+      expect(rewriteOf(response) ?? "").not.toContain("/admin/login");
+      expect(location ?? "").not.toContain("/admin/login");
+    });
+  });
+
+  describe("without ADMIN_LOGIN_PATH (development)", () => {
+    it("keeps /admin/login reachable", () => {
+      expect(rewriteOf(run("/admin/login"))).toBe("/vi/admin/login");
+    });
+  });
+});

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useAppSelector } from "@/lib/redux/hooks";
@@ -42,6 +42,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const canOpenPage = canOpenAdminPath(pathname, ability);
   const [isMounted, setIsMounted] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const adminLoginHref = useAdminLoginHref(isAuthenticated);
 
   useEffect(() => {
@@ -52,7 +53,10 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
     if (!isMounted) return;
     if (!isLoading) {
       if (!isAuthenticated) {
-        router.push(adminLoginHref());
+        const loginHref = adminLoginHref();
+        // No sign-in URL known on this browser: the admin area does not exist for this visitor.
+        if (loginHref) router.push(loginHref);
+        else setIsHidden(true);
       } else if (isAuthenticated && !isAdmin) {
         router.push(getPathname({ locale, href: "/" }));
       } else if (!canOpenPage) {
@@ -70,6 +74,8 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
     locale,
     router,
   ]);
+
+  if (isHidden) notFound();
 
   if (!isMounted) {
     return (

@@ -13,7 +13,10 @@ import { toast } from "sonner";
 import { useI18n } from "@/hooks/use-i18n";
 import { getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { loginPathFor } from "@/shared/constants/login-routes";
+import {
+  CANDIDATE_LOGIN_PATH,
+  isAdminAreaPath,
+} from "@/shared/constants/login-routes";
 
 export function ClientLayout() {
   const router = useRouter();
@@ -39,14 +42,15 @@ export function ClientLayout() {
       );
 
       // Chuyển hướng về trang login (nếu chưa ở trang login)
-      if (!pathname?.includes("/login")) {
+      // In the admin area the guards take over (remembered sign-in URL or a 404).
+      if (!pathname?.includes("/login") && !isAdminAreaPath(pathname ?? "")) {
         // Thêm returnUrl để redirect về trang cũ sau khi login
         const returnUrl = pathname || "/";
         router.push(
           getPathname({
             locale,
             href: {
-              pathname: loginPathFor(pathname),
+              pathname: CANDIDATE_LOGIN_PATH,
               query: { returnUrl },
             },
           })

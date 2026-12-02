@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { toast } from "sonner";
+import { rememberAdminLoginPath } from "@/lib/auth/admin-login-path";
 import { useAppDispatch } from "@/lib/redux/hooks";
 import { setUserLoginInfo } from "@/features/auth/redux/auth.slice";
 import { useAdminLoginMutation } from "@/features/auth/redux/auth.api";
@@ -48,6 +49,7 @@ export function AdminLoginClient() {
         );
       }
       toast.success(t("authModal.toasts.loginSuccess"));
+      rememberAdminLoginPath();
 
       const target = redirectFor(response.data?.user?.role);
       // Let redux-persist write the session before navigating (same as /login).
