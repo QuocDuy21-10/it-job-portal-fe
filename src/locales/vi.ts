@@ -2349,8 +2349,22 @@ export const vi = {
   adminLogin: {
     metaTitle: "Đăng nhập quản trị | DevLink",
     subtitle: "Quản trị",
+    badge: "Admin Portal",
     title: "Đăng nhập quản trị",
     description: "Dành cho tài khoản SUPER ADMIN và HR.",
+    panelTitle: "Trung tâm điều hành hệ thống DevLink",
+    panelDescription:
+      "Quản lý tin tuyển dụng, hồ sơ ứng viên, doanh nghiệp và phân quyền truy cập trên một nền tảng tập trung.",
+    highlight1Title: "Kiểm soát phân quyền chặt chẽ",
+    highlight1Desc: "Chỉ tài khoản SUPER ADMIN và HR được cấp quyền truy cập.",
+    highlight2Title: "Phiên đăng nhập bảo mật",
+    highlight2Desc: "Xác thực JWT kết hợp làm mới phiên tự động và an toàn.",
+    highlight3Title: "Vận hành tuyển dụng tập trung",
+    highlight3Desc: "Theo dõi ứng viên, phê duyệt việc làm và quản lý công ty.",
+    backToHome: "Về trang chủ",
+    securityNotice:
+      "Khu vực dành riêng cho quản trị viên. Mọi truy cập đều được bảo vệ.",
+    copyright: "© DevLink Administration",
   },
   authLayout: {
     loaderText: "Đang kiểm tra...",

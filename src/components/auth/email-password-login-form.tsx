@@ -7,6 +7,7 @@ import { Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useI18n } from "@/hooks/use-i18n";
 import {
@@ -53,7 +54,11 @@ export function EmailPasswordLoginForm({
             autoComplete="email"
             type="email"
             placeholder={t("authModal.login.fields.email.placeholder")}
-            className="pl-10"
+            className={cn(
+              "pl-10 h-11 rounded-xl transition-all",
+              errors.email &&
+                "border-destructive focus-visible:border-destructive"
+            )}
             {...register("email")}
             disabled={isLoading}
           />
@@ -89,7 +94,7 @@ export function EmailPasswordLoginForm({
       {/* Submit Button */}
       <Button
         type="submit"
-        className="w-full auth-button-primary h-11"
+        className="w-full auth-button-primary h-11 rounded-xl"
         disabled={isLoading}
       >
         {isLoading ? (

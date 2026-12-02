@@ -2341,8 +2341,24 @@ export const en = {
   adminLogin: {
     metaTitle: "Admin sign in | DevLink",
     subtitle: "Admin",
+    badge: "Admin Portal",
     title: "Admin sign in",
     description: "For SUPER ADMIN and HR accounts.",
+    panelTitle: "DevLink Operations & Admin Center",
+    panelDescription:
+      "Manage job postings, candidate resumes, companies, and role-based permissions in one unified workspace.",
+    highlight1Title: "Strict Role-Based Access",
+    highlight1Desc: "Restricted to authorized SUPER ADMIN and HR accounts.",
+    highlight2Title: "Protected Session Flow",
+    highlight2Desc:
+      "JWT authentication with automatic single-flight token refresh.",
+    highlight3Title: "Centralized Recruitment Ops",
+    highlight3Desc:
+      "Review applicants, approve job listings, and manage companies.",
+    backToHome: "Back to home",
+    securityNotice:
+      "Restricted area for authorized personnel. All sessions are protected.",
+    copyright: "© DevLink Administration",
   },
   authLayout: {
     loaderText: "Checking access...",
