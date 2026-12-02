@@ -3,6 +3,10 @@ import { sessionEnded } from "@/features/auth/redux/auth.slice";
 import { useLogout } from "./use-logout";
 
 const mockPush = jest.fn();
+const mockNextPush = jest.fn();
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ push: mockNextPush }),
+}));
 const mockDispatch = jest.fn();
 const mockUnwrap = jest.fn();
 const mockLogoutMutation = jest.fn(() => ({ unwrap: mockUnwrap }));
@@ -25,22 +29,38 @@ jest.mock("@/features/auth/redux/auth.api", () => ({
 describe("useLogout", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    localStorage.clear();
     mutationState = { isLoading: false };
     mockPathname = "/profile";
   });
 
   it.each(["/admin/users", "/hr/dashboard"])(
-    "sends a sign-out from %s to /admin/login",
+    "sends a sign-out from %s to the remembered sign-in URL",
     async (path) => {
       mockPathname = path;
+      localStorage.setItem(
+        "devlink.adminLoginPath",
+        "/3f9c2a7b1d4e6f8a0b2c4d6e"
+      );
       mockUnwrap.mockResolvedValueOnce({});
       const { result } = renderHook(() => useLogout());
 
       await act(() => result.current.logout());
 
-      expect(mockPush).toHaveBeenCalledWith("/admin/login");
+      expect(mockNextPush).toHaveBeenCalledWith("/3f9c2a7b1d4e6f8a0b2c4d6e");
+      expect(mockPush).not.toHaveBeenCalled();
     }
   );
+
+  it("sends an admin sign-out home when this browser knows no sign-in URL", async () => {
+    mockPathname = "/admin/users";
+    mockUnwrap.mockResolvedValueOnce({});
+    const { result } = renderHook(() => useLogout());
+
+    await act(() => result.current.logout());
+
+    expect(mockNextPush).toHaveBeenCalledWith("/");
+  });
 
   it("calls the API, clears auth state and redirects to /login", async () => {
     mockUnwrap.mockResolvedValueOnce({});
